@@ -9,7 +9,6 @@
         html { scroll-behavior: smooth; }
         body { background-color: #ffffff; color: #0a0a0a; overflow-x: hidden; }
 
-        /* Top Announcement Bar */
         .announcement-bar {
             background: #0a0a0a;
             color: #ffffff;
@@ -21,7 +20,6 @@
             text-transform: uppercase;
         }
 
-        /* Clean Luxury Header */
         header {
             position: sticky;
             top: 0;
@@ -69,7 +67,7 @@
         .hero-slider {
             position: relative;
             width: 100%;
-            height: 460px;
+            height: 450px;
             overflow: hidden;
             background: #0f0f11;
         }
@@ -90,17 +88,17 @@
             inset: 0;
             background-size: cover;
             background-position: center 20%;
-            filter: contrast(112%) brightness(62%);
+            filter: contrast(110%) brightness(65%);
             transform: scale(1);
             transition: transform 8s ease-out;
         }
-        .slide.active .slide-bg { transform: scale(1.07); }
+        .slide.active .slide-bg { transform: scale(1.06); }
         .slide-content {
             position: relative;
             z-index: 3;
             color: #ffffff;
             padding: 0 20px;
-            max-width: 680px;
+            max-width: 660px;
         }
         .slide-kicker {
             font-size: 11px;
@@ -111,12 +109,11 @@
             margin-bottom: 10px;
         }
         .slide-content h1 {
-            font-size: 38px;
+            font-size: 36px;
             font-weight: 800;
             letter-spacing: 4px;
             text-transform: uppercase;
             margin-bottom: 12px;
-            text-shadow: 0 4px 20px rgba(0,0,0,0.7);
         }
         .slide-content p {
             font-size: 13.5px;
@@ -179,7 +176,6 @@
             100% { transform: translateX(-50%); }
         }
 
-        /* Storefront Sections (Pure White Background) */
         .collection-section {
             max-width: 1200px;
             margin: 68px auto;
@@ -189,13 +185,13 @@
         /* Centered Animated Section Header + 3 Motivation Lines */
         .centered-header {
             text-align: center;
-            max-width: 620px;
+            max-width: 600px;
             margin: 0 auto 42px;
             animation: floatReveal 1.2s ease forwards;
         }
         @keyframes floatReveal {
-            0% { opacity: 0; transform: translateY(18px); letter-spacing: 1px; }
-            100% { opacity: 1; transform: translateY(0); letter-spacing: 4px; }
+            0% { opacity: 0; transform: translateY(16px); }
+            100% { opacity: 1; transform: translateY(0); }
         }
         .centered-header h2 {
             font-size: 24px;
@@ -226,10 +222,9 @@
             font-size: 13px;
             color: #52525b;
             line-height: 1.8;
-            letter-spacing: 0.6px;
+            letter-spacing: 0.5px;
         }
 
-        /* Animated Product Grid */
         .product-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
@@ -413,7 +408,6 @@
         }
         .place-order-btn:hover { background: #27272a; }
 
-        /* Footer */
         footer {
             background: #fafafa;
             border-top: 1px solid #e4e4e7;
@@ -462,26 +456,23 @@
         <div class="edition-tag">Edition 01</div>
     </header>
 
-    <!-- MAIN STOREFRONT VIEW -->
     <div id="storefrontView">
-        <!-- Top Auto-Sliding Fighter Banner -->
         <section class="hero-slider">
             <div class="slide active">
-                <!-- Aapki bheji hui Fighting Pic (GitHub mein fighter1.jpg ke naam se upload karein) -->
                 <div class="slide-bg" style="background-image: url('fighter1.jpg');"></div>
                 <div class="slide-content">
                     <div class="slide-kicker">VELTRAX // EDITION 01</div>
                     <h1>FOR FIGHTING COLLECTION</h1>
-                    <p>Engineered for fighters who choose discipline over comfort. Not for average people.</p>
+                    <p>Built for discipline. Not for average people.</p>
                     <button class="hero-btn" onclick="showStorefront('discipline')">Explore Collection</button>
                 </div>
             </div>
             <div class="slide">
                 <div class="slide-bg" style="background-image: url('fighter2.jpg');"></div>
                 <div class="slide-content">
-                    <div class="slide-kicker">CORE HEAVYWEIGHT ARMOR</div>
+                    <div class="slide-kicker">CORE LINE</div>
                     <h1>HOODIES COLLECTION</h1>
-                    <p>Minimalist heavyweight fleece crafted individually upon order allocation.</p>
+                    <p>Heavyweight fleece crafted upon order confirmation.</p>
                     <button class="hero-btn" onclick="showStorefront('hoodies')">View Hoodies</button>
                 </div>
             </div>
@@ -491,48 +482,44 @@
             </div>
         </section>
 
-        <!-- Clean Running Marquee -->
         <div class="marquee-wrapper">
             <div class="marquee-track">
-                <span>VELTRAX // FOUNDERS EDITION 01</span>
+                <span>VELTRAX // EDITION 01</span>
                 <span>BUILT ONLY FOR DISCIPLINED MINDS</span>
                 <span>NOT FOR AVERAGE PEOPLE</span>
                 <span>CASH ON DELIVERY ACROSS PAKISTAN</span>
-                <span>VELTRAX // FOUNDERS EDITION 01</span>
+                <span>VELTRAX // EDITION 01</span>
                 <span>BUILT ONLY FOR DISCIPLINED MINDS</span>
                 <span>NOT FOR AVERAGE PEOPLE</span>
                 <span>CASH ON DELIVERY ACROSS PAKISTAN</span>
             </div>
         </div>
 
-        <!-- COLLECTION 01: DISCIPLINE SERIES (Centered Animated Heading + 3 Motivation Lines) -->
         <section id="discipline" class="collection-section">
             <div class="centered-header">
                 <h2>DISCIPLINE SERIES</h2>
                 <div class="motivation-lines">
-                    Built for the ones who train when no one is watching.<br>
-                    Comfort creates weakness; relentless discipline builds champions.<br>
-                    Wear the mindset that separates fighters from average people.
+                    Train in silence when no one is watching.<br>
+                    Comfort creates weakness; discipline builds fighters.<br>
+                    Made only for those who refuse to stay average.
                 </div>
             </div>
             <div class="product-grid" id="disciplineGrid"></div>
         </section>
 
-        <!-- COLLECTION 02: HOODIES -->
         <section id="hoodies" class="collection-section">
             <div class="centered-header">
                 <h2>HOODIES</h2>
                 <div class="motivation-lines">
-                    Heavyweight minimalist armor crafted for cold-weather resilience.<br>
-                    Clean silhouette, zero noise, and precision-engineered comfort.<br>
-                    Produced in strictly limited numbers upon order confirmation.
+                    Heavyweight fleece engineered for cold-weather resilience.<br>
+                    Clean minimalist fit with zero unnecessary noise.<br>
+                    Crafted individually upon order allocation.
                 </div>
             </div>
             <div class="product-grid" id="hoodiesGrid"></div>
         </section>
     </div>
 
-    <!-- FULL PRODUCT DETAIL PAGE VIEW -->
     <div id="productDetailView">
         <button class="back-btn" onclick="showStorefront()">&larr; Back to Collections</button>
         <div class="detail-layout">
@@ -550,9 +537,9 @@
                 <div class="detail-price" id="detailPrice">Rs. 2,800</div>
                 <p class="detail-desc" id="detailDesc"></p>
                 <ul class="spec-list">
-                    <li>• <b>Fabric:</b> Heavyweight Brushed Combat Fleece</li>
-                    <li>• <b>Production:</b> Custom-crafted upon order allocation</li>
-                    <li>• <b>Authenticity:</b> Includes numbered VELTRAX Founders Card</li>
+                    <li>• <b>Fabric:</b> Heavyweight Brushed Fleece</li>
+                    <li>• <b>Production:</b> Crafted upon order confirmation</li>
+                    <li>• <b>Authenticity:</b> Includes VELTRAX Founders Card</li>
                     <li>• <b>Delivery:</b> Cash on Delivery across Pakistan (3–4 Days)</li>
                 </ul>
 
@@ -567,8 +554,8 @@
                 <div class="checkout-box">
                     <h4>Add To Cart & Confirm Order (COD)</h4>
                     <input type="text" id="custName" class="form-input" placeholder="Full Name">
-                    <input type="text" id="custPhone" class="form-input" placeholder="Phone Number (03XX-XXXXXXX)">
-                    <input type="text" id="custCity" class="form-input" placeholder="City (e.g. Karachi, Lahore)">
+                    <input type="text" id="custPhone" class="form-input" placeholder="Phone Number">
+                    <input type="text" id="custCity" class="form-input" placeholder="City">
                     <input type="text" id="custAddress" class="form-input" placeholder="Complete Delivery Address">
                     <button class="place-order-btn" id="orderBtn" onclick="submitOrder()">Add to Cart & Order Now</button>
                 </div>
@@ -577,17 +564,16 @@
     </div>
 
     <footer>
-        <strong>VELTRAX</strong> • FOUNDED BY <a href="https://www.instagram.com/maventorfitness?obrf=b215N2xqMHBwY2M5" target="_blank" class="founder-link">@MAVENTORFITNESS</a><br><br>
+        <strong>VELTRAX</strong> • FOUNDED BY <a href="https://instagram.com" target="_blank" class="founder-link">@MAVENTORFITNESS</a><br><br>
         BUILT ONLY FOR DISCIPLINED MINDS • NOT FOR AVERAGE PEOPLE<br>
         <a href="admin.html" class="admin-link">Store Backend</a>
     </footer>
 
     <script>
-        const WHATSAPP_NUMBER = "923000000000";
+        const WHATSAPP_NUMBER = "923112300577";
         const SUPABASE_URL = "";
         const SUPABASE_ANON_KEY = "";
 
-        // Hero Auto-Slider
         let currentSlide = 0;
         const slides = document.querySelectorAll(".slide");
         const dots = document.querySelectorAll(".dot");
@@ -606,8 +592,8 @@
                 collection: "discipline",
                 title: "Discipline Armor — Edition 01",
                 price: "Rs. 2,800",
-                badge: "LIMITED 25 PIECES",
-                description: "Engineered for high-output training and cold-weather resilience. Built exclusively for disciplined individuals who refuse to blend in.",
+                badge: "LIMITED 25",
+                description: "Heavyweight combat fleece designed for training and cold-weather resilience.",
                 front_img: "hoodie1_front.jpg",
                 back_img: "hoodie1_back.jpg"
             },
@@ -615,8 +601,8 @@
                 collection: "discipline",
                 title: "Combat Heavyweight Pullover",
                 price: "Rs. 2,950",
-                badge: "FOUNDERS DROP",
-                description: "Athletic combat cut designed for unrestricted movement during intense sessions. Delivered with official Founders Edition verification.",
+                badge: "EDITION 01",
+                description: "Athletic combat cut built for unrestricted movement and durability.",
                 front_img: "hoodie2_front.jpg",
                 back_img: "hoodie2_back.jpg"
             },
@@ -625,7 +611,7 @@
                 title: "VELTRAX Obsidian Hoodie",
                 price: "Rs. 2,700",
                 badge: "CORE LINE",
-                description: "Ultra-minimalist heavyweight obsidian fleece with zero clutter. Crafted individually after order confirmation.",
+                description: "Minimalist heavyweight black fleece crafted individually upon order.",
                 front_img: "hoodie3_front.jpg",
                 back_img: "hoodie3_back.jpg"
             },
@@ -634,7 +620,7 @@
                 title: "VELTRAX Stealth Grey Hoodie",
                 price: "Rs. 2,700",
                 badge: "HEAVY FLEECE",
-                description: "Pure monochrome charcoal armor built for everyday discipline and warmth.",
+                description: "Clean monochrome charcoal hoodie built for everyday discipline.",
                 front_img: "hoodie4_front.jpg",
                 back_img: "hoodie4_back.jpg"
             }
@@ -693,7 +679,7 @@
             document.getElementById("detailBadge").innerText = currentProduct.badge || "EDITION 01";
             document.getElementById("detailTitle").innerText = currentProduct.title;
             document.getElementById("detailPrice").innerText = currentProduct.price;
-            document.getElementById("detailDesc").innerText = currentProduct.description || "Engineered for disciplined minds. Not for average people.";
+            document.getElementById("detailDesc").innerText = currentProduct.description || "Built only for disciplined minds.";
             document.getElementById("detailMainImg").src = currentProduct.front_img;
             document.getElementById("thumbFront").src = currentProduct.front_img;
             document.getElementById("thumbBack").src = currentProduct.back_img || currentProduct.front_img;
@@ -774,3 +760,4 @@
     </script>
 </body>
 </html>
+
