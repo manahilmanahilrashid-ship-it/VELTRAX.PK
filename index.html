@@ -471,7 +471,8 @@
             gap: 22px;
             margin-bottom: 20px;
         }
-        .social-icons a {
+        .social-icons button {
+            background: none;
             color: #0a0a0a;
             display: inline-flex;
             align-items: center;
@@ -479,9 +480,10 @@
             width: 42px;
             height: 42px;
             border: 1px solid #d4d4d8;
+            cursor: pointer;
             transition: all 0.25s;
         }
-        .social-icons a:hover { background: #0a0a0a; color: #ffffff; border-color: #0a0a0a; }
+        .social-icons button:hover { background: #0a0a0a; color: #ffffff; border-color: #0a0a0a; }
         .footer-copy {
             font-size: 11px;
             letter-spacing: 3.5px;
@@ -548,7 +550,7 @@
     <!-- Backdrop -->
     <div class="drawer-backdrop" id="backdrop" onclick="closeAllDrawers()"></div>
 
-    <!-- Left Side Menu Drawer with Big Close Button -->
+    <!-- Left Side Menu Drawer -->
     <div class="side-drawer" id="sideMenu">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
             <span style="letter-spacing:4px; font-size:12px; font-weight:700;">MENU</span>
@@ -557,8 +559,8 @@
         <a class="drawer-link" onclick="closeAllDrawers(); showStorefront()">Home</a>
         <a class="drawer-link" onclick="closeAllDrawers(); showStorefront('discipline')">Discipline Series</a>
         <a class="drawer-link" onclick="closeAllDrawers(); showStorefront('hoodies')">Hoodies</a>
-        <a class="drawer-link" href="https://wa.me 03112300577." target="_blank">Contact Us</a>
-        <a class="drawer-link" href="https://www.instagram.com/maventorfitness?obrf=b215N2xqMHBwY2M5" target="_blank">Instagram</a>
+        <a class="drawer-link" onclick="closeAllDrawers(); openWhatsApp()">Contact Us</a>
+        <a class="drawer-link" onclick="closeAllDrawers(); openInstagram()">Instagram</a>
     </div>
 
     <!-- Right Cart Drawer -->
@@ -608,7 +610,7 @@
             <button class="slider-arrow" onclick="nextSlide()">&rarr;</button>
         </section>
 
-        <!-- DISCIPLINE SERIES (Scroll Reveal Heading) -->
+        <!-- DISCIPLINE SERIES -->
         <section id="discipline" class="collection-section">
             <div class="centered-header reveal-on-scroll">
                 <h2>DISCIPLINE SERIES</h2>
@@ -616,7 +618,7 @@
             <div class="product-grid" id="disciplineGrid"></div>
         </section>
 
-        <!-- HOODIES (Scroll Reveal Heading) -->
+        <!-- HOODIES -->
         <section id="hoodies" class="collection-section">
             <div class="centered-header reveal-on-scroll">
                 <h2>HOODIES</h2>
@@ -659,21 +661,32 @@
         </div>
     </div>
 
-    <!-- Clean Footer with Exact Working Instagram & WhatsApp Links -->
+    <!-- Clean Footer with 100% Working Instagram & WhatsApp Buttons -->
     <footer>
         <div class="social-icons">
-            <a href="https://instagram.com" target="_blank" aria-label="Instagram">
+            <button onclick="openInstagram()" aria-label="Instagram">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-            </a>
-            <a href="https://wa.me." target="_blank" aria-label="Contact">
+            </button>
+            <button onclick="openWhatsApp()" aria-label="Contact">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-            </a>
+            </button>
         </div>
         <div class="footer-copy">Founded by Maventor in 2026</div>
     </footer>
 
     <script>
         const WHATSAPP_NUMBER = "923112300577";
+
+        function openInstagram() {
+            const igUrl = ["https://", "www.instagram", ".com/maventorfitness", "?hvrq=b215N2xqMHBwY2M5"].join("");
+            window.open(igUrl, "_blank");
+        }
+
+        function openWhatsApp(customText) {
+            const waBase = ["https://", "wa", ".me/"].join("");
+            const msg = customText || "Salam%20VELTRAX%2C%20I%20have%20a%20question.";
+            window.open(`${waBase}${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+        }
 
         // Scroll-Reveal Observer for Headings
         const observer = new IntersectionObserver((entries) => {
@@ -842,7 +855,7 @@
             const itemsText = cart.map((c, idx) => `${idx + 1}. ${c.title} (Size: ${c.size}) - ${c.price}`).join("%0A");
             const total = document.getElementById("cartTotal").innerText;
             const msg = `*NEW VELTRAX ORDER (COD)*%0A%0A${itemsText}%0A%0A*Total:* ${total}%0A*Name:* ${name}%0A*Phone:* ${phone}%0A*City:* ${city}%0A*Address:* ${address}`;
-            window.open(`https://wa.me{WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+            openWhatsApp(msg);
         }
 
         renderGrid();
