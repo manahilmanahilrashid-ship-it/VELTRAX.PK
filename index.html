@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VELTRAX — Official Store</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background-color: #ffffff; color: #0a0a0a; overflow-x: hidden; }
+
+        /* Top Announcement Bar */
+        .announcement-bar {
+            background: #0a0a0a;
+            color: #ffffff;
+            text-align: center;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 2.5px;
+            padding: 10px 12px;
+            text-transform: uppercase;
+        }
+
+        /* Clean Luxury Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid #e5e5e5;
+            padding: 18px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .nav-links { display: flex; gap: 26px; }
+        .nav-links a {
+            color: #52525b;
+            text-decoration: none;
+            font-size: 11.5px;
+            font-weight: 600;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: #0a0a0a; }
+        .brand-logo {
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: 6px;
+            color: #0a0a0a;
+            text-decoration: none;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+        .edition-tag {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.8px;
+            color: #0a0a0a;
+            border: 1px solid #0a0a0a;
+            padding: 7px 14px;
+            text-transform: uppercase;
+        }
+
+        /* Top Auto-Sliding Fighter Banner */
+        .hero-slider {
+            position: relative;
+            width: 100%;
+            height: 460px;
+            overflow: hidden;
+            background: #0f0f11;
+        }
+        .slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            pointer-events: none;
+        }
+        .slide.active { opacity: 1; z-index: 2; pointer-events: auto; }
+        .slide-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center 20%;
+            filter: contrast(112%) brightness(62%);
+            transform: scale(1);
+            transition: transform 8s ease-out;
+        }
+        .slide.active .slide-bg { transform: scale(1.07); }
+        .slide-content {
+            position: relative;
+            z-index: 3;
+            color: #ffffff;
+            padding: 0 20px;
+            max-width: 680px;
+        }
+        .slide-kicker {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #e4e4e7;
+            margin-bottom: 10px;
+        }
+        .slide-content h1 {
+            font-size: 38px;
+            font-weight: 800;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.7);
+        }
+        .slide-content p {
+            font-size: 13.5px;
+            color: #f4f4f5;
+            letter-spacing: 0.8px;
+            margin-bottom: 24px;
+        }
+        .hero-btn {
+            display: inline-block;
+            background: #ffffff;
+            color: #0a0a0a;
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            padding: 13px 30px;
+            text-decoration: none;
+            text-transform: uppercase;
+            cursor: pointer;
+            border: none;
+            transition: all 0.25s;
+        }
+        .hero-btn:hover { background: #0a0a0a; color: #ffffff; }
+        .slider-dots {
+            position: absolute;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 5;
+            display: flex;
+            gap: 10px;
+        }
+        .dot {
+            width: 28px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.35);
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .dot.active { background: #ffffff; }
+
+        /* Clean Running Marquee Ticker */
+        .marquee-wrapper {
+            background: #f8f8f8;
+            border-bottom: 1px solid #eaeaea;
+            padding: 12px 0;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .marquee-track { display: inline-block; animation: marqueeScroll 25s linear infinite; }
+        .marquee-track span {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            color: #3f3f46;
+            text-transform: uppercase;
+            margin-right: 50px;
+        }
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Storefront Sections (Pure White Background) */
+        .collection-section {
+            max-width: 1200px;
+            margin: 68px auto;
+            padding: 0 24px;
+        }
+
+        /* Centered Animated Section Header + 3 Motivation Lines */
+        .centered-header {
+            text-align: center;
+            max-width: 620px;
+            margin: 0 auto 42px;
+            animation: floatReveal 1.2s ease forwards;
+        }
+        @keyframes floatReveal {
+            0% { opacity: 0; transform: translateY(18px); letter-spacing: 1px; }
+            100% { opacity: 1; transform: translateY(0); letter-spacing: 4px; }
+        }
+        .centered-header h2 {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #0a0a0a;
+            margin-bottom: 14px;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        .centered-header h2::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 25%;
+            width: 50%;
+            height: 2px;
+            background: #0a0a0a;
+            animation: lineExpand 1.6s ease-in-out infinite alternate;
+        }
+        @keyframes lineExpand {
+            0% { left: 30%; width: 40%; }
+            100% { left: 10%; width: 80%; }
+        }
+        .motivation-lines {
+            font-size: 13px;
+            color: #52525b;
+            line-height: 1.8;
+            letter-spacing: 0.6px;
+        }
+
+        /* Animated Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+            gap: 32px;
+        }
+        .product-card {
+            background: #ffffff;
+            cursor: pointer;
+            transition: transform 0.35s ease;
+        }
+        .product-card:hover { transform: translateY(-4px); }
+        .img-container {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            overflow: hidden;
+            background: #f4f4f5;
+            margin-bottom: 14px;
+        }
+        .img-container img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.45s ease, transform 0.65s ease;
+        }
+        .img-front { opacity: 1; z-index: 1; }
+        .img-back { opacity: 0; z-index: 2; }
+        .product-card:hover .img-back { opacity: 1; transform: scale(1.04); }
+        .product-card:hover .img-front { opacity: 0; }
+
+        .edition-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            z-index: 4;
+            background: #ffffff;
+            color: #0a0a0a;
+            font-size: 9.5px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 5px 9px;
+            text-transform: uppercase;
+        }
+        .product-title {
+            font-size: 13.5px;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            color: #0a0a0a;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+        .product-price-row { display: flex; justify-content: space-between; align-items: center; }
+        .product-price { font-size: 13px; color: #52525b; font-weight: 500; }
+        .order-link {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: #0a0a0a;
+            text-transform: uppercase;
+            border-bottom: 1px solid #0a0a0a;
+            padding-bottom: 1px;
+        }
+
+        /* FULL PRODUCT DETAIL PAGE VIEW */
+        #productDetailView {
+            display: none;
+            max-width: 1140px;
+            margin: 40px auto 80px;
+            padding: 0 24px;
+            animation: fadeIn 0.4s ease;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .back-btn {
+            display: inline-block;
+            background: none;
+            border: none;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #52525b;
+            cursor: pointer;
+            margin-bottom: 28px;
+        }
+        .back-btn:hover { color: #0a0a0a; }
+        .detail-layout {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 48px;
+            align-items: start;
+        }
+        .detail-gallery { display: flex; flex-direction: column; gap: 14px; }
+        .main-detail-img {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            object-fit: cover;
+            background: #f4f4f5;
+        }
+        .thumb-row { display: flex; gap: 12px; }
+        .thumb-img {
+            width: 80px;
+            height: 105px;
+            object-fit: cover;
+            cursor: pointer;
+            border: 1.5px solid transparent;
+            opacity: 0.7;
+        }
+        .thumb-img.active, .thumb-img:hover { border-color: #0a0a0a; opacity: 1; }
+        .detail-info h1 {
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .detail-price {
+            font-size: 18px;
+            font-weight: 600;
+            color: #27272a;
+            margin-bottom: 20px;
+        }
+        .detail-desc {
+            font-size: 13.5px;
+            color: #52525b;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            border-top: 1px solid #e4e4e7;
+            border-bottom: 1px solid #e4e4e7;
+            padding: 18px 0;
+        }
+        .spec-list { list-style: none; margin-bottom: 24px; font-size: 13px; color: #3f3f46; }
+        .spec-list li { margin-bottom: 7px; }
+        .size-label { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; margin-bottom: 8px; display: block; }
+        .size-selector { display: flex; gap: 10px; margin-bottom: 22px; }
+        .size-btn {
+            flex: 1;
+            padding: 12px;
+            background: #ffffff;
+            border: 1px solid #d4d4d8;
+            color: #0a0a0a;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .size-btn.active { background: #0a0a0a; color: #ffffff; border-color: #0a0a0a; }
+        .checkout-box {
+            background: #fafafa;
+            border: 1px solid #e4e4e7;
+            padding: 20px;
+        }
+        .checkout-box h4 {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+        .form-input {
+            width: 100%;
+            background: #ffffff;
+            border: 1px solid #d4d4d8;
+            padding: 11px 12px;
+            font-size: 13px;
+            margin-bottom: 10px;
+            outline: none;
+        }
+        .form-input:focus { border-color: #0a0a0a; }
+        .place-order-btn {
+            width: 100%;
+            background: #0a0a0a;
+            color: #ffffff;
+            border: none;
+            padding: 15px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            margin-top: 4px;
+        }
+        .place-order-btn:hover { background: #27272a; }
+
+        /* Footer */
+        footer {
+            background: #fafafa;
+            border-top: 1px solid #e4e4e7;
+            padding: 44px 20px;
+            text-align: center;
+            color: #71717a;
+            font-size: 11.5px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        footer a.founder-link {
+            color: #0a0a0a;
+            font-weight: 700;
+            text-decoration: none;
+            border-bottom: 1px solid #0a0a0a;
+            padding-bottom: 2px;
+        }
+        .admin-link {
+            display: inline-block;
+            margin-top: 18px;
+            font-size: 10.5px;
+            color: #a1a1aa;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero-slider { height: 370px; }
+            .slide-content h1 { font-size: 25px; }
+            .detail-layout { grid-template-columns: 1fr; gap: 28px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="announcement-bar">
+        Built Only For Disciplined Minds • Not For Average People
+    </div>
+
+    <header>
+        <nav class="nav-links">
+            <a onclick="showStorefront('discipline')">Discipline Series</a>
+            <a onclick="showStorefront('hoodies')">Hoodies</a>
+        </nav>
+        <a class="brand-logo" onclick="showStorefront()">VELTRAX</a>
+        <div class="edition-tag">Edition 01</div>
+    </header>
+
+    <!-- MAIN STOREFRONT VIEW -->
+    <div id="storefrontView">
+        <!-- Top Auto-Sliding Fighter Banner -->
+        <section class="hero-slider">
+            <div class="slide active">
+                <!-- Aapki bheji hui Fighting Pic (GitHub mein fighter1.jpg ke naam se upload karein) -->
+                <div class="slide-bg" style="background-image: url('fighter1.jpg');"></div>
+                <div class="slide-content">
+                    <div class="slide-kicker">VELTRAX // EDITION 01</div>
+                    <h1>FOR FIGHTING COLLECTION</h1>
+                    <p>Engineered for fighters who choose discipline over comfort. Not for average people.</p>
+                    <button class="hero-btn" onclick="showStorefront('discipline')">Explore Collection</button>
+                </div>
+            </div>
+            <div class="slide">
+                <div class="slide-bg" style="background-image: url('fighter2.jpg');"></div>
+                <div class="slide-content">
+                    <div class="slide-kicker">CORE HEAVYWEIGHT ARMOR</div>
+                    <h1>HOODIES COLLECTION</h1>
+                    <p>Minimalist heavyweight fleece crafted individually upon order allocation.</p>
+                    <button class="hero-btn" onclick="showStorefront('hoodies')">View Hoodies</button>
+                </div>
+            </div>
+            <div class="slider-dots">
+                <div class="dot active" onclick="goToSlide(0)"></div>
+                <div class="dot" onclick="goToSlide(1)"></div>
+            </div>
+        </section>
+
+        <!-- Clean Running Marquee -->
+        <div class="marquee-wrapper">
+            <div class="marquee-track">
+                <span>VELTRAX // FOUNDERS EDITION 01</span>
+                <span>BUILT ONLY FOR DISCIPLINED MINDS</span>
+                <span>NOT FOR AVERAGE PEOPLE</span>
+                <span>CASH ON DELIVERY ACROSS PAKISTAN</span>
+                <span>VELTRAX // FOUNDERS EDITION 01</span>
+                <span>BUILT ONLY FOR DISCIPLINED MINDS</span>
+                <span>NOT FOR AVERAGE PEOPLE</span>
+                <span>CASH ON DELIVERY ACROSS PAKISTAN</span>
+            </div>
+        </div>
+
+        <!-- COLLECTION 01: DISCIPLINE SERIES (Centered Animated Heading + 3 Motivation Lines) -->
+        <section id="discipline" class="collection-section">
+            <div class="centered-header">
+                <h2>DISCIPLINE SERIES</h2>
+                <div class="motivation-lines">
+                    Built for the ones who train when no one is watching.<br>
+                    Comfort creates weakness; relentless discipline builds champions.<br>
+                    Wear the mindset that separates fighters from average people.
+                </div>
+            </div>
+            <div class="product-grid" id="disciplineGrid"></div>
+        </section>
+
+        <!-- COLLECTION 02: HOODIES -->
+        <section id="hoodies" class="collection-section">
+            <div class="centered-header">
+                <h2>HOODIES</h2>
+                <div class="motivation-lines">
+                    Heavyweight minimalist armor crafted for cold-weather resilience.<br>
+                    Clean silhouette, zero noise, and precision-engineered comfort.<br>
+                    Produced in strictly limited numbers upon order confirmation.
+                </div>
+            </div>
+            <div class="product-grid" id="hoodiesGrid"></div>
+        </section>
+    </div>
+
+    <!-- FULL PRODUCT DETAIL PAGE VIEW -->
+    <div id="productDetailView">
+        <button class="back-btn" onclick="showStorefront()">&larr; Back to Collections</button>
+        <div class="detail-layout">
+            <div class="detail-gallery">
+                <img id="detailMainImg" src="" alt="Product" class="main-detail-img">
+                <div class="thumb-row">
+                    <img id="thumbFront" src="" class="thumb-img active" onclick="switchDetailImg(this, 'front')">
+                    <img id="thumbBack" src="" class="thumb-img" onclick="switchDetailImg(this, 'back')">
+                </div>
+            </div>
+
+            <div class="detail-info">
+                <div id="detailBadge" style="font-size:11px; font-weight:700; letter-spacing:2px; color:#71717a; margin-bottom:8px;">EDITION 01</div>
+                <h1 id="detailTitle">Product Name</h1>
+                <div class="detail-price" id="detailPrice">Rs. 2,800</div>
+                <p class="detail-desc" id="detailDesc"></p>
+                <ul class="spec-list">
+                    <li>• <b>Fabric:</b> Heavyweight Brushed Combat Fleece</li>
+                    <li>• <b>Production:</b> Custom-crafted upon order allocation</li>
+                    <li>• <b>Authenticity:</b> Includes numbered VELTRAX Founders Card</li>
+                    <li>• <b>Delivery:</b> Cash on Delivery across Pakistan (3–4 Days)</li>
+                </ul>
+
+                <span class="size-label">SELECT SIZE</span>
+                <div class="size-selector">
+                    <button class="size-btn" onclick="selectSize(this, 'S')">S</button>
+                    <button class="size-btn active" onclick="selectSize(this, 'M')">M</button>
+                    <button class="size-btn" onclick="selectSize(this, 'L')">L</button>
+                    <button class="size-btn" onclick="selectSize(this, 'XL')">XL</button>
+                </div>
+
+                <div class="checkout-box">
+                    <h4>Add To Cart & Confirm Order (COD)</h4>
+                    <input type="text" id="custName" class="form-input" placeholder="Full Name">
+                    <input type="text" id="custPhone" class="form-input" placeholder="Phone Number (03XX-XXXXXXX)">
+                    <input type="text" id="custCity" class="form-input" placeholder="City (e.g. Karachi, Lahore)">
+                    <input type="text" id="custAddress" class="form-input" placeholder="Complete Delivery Address">
+                    <button class="place-order-btn" id="orderBtn" onclick="submitOrder()">Add to Cart & Order Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <strong>VELTRAX</strong> • FOUNDED BY <a href="https://www.instagram.com/maventorfitness?obrf=b215N2xqMHBwY2M5" target="_blank" class="founder-link">@MAVENTORFITNESS</a><br><br>
+        BUILT ONLY FOR DISCIPLINED MINDS • NOT FOR AVERAGE PEOPLE<br>
+        <a href="admin.html" class="admin-link">Store Backend</a>
+    </footer>
+
+    <script>
+        const WHATSAPP_NUMBER = "923000000000";
+        const SUPABASE_URL = "";
+        const SUPABASE_ANON_KEY = "";
+
+        // Hero Auto-Slider
+        let currentSlide = 0;
+        const slides = document.querySelectorAll(".slide");
+        const dots = document.querySelectorAll(".dot");
+
+        function goToSlide(n) {
+            slides[currentSlide].classList.remove("active");
+            dots[currentSlide].classList.remove("active");
+            currentSlide = n;
+            slides[currentSlide].classList.add("active");
+            dots[currentSlide].classList.add("active");
+        }
+        setInterval(() => goToSlide((currentSlide + 1) % slides.length), 5000);
+
+        let products = [
+            {
+                collection: "discipline",
+                title: "Discipline Armor — Edition 01",
+                price: "Rs. 2,800",
+                badge: "LIMITED 25 PIECES",
+                description: "Engineered for high-output training and cold-weather resilience. Built exclusively for disciplined individuals who refuse to blend in.",
+                front_img: "hoodie1_front.jpg",
+                back_img: "hoodie1_back.jpg"
+            },
+            {
+                collection: "discipline",
+                title: "Combat Heavyweight Pullover",
+                price: "Rs. 2,950",
+                badge: "FOUNDERS DROP",
+                description: "Athletic combat cut designed for unrestricted movement during intense sessions. Delivered with official Founders Edition verification.",
+                front_img: "hoodie2_front.jpg",
+                back_img: "hoodie2_back.jpg"
+            },
+            {
+                collection: "hoodies",
+                title: "VELTRAX Obsidian Hoodie",
+                price: "Rs. 2,700",
+                badge: "CORE LINE",
+                description: "Ultra-minimalist heavyweight obsidian fleece with zero clutter. Crafted individually after order confirmation.",
+                front_img: "hoodie3_front.jpg",
+                back_img: "hoodie3_back.jpg"
+            },
+            {
+                collection: "hoodies",
+                title: "VELTRAX Stealth Grey Hoodie",
+                price: "Rs. 2,700",
+                badge: "HEAVY FLEECE",
+                description: "Pure monochrome charcoal armor built for everyday discipline and warmth.",
+                front_img: "hoodie4_front.jpg",
+                back_img: "hoodie4_back.jpg"
+            }
+        ];
+
+        async function loadStoreProducts() {
+            if (SUPABASE_URL && SUPABASE_ANON_KEY) {
+                try {
+                    const res = await fetch(`${SUPABASE_URL}/rest/v1/products?select=*&order=id.asc`, {
+                        headers: {
+                            "apikey": SUPABASE_ANON_KEY,
+                            "Authorization": `Bearer ${SUPABASE_ANON_KEY}`
+                        }
+                    });
+                    const data = await res.json();
+                    if (Array.isArray(data) && data.length > 0) products = data;
+                } catch (e) { console.log("Using default products"); }
+            }
+            renderGrid();
+        }
+
+        function renderGrid() {
+            const disciplineGrid = document.getElementById("disciplineGrid");
+            const hoodiesGrid = document.getElementById("hoodiesGrid");
+            disciplineGrid.innerHTML = "";
+            hoodiesGrid.innerHTML = "";
+
+            products.forEach((item, index) => {
+                const cardHTML = `
+                    <div class="product-card" onclick="openProductDetail(${index})">
+                        <div class="img-container">
+                            <div class="edition-badge">${item.badge || 'EDITION 01'}</div>
+                            <img src="${item.front_img}" alt="${item.title}" class="img-front">
+                            <img src="${item.back_img || item.front_img}" alt="${item.title} Back" class="img-back">
+                        </div>
+                        <div class="product-title">${item.title}</div>
+                        <div class="product-price-row">
+                            <span class="product-price">${item.price}</span>
+                            <span class="order-link">View Details</span>
+                        </div>
+                    </div>
+                `;
+                if (item.collection === "discipline") {
+                    disciplineGrid.innerHTML += cardHTML;
+                } else {
+                    hoodiesGrid.innerHTML += cardHTML;
+                }
+            });
+        }
+
+        let currentProduct = null;
+        let selectedSize = "M";
+
+        function openProductDetail(index) {
+            currentProduct = products[index];
+            document.getElementById("detailBadge").innerText = currentProduct.badge || "EDITION 01";
+            document.getElementById("detailTitle").innerText = currentProduct.title;
+            document.getElementById("detailPrice").innerText = currentProduct.price;
+            document.getElementById("detailDesc").innerText = currentProduct.description || "Engineered for disciplined minds. Not for average people.";
+            document.getElementById("detailMainImg").src = currentProduct.front_img;
+            document.getElementById("thumbFront").src = currentProduct.front_img;
+            document.getElementById("thumbBack").src = currentProduct.back_img || currentProduct.front_img;
+
+            document.getElementById("storefrontView").style.display = "none";
+            document.getElementById("productDetailView").style.display = "block";
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function showStorefront(sectionId) {
+            document.getElementById("productDetailView").style.display = "none";
+            document.getElementById("storefrontView").style.display = "block";
+            if (sectionId) {
+                document.getElementById(sectionId).scrollIntoView({ behavior: "smooth" });
+            } else {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+        }
+
+        function switchDetailImg(thumb, side) {
+            document.querySelectorAll(".thumb-img").forEach(t => t.classList.remove("active"));
+            thumb.classList.add("active");
+            document.getElementById("detailMainImg").src = side === "front" ? currentProduct.front_img : (currentProduct.back_img || currentProduct.front_img);
+        }
+
+        function selectSize(btn, size) {
+            document.querySelectorAll(".size-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            selectedSize = size;
+        }
+
+        async function submitOrder() {
+            const name = document.getElementById("custName").value.trim();
+            const phone = document.getElementById("custPhone").value.trim();
+            const city = document.getElementById("custCity").value.trim();
+            const address = document.getElementById("custAddress").value.trim();
+            const btn = document.getElementById("orderBtn");
+
+            if (!name || !phone || !city || !address) {
+                alert("Please enter your Name, Phone, City, and Address.");
+                return;
+            }
+
+            btn.innerText = "Saving Order...";
+            btn.disabled = true;
+
+            if (SUPABASE_URL && SUPABASE_ANON_KEY) {
+                try {
+                    await fetch(`${SUPABASE_URL}/rest/v1/orders`, {
+                        method: "POST",
+                        headers: {
+                            "apikey": SUPABASE_ANON_KEY,
+                            "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            product_title: currentProduct.title,
+                            price: currentProduct.price,
+                            size: selectedSize,
+                            customer_name: name,
+                            phone: phone,
+                            city: city,
+                            address: address,
+                            status: "Pending"
+                        })
+                    });
+                } catch (e) { console.error(e); }
+            }
+
+            const text = `*NEW VELTRAX ORDER (COD)*%0A%0A*Item:* ${currentProduct.title}%0A*Price:* ${currentProduct.price}%0A*Size:* ${selectedSize}%0A*Name:* ${name}%0A*Phone:* ${phone}%0A*City:* ${city}%0A*Address:* ${address}`;
+            window.open(`https://wa.me{WHATSAPP_NUMBER}?text=${text}`, "_blank");
+
+            btn.innerText = "Add to Cart & Order Now";
+            btn.disabled = false;
+        }
+
+        loadStoreProducts();
+    </script>
+</body>
+</html>
