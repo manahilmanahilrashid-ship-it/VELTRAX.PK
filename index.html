@@ -5,35 +5,35 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VELTRAX — Official Store</title>
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Helvetica Neue', 'Inter', Arial, sans-serif; }
         html { scroll-behavior: smooth; }
-        body { background-color: #ffffff; color: #0a0a0a; overflow-x: hidden; }
+        body { background-color: #ffffff; color: #0a0a0a; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
 
         /* Top Sliding Announcement Bar */
         .top-ticker {
             background: #0a0a0a;
             color: #ffffff;
-            padding: 9px 0;
+            padding: 10px 0;
             overflow: hidden;
             white-space: nowrap;
-            font-size: 11px;
-            font-weight: 500;
-            letter-spacing: 2.5px;
+            font-size: 10.5px;
+            font-weight: 400;
+            letter-spacing: 3.5px;
             text-transform: uppercase;
         }
-        .ticker-move { display: inline-block; animation: tickerRun 22s linear infinite; }
-        .ticker-move span { margin-right: 60px; }
+        .ticker-move { display: inline-block; animation: tickerRun 26s linear infinite; }
+        .ticker-move span { margin-right: 70px; }
         @keyframes tickerRun { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
-        /* Header: Left Menu | Center VELTRAX | Right Search & Cart */
+        /* Header: Eleven 17 Spaced-Out Luxury Style */
         header {
             position: sticky;
             top: 0;
             z-index: 100;
-            background: rgba(255, 255, 255, 0.97);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid #e5e5e5;
-            padding: 16px 28px;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid #eeeeee;
+            padding: 20px 36px;
             display: grid;
             grid-template-columns: 1fr auto 1fr;
             align-items: center;
@@ -45,97 +45,114 @@
             cursor: pointer;
             display: inline-flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
             color: #0a0a0a;
-            font-size: 12px;
-            font-weight: 600;
-            letter-spacing: 1.5px;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 3px;
             text-transform: uppercase;
         }
         .brand-logo {
-            font-size: 24px;
-            font-weight: 900;
-            letter-spacing: 6px;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 9px;
             color: #0a0a0a;
             text-decoration: none;
             text-transform: uppercase;
             cursor: pointer;
             text-align: center;
+            padding-left: 9px;
         }
         .header-right {
             display: flex;
             justify-content: flex-end;
             align-items: center;
-            gap: 20px;
+            gap: 24px;
         }
         .cart-badge {
             background: #0a0a0a;
             color: #ffffff;
             font-size: 10px;
-            font-weight: 700;
-            padding: 2px 6px;
+            font-weight: 600;
+            padding: 2px 7px;
             border-radius: 10px;
+            letter-spacing: 0;
         }
 
-        /* Live Search Bar Dropdown */
+        /* Live Search Bar Box */
         .search-bar-box {
             display: none;
             background: #fafafa;
-            border-bottom: 1px solid #e4e4e7;
-            padding: 14px 28px;
+            border-bottom: 1px solid #eeeeee;
+            padding: 16px 28px;
             text-align: center;
         }
         .search-input {
             width: 100%;
-            max-width: 520px;
-            padding: 10px 14px;
+            max-width: 540px;
+            padding: 12px 16px;
             border: 1px solid #d4d4d8;
-            font-size: 13px;
+            font-size: 12.5px;
+            letter-spacing: 1.5px;
             outline: none;
         }
 
-        /* Side Menu Drawer */
+        /* Side Menu Drawer with Big Close Button */
         .side-drawer {
             position: fixed;
             top: 0;
-            left: -290px;
-            width: 280px;
+            left: -310px;
+            width: 300px;
             height: 100vh;
             background: #ffffff;
             border-right: 1px solid #e4e4e7;
             z-index: 250;
-            padding: 28px 24px;
-            transition: left 0.3s ease;
+            padding: 28px;
+            transition: left 0.35s ease;
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 22px;
         }
         .side-drawer.open { left: 0; }
+        .close-drawer-btn {
+            background: #f4f4f5;
+            border: none;
+            width: 38px;
+            height: 38px;
+            font-size: 24px;
+            line-height: 1;
+            color: #0a0a0a;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .close-drawer-btn:hover { background: #0a0a0a; color: #ffffff; }
         .drawer-link {
             text-decoration: none;
             color: #0a0a0a;
-            font-size: 13px;
-            font-weight: 700;
-            letter-spacing: 2px;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 3px;
             text-transform: uppercase;
-            padding-bottom: 12px;
+            padding-bottom: 14px;
             border-bottom: 1px solid #f4f4f5;
             cursor: pointer;
         }
 
-        /* Cart Drawer (Right Side) */
+        /* Right Cart Drawer */
         .cart-drawer {
             position: fixed;
             top: 0;
-            right: -360px;
-            width: 340px;
+            right: -370px;
+            width: 350px;
             max-width: 92vw;
             height: 100vh;
             background: #ffffff;
             border-left: 1px solid #e4e4e7;
             z-index: 250;
-            padding: 24px;
-            transition: right 0.3s ease;
+            padding: 28px;
+            transition: right 0.35s ease;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -150,11 +167,11 @@
             display: none;
         }
 
-        /* Hero Fighter Banner (Exact Sketch Layout) */
+        /* Hero Fighter Banner */
         .hero-slider {
             position: relative;
             width: 100%;
-            height: 450px;
+            height: 470px;
             overflow: hidden;
             background: #0f0f11;
         }
@@ -175,7 +192,7 @@
             inset: 0;
             background-size: cover;
             background-position: center 20%;
-            filter: contrast(112%) brightness(62%);
+            filter: contrast(112%) brightness(60%);
             transform: scale(1);
             transition: transform 8s ease-out;
         }
@@ -184,39 +201,39 @@
             position: relative;
             z-index: 3;
             color: #ffffff;
-            padding: 0 20px;
-            max-width: 640px;
+            padding: 0 24px;
+            max-width: 720px;
         }
-        .hero-quote {
-            font-size: 13px;
+        .hero-kicker {
+            font-size: 11px;
             font-weight: 500;
-            letter-spacing: 2.5px;
-            color: #e4e4e7;
-            margin-bottom: 10px;
+            letter-spacing: 4.5px;
+            color: #d4d4d8;
+            margin-bottom: 14px;
             text-transform: uppercase;
         }
         .slide-content h1 {
-            font-size: 38px;
-            font-weight: 800;
-            letter-spacing: 4px;
+            font-size: 36px;
+            font-weight: 600;
+            letter-spacing: 7px;
             text-transform: uppercase;
-            margin-bottom: 10px;
+            margin-bottom: 14px;
         }
         .hero-sub {
-            font-size: 12.5px;
-            letter-spacing: 3px;
-            color: #d4d4d8;
-            text-transform: uppercase;
-            margin-bottom: 24px;
+            font-size: 13px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            color: #e4e4e7;
+            margin-bottom: 28px;
         }
         .hero-btn {
             display: inline-block;
             background: #ffffff;
             color: #0a0a0a;
-            font-size: 11.5px;
-            font-weight: 700;
-            letter-spacing: 2px;
-            padding: 13px 28px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 3.5px;
+            padding: 14px 32px;
             text-transform: uppercase;
             cursor: pointer;
             border: none;
@@ -226,37 +243,42 @@
         .slider-arrow {
             position: absolute;
             top: 50%;
-            right: 22px;
+            right: 24px;
             transform: translateY(-50%);
             z-index: 5;
-            background: rgba(255,255,255,0.18);
-            border: 1px solid rgba(255,255,255,0.4);
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.35);
             color: #ffffff;
-            width: 38px;
-            height: 38px;
+            width: 40px;
+            height: 40px;
             cursor: pointer;
             font-size: 16px;
         }
 
-        /* Section Titles (Centered Animated) */
+        /* Scroll-Reveal Animation for Section Headings */
         .collection-section {
-            max-width: 1220px;
-            margin: 64px auto;
-            padding: 0 24px;
+            max-width: 1240px;
+            margin: 76px auto;
+            padding: 0 28px;
         }
         .centered-header {
             text-align: center;
-            margin-bottom: 38px;
-            animation: fadeSlide 1s ease forwards;
+            margin-bottom: 46px;
+            opacity: 0;
+            transform: translateY(36px);
+            transition: opacity 0.85s ease-out, transform 0.85s ease-out;
         }
-        @keyframes fadeSlide { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+        .centered-header.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
         .centered-header h2 {
-            font-size: 23px;
-            font-weight: 800;
-            letter-spacing: 4px;
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: 7px;
             text-transform: uppercase;
             color: #0a0a0a;
-            padding-bottom: 10px;
+            padding-bottom: 12px;
             position: relative;
             display: inline-block;
         }
@@ -264,22 +286,22 @@
             content: "";
             position: absolute;
             bottom: 0;
-            left: 25%;
-            width: 50%;
-            height: 2px;
+            left: 30%;
+            width: 40%;
+            height: 1.5px;
             background: #0a0a0a;
         }
 
-        /* 4-Column Product Grid (Exact Sketch Layout) */
+        /* 4-Column Product Grid (Eleven 17 Wide Spacing) */
         .product-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 24px;
+            gap: 28px;
         }
         .product-card {
             background: #ffffff;
             cursor: pointer;
-            transition: transform 0.3s ease;
+            transition: transform 0.35s ease;
         }
         .product-card:hover { transform: translateY(-4px); }
         .img-container {
@@ -288,7 +310,7 @@
             aspect-ratio: 3 / 4;
             overflow: hidden;
             background: #f4f4f5;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
         }
         .img-container img {
             position: absolute;
@@ -296,73 +318,73 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: opacity 0.45s ease, transform 0.6s ease;
+            transition: opacity 0.45s ease, transform 0.65s ease;
         }
         .img-front { opacity: 1; z-index: 1; }
         .img-back { opacity: 0; z-index: 2; }
         .product-card:hover .img-back { opacity: 1; transform: scale(1.04); }
         .product-card:hover .img-front { opacity: 0; }
 
-        /* "Sale" Badge on Bottom-Right of Photo (Like Sketch) */
         .sale-badge {
             position: absolute;
-            bottom: 10px;
-            right: 10px;
+            bottom: 12px;
+            right: 12px;
             z-index: 4;
             background: #0a0a0a;
             color: #ffffff;
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 1px;
-            padding: 4px 9px;
+            font-size: 9.5px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            padding: 5px 10px;
             text-transform: uppercase;
         }
         .product-title {
-            font-size: 13px;
-            font-weight: 600;
-            letter-spacing: 0.6px;
+            font-size: 12.5px;
+            font-weight: 500;
+            letter-spacing: 2px;
             color: #0a0a0a;
-            margin-bottom: 5px;
+            margin-bottom: 6px;
             text-transform: uppercase;
         }
         .price-line {
             display: flex;
             align-items: center;
-            gap: 8px;
-            font-size: 13px;
+            gap: 10px;
+            font-size: 12.5px;
+            letter-spacing: 1px;
         }
         .old-price {
             color: #a1a1aa;
             text-decoration: line-through;
-            font-size: 12px;
+            font-size: 11.5px;
         }
         .new-price {
             color: #0a0a0a;
-            font-weight: 700;
+            font-weight: 600;
         }
 
         /* FULL PRODUCT DETAIL PAGE */
         #productDetailView {
             display: none;
             max-width: 1120px;
-            margin: 40px auto 80px;
-            padding: 0 24px;
+            margin: 44px auto 80px;
+            padding: 0 28px;
         }
         .back-btn {
             background: none;
             border: none;
-            font-size: 12px;
-            font-weight: 600;
-            letter-spacing: 1.5px;
+            font-size: 11.5px;
+            font-weight: 500;
+            letter-spacing: 2.5px;
             text-transform: uppercase;
             color: #52525b;
             cursor: pointer;
-            margin-bottom: 24px;
+            margin-bottom: 28px;
         }
         .detail-layout {
             display: grid;
             grid-template-columns: 1.05fr 1fr;
-            gap: 44px;
+            gap: 48px;
             align-items: start;
         }
         .main-detail-img {
@@ -383,37 +405,39 @@
         }
         .thumb-img.active { border-color: #0a0a0a; opacity: 1; }
         .detail-info h1 {
-            font-size: 25px;
-            font-weight: 800;
-            letter-spacing: 2px;
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: 4px;
             text-transform: uppercase;
-            margin-bottom: 8px;
+            margin-bottom: 10px;
         }
         .detail-desc {
             font-size: 13.5px;
             color: #52525b;
-            line-height: 1.7;
-            margin: 18px 0;
-            padding: 16px 0;
-            border-top: 1px solid #e4e4e7;
-            border-bottom: 1px solid #e4e4e7;
+            line-height: 1.8;
+            letter-spacing: 0.5px;
+            margin: 20px 0;
+            padding: 18px 0;
+            border-top: 1px solid #eeeeee;
+            border-bottom: 1px solid #eeeeee;
         }
-        .size-selector { display: flex; gap: 10px; margin: 10px 0 22px; }
+        .size-selector { display: flex; gap: 10px; margin: 12px 0 24px; }
         .size-btn {
             flex: 1;
-            padding: 11px;
+            padding: 12px;
             background: #ffffff;
             border: 1px solid #d4d4d8;
-            font-weight: 600;
+            font-weight: 500;
+            letter-spacing: 2px;
             cursor: pointer;
         }
         .size-btn.active { background: #0a0a0a; color: #ffffff; border-color: #0a0a0a; }
         .action-btn {
             width: 100%;
-            padding: 14px;
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 2px;
+            padding: 15px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 3px;
             text-transform: uppercase;
             cursor: pointer;
             margin-bottom: 10px;
@@ -424,52 +448,52 @@
             width: 100%;
             background: #ffffff;
             border: 1px solid #d4d4d8;
-            padding: 10px 12px;
+            padding: 11px 12px;
             font-size: 13px;
             margin-bottom: 9px;
             outline: none;
         }
 
-        /* Footer with Instagram & WhatsApp Contact Icons (Like Sketch) */
+        /* Footer */
         footer {
             background: #fafafa;
-            border-top: 1px solid #e4e4e7;
-            padding: 44px 20px;
+            border-top: 1px solid #eeeeee;
+            padding: 48px 20px;
             text-align: center;
         }
         .social-icons {
             display: flex;
             justify-content: center;
             gap: 22px;
-            margin-bottom: 18px;
+            margin-bottom: 20px;
         }
         .social-icons a {
             color: #0a0a0a;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 40px;
-            height: 40px;
+            width: 42px;
+            height: 42px;
             border: 1px solid #d4d4d8;
             transition: all 0.25s;
         }
         .social-icons a:hover { background: #0a0a0a; color: #ffffff; border-color: #0a0a0a; }
         .footer-copy {
-            font-size: 11.5px;
-            letter-spacing: 2px;
+            font-size: 11px;
+            letter-spacing: 3.5px;
             color: #52525b;
             text-transform: uppercase;
-            font-weight: 600;
+            font-weight: 500;
         }
 
         @media (max-width: 900px) {
             .product-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
         }
         @media (max-width: 650px) {
-            header { padding: 14px 16px; }
-            .brand-logo { font-size: 19px; letter-spacing: 4px; }
-            .hero-slider { height: 360px; }
-            .slide-content h1 { font-size: 24px; }
+            header { padding: 16px 18px; }
+            .brand-logo { font-size: 18px; letter-spacing: 6px; padding-left: 6px; }
+            .hero-slider { height: 370px; }
+            .slide-content h1 { font-size: 22px; letter-spacing: 4px; }
             .detail-layout { grid-template-columns: 1fr; gap: 24px; }
         }
     </style>
@@ -488,11 +512,11 @@
         </div>
     </div>
 
-    <!-- Clean Header: Left Menu | Center VELTRAX | Right Search + Cart -->
+    <!-- Clean Spaced-Out Header -->
     <header>
         <div class="header-left">
             <button class="icon-btn" onclick="toggleMenu()">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
                 <span>Menu</span>
             </button>
         </div>
@@ -501,10 +525,10 @@
 
         <div class="header-right">
             <button class="icon-btn" onclick="toggleSearch()" aria-label="Search">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             </button>
             <button class="icon-btn" onclick="toggleCart()" aria-label="Cart">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
                 <span class="cart-badge" id="cartCount">0</span>
             </button>
         </div>
@@ -515,34 +539,34 @@
         <input type="text" id="searchInput" class="search-input" placeholder="Search Discipline Series or Hoodies..." oninput="filterProducts()">
     </div>
 
-    <!-- Backdrop for Drawers -->
+    <!-- Backdrop -->
     <div class="drawer-backdrop" id="backdrop" onclick="closeAllDrawers()"></div>
 
-    <!-- Left Side Menu Drawer -->
+    <!-- Left Side Menu Drawer with Big Close Button -->
     <div class="side-drawer" id="sideMenu">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <strong style="letter-spacing:3px; font-size:14px;">MENU</strong>
-            <button class="icon-btn" onclick="closeAllDrawers()">&times;</button>
+            <span style="letter-spacing:4px; font-size:12px; font-weight:600;">MENU</span>
+            <button class="close-drawer-btn" onclick="closeAllDrawers()" aria-label="Close Menu">&times;</button>
         </div>
         <a class="drawer-link" onclick="closeAllDrawers(); showStorefront()">Home</a>
         <a class="drawer-link" onclick="closeAllDrawers(); showStorefront('discipline')">Discipline Series</a>
         <a class="drawer-link" onclick="closeAllDrawers(); showStorefront('hoodies')">Hoodies</a>
-        <a class="drawer-link" href="https://wa.me" target="_blank">Contact Us (WhatsApp)</a>
+        <a class="drawer-link" href="https://wa.me" target="_blank">Contact Us</a>
         <a class="drawer-link" href="https://instagram.com" target="_blank">Instagram</a>
     </div>
 
-    <!-- Right Side Add-To-Cart Drawer -->
+    <!-- Right Cart Drawer -->
     <div class="cart-drawer" id="cartDrawer">
         <div>
             <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e4e4e7; padding-bottom:14px; margin-bottom:16px;">
-                <strong style="letter-spacing:2px; font-size:13px;">YOUR BAG</strong>
-                <button class="icon-btn" onclick="closeAllDrawers()">&times;</button>
+                <span style="letter-spacing:3px; font-size:12px; font-weight:600;">YOUR BAG</span>
+                <button class="close-drawer-btn" onclick="closeAllDrawers()" aria-label="Close Cart">&times;</button>
             </div>
-            <div id="cartItemsList" style="font-size:13px; color:#52525b;">Your cart is empty.</div>
+            <div id="cartItemsList" style="font-size:13px; color:#52525b; letter-spacing:0.5px;">Your cart is empty.</div>
         </div>
 
         <div id="cartCheckoutSection" style="display:none; border-top:1px solid #e4e4e7; padding-top:16px; margin-top:16px;">
-            <div style="display:flex; justify-content:space-between; font-weight:700; font-size:14px; margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-weight:600; font-size:13px; letter-spacing:1.5px; margin-bottom:14px;">
                 <span>TOTAL (COD):</span>
                 <span id="cartTotal">Rs. 0</span>
             </div>
@@ -556,40 +580,39 @@
 
     <!-- STOREFRONT VIEW -->
     <div id="storefrontView">
-        <!-- Hero Fighter Banner (Exact Sketch Text) -->
         <section class="hero-slider">
             <div class="slide active">
                 <div class="slide-bg" style="background-image: url('fighter1.jpg');"></div>
                 <div class="slide-content">
-                    <div class="hero-quote">Build in silence.</div>
+                    <div class="hero-kicker">Founders Edition</div>
                     <h1>DISCIPLINE SERIES</h1>
-                    <div class="hero-sub">Start 2026 • Join</div>
-                    <button class="hero-btn" onclick="showStorefront('discipline')">Explore Collection &rarr;</button>
+                    <div class="hero-sub">Engineered for those who refuse comfort.</div>
+                    <button class="hero-btn" onclick="showStorefront('discipline')">Explore &rarr;</button>
                 </div>
             </div>
             <div class="slide">
                 <div class="slide-bg" style="background-image: url('fighter2.jpg');"></div>
                 <div class="slide-content">
-                    <div class="hero-quote">Not for average people.</div>
-                    <h1>HOODIES COLLECTION</h1>
-                    <div class="hero-sub">Heavyweight Armor • 2026</div>
-                    <button class="hero-btn" onclick="showStorefront('hoodies')">Shop Hoodies &rarr;</button>
+                    <div class="hero-kicker">Heavyweight Armor</div>
+                    <h1>HOODIES</h1>
+                    <div class="hero-sub">Minimalist silhouettes built to endure.</div>
+                    <button class="hero-btn" onclick="showStorefront('hoodies')">Shop Now &rarr;</button>
                 </div>
             </div>
             <button class="slider-arrow" onclick="nextSlide()">&rarr;</button>
         </section>
 
-        <!-- DISCIPLINE SERIES (4 Cards in a Row + Sale Prices) -->
+        <!-- DISCIPLINE SERIES (Scroll Reveal Heading) -->
         <section id="discipline" class="collection-section">
-            <div class="centered-header">
+            <div class="centered-header reveal-on-scroll">
                 <h2>DISCIPLINE SERIES</h2>
             </div>
             <div class="product-grid" id="disciplineGrid"></div>
         </section>
 
-        <!-- HOODIES COLLECTION (4 Cards in a Row + Sale Prices) -->
+        <!-- HOODIES (Scroll Reveal Heading) -->
         <section id="hoodies" class="collection-section">
-            <div class="centered-header">
+            <div class="centered-header reveal-on-scroll">
                 <h2>HOODIES</h2>
             </div>
             <div class="product-grid" id="hoodiesGrid"></div>
@@ -610,13 +633,13 @@
 
             <div class="detail-info">
                 <h1 id="detailTitle">Product Name</h1>
-                <div class="price-line" style="font-size:18px; margin-bottom:16px;">
+                <div class="price-line" style="font-size:17px; margin-bottom:16px;">
                     <span class="old-price" id="detailOldPrice">Rs. 3,900</span>
                     <span class="new-price" id="detailNewPrice">Rs. 3,120</span>
                 </div>
                 <p class="detail-desc" id="detailDesc"></p>
 
-                <span style="font-size:11px; font-weight:700; letter-spacing:1.5px;">SELECT SIZE</span>
+                <span style="font-size:11px; font-weight:600; letter-spacing:2.5px;">SELECT SIZE</span>
                 <div class="size-selector">
                     <button class="size-btn" onclick="selectSize(this, 'S')">S</button>
                     <button class="size-btn active" onclick="selectSize(this, 'M')">M</button>
@@ -630,16 +653,14 @@
         </div>
     </div>
 
-    <!-- Clean Footer with Instagram & Contact Icons (No "Store Backend" Text) -->
+    <!-- Clean Footer with Working Instagram & WhatsApp Links -->
     <footer>
         <div class="social-icons">
-            <!-- Instagram Profile Icon -->
             <a href="https://instagram.com" target="_blank" aria-label="Instagram">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
             </a>
-            <!-- Direct WhatsApp Contact Icon -->
-            <a href="https://wa.me." target="_blank" aria-label="Contact">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <a href="https://wa.me" target="_blank" aria-label="Contact">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
             </a>
         </div>
         <div class="footer-copy">Founded by Maventor in 2026</div>
@@ -647,8 +668,17 @@
 
     <script>
         const WHATSAPP_NUMBER = "923112300577";
-        const SUPABASE_URL = "";
-        const SUPABASE_ANON_KEY = "";
+
+        // Scroll-Reveal Observer for Headings
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                }
+            });
+        }, { threshold: 0.2 });
+
+        document.querySelectorAll(".reveal-on-scroll").forEach(el => observer.observe(el));
 
         // Hero Slider
         let currentSlide = 0;
@@ -660,15 +690,12 @@
         }
         setInterval(nextSlide, 5500);
 
-        // 8 Products (4 in Discipline Series + 4 in Hoodies, matching your sketch prices!)
         let products = [
-            // --- DISCIPLINE SERIES (4 Cards) ---
             { collection: "discipline", title: "Discipline Armor 01", old_price: "Rs. 3,900", price: "Rs. 3,120", num_price: 3120, description: "Heavyweight brushed fleece built for intense training and discipline.", front_img: "hoodie1_front.jpg", back_img: "hoodie1_back.jpg" },
             { collection: "discipline", title: "Silent Hustle Pullover", old_price: "Rs. 4,599", price: "Rs. 3,563", num_price: 3563, description: "Engineered athletic fit designed for fighters who train in silence.", front_img: "hoodie2_front.jpg", back_img: "hoodie2_back.jpg" },
             { collection: "discipline", title: "Combat Heavyweight 03", old_price: "Rs. 5,000", price: "Rs. 4,250", num_price: 4250, description: "Premium heavyweight combat fleece built to endure cold weather.", front_img: "hoodie3_front.jpg", back_img: "hoodie3_back.jpg" },
             { collection: "discipline", title: "Fighter Core Hoodie", old_price: "Rs. 4,000", price: "Rs. 3,198", num_price: 3198, description: "Minimalist combat silhouette crafted upon order allocation.", front_img: "hoodie4_front.jpg", back_img: "hoodie4_back.jpg" },
 
-            // --- HOODIES COLLECTION (4 Cards) ---
             { collection: "hoodies", title: "VELTRAX Obsidian Hoodie", old_price: "Rs. 3,800", price: "Rs. 2,999", num_price: 2999, description: "Pure matte black heavyweight fleece with zero clutter.", front_img: "hoodie5_front.jpg", back_img: "hoodie5_back.jpg" },
             { collection: "hoodies", title: "VELTRAX Charcoal Hoodie", old_price: "Rs. 3,800", price: "Rs. 2,999", num_price: 2999, description: "Monochrome stealth grey fleece built for daily resilience.", front_img: "hoodie6_front.jpg", back_img: "hoodie6_back.jpg" },
             { collection: "hoodies", title: "VELTRAX Oversized Drop", old_price: "Rs. 4,200", price: "Rs. 3,450", num_price: 3450, description: "Structured drop-shoulder luxury fit for everyday wear.", front_img: "hoodie7_front.jpg", back_img: "hoodie7_back.jpg" },
@@ -702,7 +729,6 @@
             });
         }
 
-        // Search & Drawers
         function toggleSearch() {
             const box = document.getElementById("searchBox");
             box.style.display = box.style.display === "block" ? "none" : "block";
@@ -726,7 +752,6 @@
             document.getElementById("backdrop").style.display = "none";
         }
 
-        // Product Detail Page
         let currentProduct = null;
         let selectedSize = "M";
 
@@ -764,7 +789,6 @@
             selectedSize = size;
         }
 
-        // Shopping Cart System
         let cart = [];
         function addCurrentToCart() {
             cart.push({ title: currentProduct.title, price: currentProduct.price, num_price: currentProduct.num_price || 3000, size: selectedSize });
