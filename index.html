@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VELTRAX — Official Store</title>
+        <link href="https://googleapis.com" rel="stylesheet">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Helvetica Neue', 'Inter', Arial, sans-serif; }
         html { scroll-behavior: smooth; }
@@ -25,20 +26,25 @@
         .ticker-move span { margin-right: 70px; }
         @keyframes tickerRun { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
-        /* Header */
+                /* Wide Spaced Header — Zero Crowding */
         header {
             position: sticky;
             top: 0;
             z-index: 100;
-            background: rgba(255, 255, 255, 0.96);
+            background: rgba(255, 255, 255, 0.98);
             backdrop-filter: blur(12px);
             border-bottom: 1px solid #eeeeee;
-            padding: 18px 32px;
-            display: grid;
-            grid-template-columns: 1fr auto 1fr;
+            padding: 20px 44px;
+            display: flex;
+            justify-content: space-between;
             align-items: center;
         }
-        .header-left { display: flex; align-items: center; }
+        .header-left {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+        }
         .icon-btn {
             background: none;
             border: none;
@@ -52,18 +58,24 @@
             letter-spacing: 2.5px;
             text-transform: uppercase;
         }
-            .brand-logo {
-            font-size: 23px;
-            font-weight: 800;
-            letter-spacing: 8px;
-            background: linear-gradient(135deg, #b8860b 0%, #e5c158 50%, #996515 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+        .brand-logo {
+            font-family: 'Cinzel', 'Times New Roman', serif;
+            font-size: 29px;
+            font-weight: 900;
+            letter-spacing: 9px;
+            color: #C69214;
             text-decoration: none;
             text-transform: uppercase;
             cursor: pointer;
             text-align: center;
-            padding-left: 8px;
+            padding: 0 24px;
+        }
+        .header-right {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 26px;
         }
 
         }
