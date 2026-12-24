@@ -51,7 +51,6 @@
             letter-spacing: 2.5px;
             text-transform: uppercase;
         }
-        /* Desktop: Bada Gold VELTRAX Logo */
         .brand-logo {
             font-family: 'Cinzel', 'Times New Roman', serif;
             font-size: 36px;
@@ -181,7 +180,7 @@
             display: none;
         }
 
-        /* Hero Slider — Clean Full-Width Desktop & Unstretched Mobile */
+        /* Hero Slider */
         .hero-slider {
             position: relative;
             width: 100%;
@@ -322,6 +321,7 @@
         }
         .centered-header.visible h2::after { width: 55%; }
 
+        /* 4-Column Product Grid — Arrow Hover Front <-> Back Swap */
         .product-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -335,7 +335,7 @@
             transition: opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1), transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .product-card.visible { opacity: 1; transform: translateY(0); }
-        .product-card:hover { transform: translateY(-5px); transition: transform 0.65s ease; }
+        .product-card:hover { transform: translateY(-5px); transition: transform 0.55s ease; }
         .img-container {
             position: relative;
             width: 100%;
@@ -350,12 +350,12 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: opacity 0.85s ease, transform 1.1s ease;
+            transition: opacity 0.45s ease, transform 0.75s ease;
         }
-        .img-front { opacity: 1; z-index: 1; }
-        .img-back { opacity: 0; z-index: 2; }
-        .product-card:hover .img-back { opacity: 1; transform: scale(1.04); }
+        .img-front { opacity: 1; z-index: 2; }
+        .img-back { opacity: 0; z-index: 1; }
         .product-card:hover .img-front { opacity: 0; }
+        .product-card:hover .img-back { opacity: 1; transform: scale(1.04); z-index: 3; }
 
         .sale-badge {
             position: absolute;
@@ -411,9 +411,10 @@
             text-transform: uppercase;
         }
 
+        /* FULL PRODUCT DETAIL PAGE — BIG IMAGE + 3 THUMBNAILS + CLICK TO FULLSCREEN ZOOM */
         #productDetailView {
             display: none;
-            max-width: 1120px;
+            max-width: 1180px;
             margin: 40px auto 80px;
             padding: 0 24px;
             width: 100%;
@@ -433,29 +434,87 @@
         .back-btn:hover { color: #0a0a0a; }
         .detail-layout {
             display: grid;
-            grid-template-columns: 1.05fr 1fr;
-            gap: 44px;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 48px;
             align-items: start;
+        }
+        .main-img-wrap {
+            position: relative;
+            width: 100%;
+            background: #f8f8f8;
+            border: 1px solid #eeeeee;
+            margin-bottom: 14px;
+            cursor: zoom-in;
         }
         .main-detail-img {
             width: 100%;
+            max-height: 680px;
+            min-height: 460px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+        }
+        .zoom-hint {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: rgba(10, 10, 10, 0.78);
+            color: #ffffff;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            padding: 6px 10px;
+            text-transform: uppercase;
+            pointer-events: none;
+        }
+        .thumb-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+        .thumb-img {
+            width: 100%;
             aspect-ratio: 3 / 4;
             object-fit: cover;
-            background: #f4f4f5;
-            margin-bottom: 12px;
-        }
-        .thumb-row { display: flex; gap: 10px; }
-        .thumb-img {
-            width: 75px;
-            height: 98px;
-            object-fit: cover;
             cursor: pointer;
-            border: 1.5px solid transparent;
+            border: 2px solid transparent;
             opacity: 0.65;
+            background: #f4f4f5;
+            transition: all 0.25s ease;
         }
-        .thumb-img.active { border-color: #0a0a0a; opacity: 1; }
+        .thumb-img.active, .thumb-img:hover { border-color: #0a0a0a; opacity: 1; }
+
+        /* FULLSCREEN LIGHTBOX ZOOM MODAL */
+        #zoomModal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.94);
+            z-index: 500;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            cursor: zoom-out;
+        }
+        #zoomModal img {
+            max-width: 95vw;
+            max-height: 92vh;
+            object-fit: contain;
+        }
+        .zoom-close-btn {
+            position: fixed;
+            top: 20px;
+            right: 24px;
+            background: #ffffff;
+            color: #0a0a0a;
+            border: none;
+            width: 42px;
+            height: 42px;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
         .detail-info h1 {
-            font-size: 24px;
+            font-size: 25px;
             font-weight: 700;
             letter-spacing: 3.5px;
             text-transform: uppercase;
@@ -572,7 +631,6 @@
         }
         .footer-inner.visible .footer-since { opacity: 1; transform: translateY(0); }
 
-        /* MOBILE RESPONSIVE — NATURAL PROPORTIONS (NO STRETCHING, NO CUTTING) */
         @media (max-width: 900px) {
             .product-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
         }
@@ -589,6 +647,7 @@
             .hero-btn { font-size: 9.5px; padding: 10px 20px; letter-spacing: 2px; }
             .slider-arrow { width: 30px; height: 30px; right: 8px; font-size: 13px; }
             .detail-layout { grid-template-columns: 1fr; gap: 24px; }
+            .main-detail-img { min-height: 360px; max-height: 480px; }
             .search-page-top { flex-direction: column; align-items: flex-start; gap: 10px; }
         }
     </style>
@@ -673,7 +732,6 @@
     <!-- STOREFRONT HOME VIEW -->
     <div id="storefrontView">
         <section class="hero-slider">
-            <!-- SLIDE 1: HOODIES + Ad Video (ad.mp4) -->
             <div class="slide active">
                 <video class="hero-video" autoplay muted loop playsinline>
                     <source src="ad.mp4" type="video/mp4">
@@ -686,7 +744,6 @@
                 </div>
             </div>
 
-            <!-- SLIDE 2: DISCIPLINE SERIES + Muhammad Ali Banner -->
             <div class="slide">
                 <img src="fighter1.jpg" alt="Discipline Series" class="slide-bg">
                 <div class="slide-content">
@@ -724,15 +781,19 @@
         <div id="emptySearchMsg" style="display:none; text-align:center; padding:60px 10px; font-size:13px; letter-spacing:2px; color:#71717a;">NO MATCHING PRODUCTS FOUND.</div>
     </div>
 
-    <!-- FULL PRODUCT DETAIL PAGE -->
+    <!-- FULL PRODUCT DETAIL PAGE (BIG VIEW + 3 IMAGES + FULLSCREEN ZOOM) -->
     <div id="productDetailView">
         <button class="back-btn" onclick="showStorefront()">&larr; Back to Store</button>
         <div class="detail-layout">
             <div>
-                <img id="detailMainImg" src="" alt="Product" class="main-detail-img" onerror="this.src='https://placehold.co'">
+                <div class="main-img-wrap" onclick="openZoomModal()">
+                    <img id="detailMainImg" src="" alt="Product" class="main-detail-img" onerror="this.src='https://placehold.co'">
+                    <div class="zoom-hint">Click to Zoom</div>
+                </div>
                 <div class="thumb-row">
-                    <img id="thumbFront" src="" class="thumb-img active" onclick="switchDetailImg(this, 'front')" onerror="this.src='https://placehold.co'">
-                    <img id="thumbBack" src="" class="thumb-img" onclick="switchDetailImg(this, 'back')" onerror="this.src='https://placehold.co'">
+                    <img id="thumb1" src="" class="thumb-img active" onclick="switchDetailImg(this, 1)" onerror="this.src='https://placehold.co'">
+                    <img id="thumb2" src="" class="thumb-img" onclick="switchDetailImg(this, 2)" onerror="this.src='https://placehold.co'">
+                    <img id="thumb3" src="" class="thumb-img" onclick="switchDetailImg(this, 3)" onerror="this.src='https://placehold.co'">
                 </div>
             </div>
 
@@ -756,6 +817,12 @@
                 <button class="action-btn btn-solid" onclick="toggleCart()">View Cart & Checkout</button>
             </div>
         </div>
+    </div>
+
+    <!-- FULLSCREEN LIGHTBOX ZOOM -->
+    <div id="zoomModal" onclick="closeZoomModal()">
+        <button class="zoom-close-btn" onclick="closeZoomModal()">&times;</button>
+        <img id="zoomedImg" src="" alt="Full Screen Preview">
     </div>
 
     <footer>
@@ -806,16 +873,17 @@
         }
         setInterval(nextSlide, 7500);
 
+        // Har Hoodie ke liye 3 Images (front_img, back_img, third_img)
         let products = [
-            { collection: "discipline", title: "Discipline Armor 01", old_price: "Rs. 3,900", price: "Rs. 3,120", num_price: 3120, description: "Heavyweight brushed fleece built for intense training and discipline.", front_img: "hoodie1_front.jpg", back_img: "hoodie1_back.jpg" },
-            { collection: "discipline", title: "Silent Hustle Pullover", old_price: "Rs. 4,599", price: "Rs. 3,563", num_price: 3563, description: "Engineered athletic fit designed for fighters who train in silence.", front_img: "hoodie2_front.jpg", back_img: "hoodie2_back.jpg" },
-            { collection: "discipline", title: "Combat Heavyweight 03", old_price: "Rs. 5,000", price: "Rs. 4,250", num_price: 4250, description: "Premium heavyweight combat fleece built to endure cold weather.", front_img: "hoodie3_front.jpg", back_img: "hoodie3_back.jpg" },
-            { collection: "discipline", title: "Fighter Core Hoodie", old_price: "Rs. 4,000", price: "Rs. 3,198", num_price: 3198, description: "Minimalist combat silhouette crafted upon order allocation.", front_img: "hoodie4_front.jpg", back_img: "hoodie4_back.jpg" },
+            { collection: "discipline", title: "Discipline Armor 01", old_price: "Rs. 3,900", price: "Rs. 3,120", num_price: 3120, description: "Heavyweight brushed fleece built for intense training and discipline.", front_img: "hoodie1_front.jpg", back_img: "hoodie1_back.jpg", third_img: "hoodie1_detail.jpg" },
+            { collection: "discipline", title: "Silent Hustle Pullover", old_price: "Rs. 4,599", price: "Rs. 3,563", num_price: 3563, description: "Engineered athletic fit designed for fighters who train in silence.", front_img: "hoodie2_front.jpg", back_img: "hoodie2_back.jpg", third_img: "hoodie2_detail.jpg" },
+            { collection: "discipline", title: "Combat Heavyweight 03", old_price: "Rs. 5,000", price: "Rs. 4,250", num_price: 4250, description: "Premium heavyweight combat fleece built to endure cold weather.", front_img: "hoodie3_front.jpg", back_img: "hoodie3_back.jpg", third_img: "hoodie3_detail.jpg" },
+            { collection: "discipline", title: "Fighter Core Hoodie", old_price: "Rs. 4,000", price: "Rs. 3,198", num_price: 3198, description: "Minimalist combat silhouette crafted upon order allocation.", front_img: "hoodie4_front.jpg", back_img: "hoodie4_back.jpg", third_img: "hoodie4_detail.jpg" },
 
-            { collection: "hoodies", title: "VELTRAX Obsidian Hoodie", old_price: "Rs. 3,800", price: "Rs. 2,999", num_price: 2999, description: "Pure matte black heavyweight fleece with zero clutter.", front_img: "hoodie5_front.jpg", back_img: "hoodie5_back.jpg" },
-            { collection: "hoodies", title: "VELTRAX Charcoal Hoodie", old_price: "Rs. 3,800", price: "Rs. 2,999", num_price: 2999, description: "Monochrome stealth grey fleece built for daily resilience.", front_img: "hoodie6_front.jpg", back_img: "hoodie6_back.jpg" },
-            { collection: "hoodies", title: "VELTRAX Oversized Drop", old_price: "Rs. 4,200", price: "Rs. 3,450", num_price: 3450, description: "Structured drop-shoulder luxury fit for everyday wear.", front_img: "hoodie7_front.jpg", back_img: "hoodie7_back.jpg" },
-            { collection: "hoodies", title: "VELTRAX Essential Zip", old_price: "Rs. 4,400", price: "Rs. 3,600", num_price: 3600, description: "Heavyweight full-zip armor crafted for clean layering.", front_img: "hoodie8_front.jpg", back_img: "hoodie8_back.jpg" }
+            { collection: "hoodies", title: "VELTRAX Obsidian Hoodie", old_price: "Rs. 3,800", price: "Rs. 2,999", num_price: 2999, description: "Pure matte black heavyweight fleece with zero clutter.", front_img: "hoodie5_front.jpg", back_img: "hoodie5_back.jpg", third_img: "hoodie5_detail.jpg" },
+            { collection: "hoodies", title: "VELTRAX Charcoal Hoodie", old_price: "Rs. 3,800", price: "Rs. 2,999", num_price: 2999, description: "Monochrome stealth grey fleece built for daily resilience.", front_img: "hoodie6_front.jpg", back_img: "hoodie6_back.jpg", third_img: "hoodie6_detail.jpg" },
+            { collection: "hoodies", title: "VELTRAX Oversized Drop", old_price: "Rs. 4,200", price: "Rs. 3,450", num_price: 3450, description: "Structured drop-shoulder luxury fit for everyday wear.", front_img: "hoodie7_front.jpg", back_img: "hoodie7_back.jpg", third_img: "hoodie7_detail.jpg" },
+            { collection: "hoodies", title: "VELTRAX Essential Zip", old_price: "Rs. 4,400", price: "Rs. 3,600", num_price: 3600, description: "Heavyweight full-zip armor crafted for clean layering.", front_img: "hoodie8_front.jpg", back_img: "hoodie8_back.jpg", third_img: "hoodie8_detail.jpg" }
         ];
 
         function buildProductCard(item, index) {
@@ -914,14 +982,39 @@
             document.getElementById("detailOldPrice").innerText = currentProduct.old_price || "";
             document.getElementById("detailNewPrice").innerText = currentProduct.price;
             document.getElementById("detailDesc").innerText = currentProduct.description;
-            document.getElementById("detailMainImg").src = currentProduct.front_img;
-            document.getElementById("thumbFront").src = currentProduct.front_img;
-            document.getElementById("thumbBack").src = currentProduct.back_img || currentProduct.front_img;
+
+            const img1 = currentProduct.front_img;
+            const img2 = currentProduct.back_img || img1;
+            const img3 = currentProduct.third_img || img2;
+
+            document.getElementById("detailMainImg").src = img1;
+            document.getElementById("thumb1").src = img1;
+            document.getElementById("thumb2").src = img2;
+            document.getElementById("thumb3").src = img3;
+
+            document.querySelectorAll(".thumb-img").forEach(t => t.classList.remove("active"));
+            document.getElementById("thumb1").classList.add("active");
 
             document.getElementById("storefrontView").style.display = "none";
             document.getElementById("searchResultsPage").style.display = "none";
             document.getElementById("productDetailView").style.display = "block";
             window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function switchDetailImg(thumb, num) {
+            document.querySelectorAll(".thumb-img").forEach(t => t.classList.remove("active"));
+            thumb.classList.add("active");
+            if (num === 1) document.getElementById("detailMainImg").src = currentProduct.front_img;
+            else if (num === 2) document.getElementById("detailMainImg").src = currentProduct.back_img || currentProduct.front_img;
+            else document.getElementById("detailMainImg").src = currentProduct.third_img || currentProduct.back_img || currentProduct.front_img;
+        }
+
+        function openZoomModal() {
+            document.getElementById("zoomedImg").src = document.getElementById("detailMainImg").src;
+            document.getElementById("zoomModal").style.display = "flex";
+        }
+        function closeZoomModal() {
+            document.getElementById("zoomModal").style.display = "none";
         }
 
         function showStorefront(sectionId) {
@@ -930,12 +1023,6 @@
             document.getElementById("storefrontView").style.display = "block";
             if (sectionId) document.getElementById(sectionId).scrollIntoView({ behavior: "smooth" });
             else window.scrollTo({ top: 0, behavior: "smooth" });
-        }
-
-        function switchDetailImg(thumb, side) {
-            document.querySelectorAll(".thumb-img").forEach(t => t.classList.remove("active"));
-            thumb.classList.add("active");
-            document.getElementById("detailMainImg").src = side === "front" ? currentProduct.front_img : (currentProduct.back_img || currentProduct.front_img);
         }
 
         function selectSize(btn, size) {
