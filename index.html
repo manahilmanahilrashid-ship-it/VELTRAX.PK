@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VELTRAX — Official Store</title>
-        <link href="https://googleapis.com" rel="stylesheet">
+    <link href="https://googleapis.com" rel="stylesheet">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Helvetica Neue', 'Inter', Arial, sans-serif; }
         html { scroll-behavior: smooth; }
@@ -26,7 +26,7 @@
         .ticker-move span { margin-right: 70px; }
         @keyframes tickerRun { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
-                /* Wide Spaced Header — Zero Crowding */
+        /* Pixel-Perfect Centered Header */
         header {
             position: sticky;
             top: 0;
@@ -34,17 +34,12 @@
             background: rgba(255, 255, 255, 0.98);
             backdrop-filter: blur(12px);
             border-bottom: 1px solid #eeeeee;
-            padding: 20px 44px;
-            display: flex;
-            justify-content: space-between;
+            padding: 18px 32px;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
             align-items: center;
         }
-        .header-left {
-            flex: 1;
-            display: flex;
-            align-items: center;
-            justify-content: flex-start;
-        }
+        .header-left { display: flex; align-items: center; justify-content: flex-start; }
         .icon-btn {
             background: none;
             border: none;
@@ -60,24 +55,15 @@
         }
         .brand-logo {
             font-family: 'Cinzel', 'Times New Roman', serif;
-            font-size: 29px;
+            font-size: 27px;
             font-weight: 900;
-            letter-spacing: 9px;
+            letter-spacing: 8px;
             color: #C69214;
             text-decoration: none;
             text-transform: uppercase;
             cursor: pointer;
             text-align: center;
-            padding: 0 24px;
-        }
-        .header-right {
-            flex: 1;
-            display: flex;
-            justify-content: flex-end;
-            align-items: center;
-            gap: 26px;
-        }
-
+            padding-left: 8px;
         }
         .header-right {
             display: flex;
@@ -199,11 +185,11 @@
             display: none;
         }
 
-        /* Hero Fighter Banner */
+        /* Hero Video + Fighter Banner (Mobile & Desktop Responsive) */
         .hero-slider {
             position: relative;
             width: 100%;
-            height: 480px;
+            height: 500px;
             overflow: hidden;
             background: #0a0a0c;
         }
@@ -211,7 +197,7 @@
             position: absolute;
             inset: 0;
             opacity: 0;
-            transition: opacity 1.3s ease;
+            transition: opacity 1.2s ease;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -219,12 +205,20 @@
             pointer-events: none;
         }
         .slide.active { opacity: 1; z-index: 2; pointer-events: auto; }
+        .hero-video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(65%);
+        }
         .slide-bg {
             position: absolute;
             inset: 0;
             background-size: cover;
             background-position: center center;
-            filter: contrast(115%) brightness(55%);
+            filter: contrast(115%) brightness(58%);
             transform: scale(1);
             transition: transform 11s ease-out;
         }
@@ -245,7 +239,7 @@
             text-transform: uppercase;
         }
         .slide-content h1 {
-            font-size: 52px;
+            font-size: 50px;
             font-weight: 900;
             letter-spacing: 7px;
             text-transform: uppercase;
@@ -289,7 +283,7 @@
             font-size: 16px;
         }
 
-        /* Slow & Luxurious Scroll-Reveal Animation */
+        /* Scroll-Reveal Section Headings */
         .collection-section {
             max-width: 1240px;
             margin: 68px auto;
@@ -328,11 +322,9 @@
             transform: translateX(-50%);
             transition: width 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
         }
-        .centered-header.visible h2::after {
-            width: 55%;
-        }
+        .centered-header.visible h2::after { width: 55%; }
 
-        /* 4-Column Product Grid with Slow Luxury Reveal & Hover */
+        /* 4-Column Product Grid */
         .product-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -345,14 +337,8 @@
             transform: translateY(34px);
             transition: opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1), transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        .product-card.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        .product-card:hover {
-            transform: translateY(-5px);
-            transition: transform 0.65s ease;
-        }
+        .product-card.visible { opacity: 1; transform: translateY(0); }
+        .product-card:hover { transform: translateY(-5px); transition: transform 0.65s ease; }
         .img-container {
             position: relative;
             width: 100%;
@@ -402,15 +388,8 @@
             font-size: 12.5px;
             letter-spacing: 1px;
         }
-        .old-price {
-            color: #a1a1aa;
-            text-decoration: line-through;
-            font-size: 11.5px;
-        }
-        .new-price {
-            color: #0a0a0a;
-            font-weight: 700;
-        }
+        .old-price { color: #a1a1aa; text-decoration: line-through; font-size: 11.5px; }
+        .new-price { color: #0a0a0a; font-weight: 700; }
 
         /* DEDICATED SEARCH RESULTS PAGE */
         #searchResultsPage {
@@ -530,7 +509,7 @@
             outline: none;
         }
 
-        /* VIP MATTE ESPRESSO-BROWN FOOTER BOX WITH SCROLL REVEAL */
+        /* VIP MATTE ESPRESSO-BROWN FOOTER BOX */
         footer {
             background: #1c1714;
             color: #f5f0eb;
@@ -545,10 +524,7 @@
             transform: translateY(34px);
             transition: opacity 1.3s cubic-bezier(0.22, 1, 0.36, 1), transform 1.3s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        .footer-inner.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
+        .footer-inner.visible { opacity: 1; transform: translateY(0); }
         .social-icons {
             display: flex;
             justify-content: center;
@@ -569,16 +545,8 @@
             transform: translateY(20px);
             transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        .footer-inner.visible .social-icons button:nth-child(1) {
-            opacity: 1;
-            transform: translateY(0);
-            transition-delay: 0.15s;
-        }
-        .footer-inner.visible .social-icons button:nth-child(2) {
-            opacity: 1;
-            transform: translateY(0);
-            transition-delay: 0.35s;
-        }
+        .footer-inner.visible .social-icons button:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 0.15s; }
+        .footer-inner.visible .social-icons button:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: 0.35s; }
         .social-icons button:hover {
             background: #f5f0eb;
             color: #1c1714;
@@ -597,10 +565,7 @@
             transform: translateY(16px);
             transition: opacity 1.1s ease 0.45s, transform 1.1s ease 0.45s;
         }
-        .footer-inner.visible .footer-founded {
-            opacity: 1;
-            transform: translateY(0);
-        }
+        .footer-inner.visible .footer-founded { opacity: 1; transform: translateY(0); }
         .footer-since {
             font-size: 9px;
             letter-spacing: 4.5px;
@@ -611,21 +576,18 @@
             transform: translateY(12px);
             transition: opacity 1.1s ease 0.65s, transform 1.1s ease 0.65s;
         }
-        .footer-inner.visible .footer-since {
-            opacity: 1;
-            transform: translateY(0);
-        }
+        .footer-inner.visible .footer-since { opacity: 1; transform: translateY(0); }
 
-        /* MOBILE FIXES */
+        /* MOBILE RESPONSIVE FIXES */
         @media (max-width: 900px) {
             .product-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
         }
         @media (max-width: 650px) {
             header { padding: 14px 16px; }
-            .brand-logo { font-size: 17px; letter-spacing: 5px; padding-left: 5px; }
+            .brand-logo { font-size: 19px; letter-spacing: 5px; padding-left: 5px; }
             .icon-btn span { display: none; }
-            .hero-slider { height: 280px; }
-            .slide-bg { background-size: cover; background-position: center 15%; }
+            .header-right { gap: 14px; }
+            .hero-slider { height: 340px; }
             .hero-kicker { font-size: 10px; letter-spacing: 3px; margin-bottom: 8px; }
             .slide-content h1 { font-size: 24px; letter-spacing: 4px; margin-bottom: 8px; }
             .hero-sub { font-size: 12px; letter-spacing: 1px; margin-bottom: 16px; }
@@ -670,7 +632,6 @@
         </div>
     </header>
 
-    <!-- Search Bar Box -->
     <div class="search-bar-box" id="searchBox">
         <div class="search-flex">
             <input type="text" id="searchInput" class="search-input" placeholder="Search hoodies (e.g. Armor, Black, Discipline)..." onkeypress="if(event.key==='Enter') executeSearch()">
@@ -717,8 +678,11 @@
     <!-- STOREFRONT HOME VIEW -->
     <div id="storefrontView">
         <section class="hero-slider">
+            <!-- SLIDE 1: Aapki Ad Video (ad.mp4 ke naam se GitHub par upload karein) -->
             <div class="slide active">
-                <div class="slide-bg" style="background-image: url('fighter1.jpg');"></div>
+                <video class="hero-video" autoplay muted loop playsinline poster="fighter1.jpg">
+                    <source src="ad.mp4" type="video/mp4">
+                </video>
                 <div class="slide-content">
                     <div class="hero-kicker">Founders Edition</div>
                     <h1>DISCIPLINE SERIES</h1>
@@ -726,8 +690,10 @@
                     <button class="hero-btn" onclick="showStorefront('discipline')">Explore &rarr;</button>
                 </div>
             </div>
+
+            <!-- SLIDE 2: Fighter Banner -->
             <div class="slide">
-                <div class="slide-bg" style="background-image: url('fighter2.jpg');"></div>
+                <div class="slide-bg" style="background-image: url('fighter1.jpg');"></div>
                 <div class="slide-content">
                     <div class="hero-kicker">Heavyweight Armor</div>
                     <h1>HOODIES</h1>
@@ -797,7 +763,7 @@
         </div>
     </div>
 
-    <!-- VIP MATTE ESPRESSO-BROWN FOOTER BOX (No VELTRAX Title Above, Animated Icons & Founded Text + Tiny Since 2026) -->
+    <!-- VIP MATTE ESPRESSO-BROWN FOOTER BOX -->
     <footer>
         <div class="footer-inner reveal-on-scroll">
             <div class="social-icons">
@@ -844,7 +810,7 @@
             currentSlide = (currentSlide + 1) % slides.length;
             slides[currentSlide].classList.add("active");
         }
-        setInterval(nextSlide, 6500);
+        setInterval(nextSlide, 7500);
 
         let products = [
             { collection: "discipline", title: "Discipline Armor 01", old_price: "Rs. 3,900", price: "Rs. 3,120", num_price: 3120, description: "Heavyweight brushed fleece built for intense training and discipline.", front_img: "hoodie1_front.jpg", back_img: "hoodie1_back.jpg" },
