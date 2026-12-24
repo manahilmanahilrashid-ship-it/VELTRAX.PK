@@ -13,19 +13,19 @@
         .top-ticker {
             background: #0a0a0a;
             color: #ffffff;
-            padding: 10px 0;
+            padding: 9px 0;
             overflow: hidden;
             white-space: nowrap;
-            font-size: 11px;
+            font-size: 10.5px;
             font-weight: 500;
-            letter-spacing: 3.5px;
+            letter-spacing: 3px;
             text-transform: uppercase;
         }
         .ticker-move { display: inline-block; animation: tickerRun 26s linear infinite; }
         .ticker-move span { margin-right: 70px; }
         @keyframes tickerRun { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
-        /* Header: Eleven 17 Spaced-Out Luxury Style */
+        /* Header */
         header {
             position: sticky;
             top: 0;
@@ -33,7 +33,7 @@
             background: rgba(255, 255, 255, 0.96);
             backdrop-filter: blur(12px);
             border-bottom: 1px solid #eeeeee;
-            padding: 20px 36px;
+            padding: 18px 32px;
             display: grid;
             grid-template-columns: 1fr auto 1fr;
             align-items: center;
@@ -45,29 +45,29 @@
             cursor: pointer;
             display: inline-flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             color: #0a0a0a;
             font-size: 11px;
             font-weight: 600;
-            letter-spacing: 3px;
+            letter-spacing: 2.5px;
             text-transform: uppercase;
         }
         .brand-logo {
             font-size: 22px;
             font-weight: 800;
-            letter-spacing: 9px;
+            letter-spacing: 8px;
             color: #0a0a0a;
             text-decoration: none;
             text-transform: uppercase;
             cursor: pointer;
             text-align: center;
-            padding-left: 9px;
+            padding-left: 8px;
         }
         .header-right {
             display: flex;
             justify-content: flex-end;
             align-items: center;
-            gap: 24px;
+            gap: 20px;
         }
         .cart-badge {
             background: #0a0a0a;
@@ -84,34 +84,34 @@
             display: none;
             background: #fafafa;
             border-bottom: 1px solid #eeeeee;
-            padding: 16px 28px;
+            padding: 14px 20px;
             text-align: center;
         }
         .search-input {
             width: 100%;
             max-width: 540px;
-            padding: 12px 16px;
-            border: 1px solid #d4d4d8;
-            font-size: 12.5px;
-            letter-spacing: 1.5px;
+            padding: 11px 14px;
+            border: 1px solid #0a0a0a;
+            font-size: 13px;
+            letter-spacing: 1px;
             outline: none;
         }
 
-        /* Side Menu Drawer with Big Close Button */
+        /* Side Menu Drawer */
         .side-drawer {
             position: fixed;
             top: 0;
             left: -310px;
-            width: 300px;
+            width: 290px;
             height: 100vh;
             background: #ffffff;
             border-right: 1px solid #e4e4e7;
             z-index: 250;
-            padding: 28px;
+            padding: 26px;
             transition: left 0.35s ease;
             display: flex;
             flex-direction: column;
-            gap: 22px;
+            gap: 20px;
         }
         .side-drawer.open { left: 0; }
         .close-drawer-btn {
@@ -151,7 +151,7 @@
             background: #ffffff;
             border-left: 1px solid #e4e4e7;
             z-index: 250;
-            padding: 28px;
+            padding: 26px;
             transition: right 0.35s ease;
             display: flex;
             flex-direction: column;
@@ -167,11 +167,11 @@
             display: none;
         }
 
-        /* Hero Fighter Banner — BIG & HEAVY BOLD TYPOGRAPHY */
+        /* Hero Fighter Banner — Desktop + Mobile Responsive Fix */
         .hero-slider {
             position: relative;
             width: 100%;
-            height: 500px;
+            height: 480px;
             overflow: hidden;
             background: #0a0a0c;
         }
@@ -191,53 +191,51 @@
             position: absolute;
             inset: 0;
             background-size: cover;
-            background-position: center 20%;
+            background-position: center center;
             filter: contrast(115%) brightness(55%);
             transform: scale(1);
             transition: transform 8s ease-out;
         }
-        .slide.active .slide-bg { transform: scale(1.06); }
+        .slide.active .slide-bg { transform: scale(1.05); }
         .slide-content {
             position: relative;
             z-index: 3;
             color: #ffffff;
-            padding: 0 24px;
-            max-width: 860px;
+            padding: 0 20px;
+            max-width: 820px;
         }
         .hero-kicker {
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 700;
-            letter-spacing: 5px;
+            letter-spacing: 4.5px;
             color: #e4e4e7;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
             text-transform: uppercase;
-            text-shadow: 0 2px 10px rgba(0,0,0,0.7);
         }
         .slide-content h1 {
-            font-size: 56px;
+            font-size: 52px;
             font-weight: 900;
-            letter-spacing: 8px;
+            letter-spacing: 7px;
             text-transform: uppercase;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             line-height: 1.15;
-            text-shadow: 0 6px 28px rgba(0,0,0,0.85);
+            text-shadow: 0 4px 24px rgba(0,0,0,0.85);
         }
         .hero-sub {
-            font-size: 16px;
+            font-size: 15px;
             font-weight: 600;
-            letter-spacing: 2.5px;
+            letter-spacing: 2px;
             color: #f4f4f5;
-            margin-bottom: 32px;
-            text-shadow: 0 2px 12px rgba(0,0,0,0.8);
+            margin-bottom: 28px;
         }
         .hero-btn {
             display: inline-block;
             background: #ffffff;
             color: #0a0a0a;
-            font-size: 12.5px;
+            font-size: 12px;
             font-weight: 800;
-            letter-spacing: 3.5px;
-            padding: 16px 38px;
+            letter-spacing: 3px;
+            padding: 15px 34px;
             text-transform: uppercase;
             cursor: pointer;
             border: none;
@@ -247,39 +245,39 @@
         .slider-arrow {
             position: absolute;
             top: 50%;
-            right: 24px;
+            right: 16px;
             transform: translateY(-50%);
             z-index: 5;
             background: rgba(255,255,255,0.18);
             border: 1px solid rgba(255,255,255,0.45);
             color: #ffffff;
-            width: 44px;
-            height: 44px;
+            width: 38px;
+            height: 38px;
             cursor: pointer;
-            font-size: 18px;
+            font-size: 16px;
         }
 
-        /* Scroll-Reveal Animation for Section Headings */
+        /* Scroll-Reveal Section Headings */
         .collection-section {
             max-width: 1240px;
-            margin: 76px auto;
-            padding: 0 28px;
+            margin: 64px auto;
+            padding: 0 24px;
         }
         .centered-header {
             text-align: center;
-            margin-bottom: 46px;
+            margin-bottom: 40px;
             opacity: 0;
-            transform: translateY(36px);
-            transition: opacity 0.85s ease-out, transform 0.85s ease-out;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
         }
         .centered-header.visible {
             opacity: 1;
             transform: translateY(0);
         }
         .centered-header h2 {
-            font-size: 24px;
+            font-size: 23px;
             font-weight: 700;
-            letter-spacing: 7px;
+            letter-spacing: 6px;
             text-transform: uppercase;
             color: #0a0a0a;
             padding-bottom: 12px;
@@ -300,7 +298,7 @@
         .product-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 28px;
+            gap: 26px;
         }
         .product-card {
             background: #ffffff;
@@ -314,7 +312,7 @@
             aspect-ratio: 3 / 4;
             overflow: hidden;
             background: #f4f4f5;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
         .img-container img {
             position: absolute;
@@ -331,8 +329,8 @@
 
         .sale-badge {
             position: absolute;
-            bottom: 12px;
-            right: 12px;
+            bottom: 10px;
+            right: 10px;
             z-index: 4;
             background: #0a0a0a;
             color: #ffffff;
@@ -345,9 +343,9 @@
         .product-title {
             font-size: 12.5px;
             font-weight: 600;
-            letter-spacing: 2px;
+            letter-spacing: 1.8px;
             color: #0a0a0a;
-            margin-bottom: 6px;
+            margin-bottom: 5px;
             text-transform: uppercase;
         }
         .price-line {
@@ -371,8 +369,8 @@
         #productDetailView {
             display: none;
             max-width: 1120px;
-            margin: 44px auto 80px;
-            padding: 0 28px;
+            margin: 40px auto 80px;
+            padding: 0 24px;
         }
         .back-btn {
             background: none;
@@ -383,12 +381,12 @@
             text-transform: uppercase;
             color: #52525b;
             cursor: pointer;
-            margin-bottom: 28px;
+            margin-bottom: 24px;
         }
         .detail-layout {
             display: grid;
             grid-template-columns: 1.05fr 1fr;
-            gap: 48px;
+            gap: 44px;
             align-items: start;
         }
         .main-detail-img {
@@ -411,7 +409,7 @@
         .detail-info h1 {
             font-size: 24px;
             font-weight: 700;
-            letter-spacing: 4px;
+            letter-spacing: 3.5px;
             text-transform: uppercase;
             margin-bottom: 10px;
         }
@@ -420,8 +418,8 @@
             color: #52525b;
             line-height: 1.8;
             letter-spacing: 0.5px;
-            margin: 20px 0;
-            padding: 18px 0;
+            margin: 18px 0;
+            padding: 16px 0;
             border-top: 1px solid #eeeeee;
             border-bottom: 1px solid #eeeeee;
         }
@@ -462,14 +460,14 @@
         footer {
             background: #fafafa;
             border-top: 1px solid #eeeeee;
-            padding: 48px 20px;
+            padding: 44px 20px;
             text-align: center;
         }
         .social-icons {
             display: flex;
             justify-content: center;
             gap: 22px;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
         .social-icons button {
             background: none;
@@ -492,23 +490,27 @@
             font-weight: 600;
         }
 
+        /* MOBILE FIXES */
         @media (max-width: 900px) {
-            .product-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+            .product-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
         }
         @media (max-width: 650px) {
-            header { padding: 16px 18px; }
-            .brand-logo { font-size: 18px; letter-spacing: 6px; padding-left: 6px; }
-            .hero-slider { height: 420px; }
-            .hero-kicker { font-size: 11px; letter-spacing: 3.5px; }
-            .slide-content h1 { font-size: 34px; letter-spacing: 5px; }
-            .hero-sub { font-size: 13.5px; letter-spacing: 1.5px; }
+            header { padding: 14px 16px; }
+            .brand-logo { font-size: 17px; letter-spacing: 5px; padding-left: 5px; }
+            .icon-btn span { display: none; }
+            .hero-slider { height: 280px; }
+            .slide-bg { background-size: cover; background-position: center 15%; }
+            .hero-kicker { font-size: 10px; letter-spacing: 3px; margin-bottom: 8px; }
+            .slide-content h1 { font-size: 24px; letter-spacing: 4px; margin-bottom: 8px; }
+            .hero-sub { font-size: 12px; letter-spacing: 1px; margin-bottom: 16px; }
+            .hero-btn { font-size: 10px; padding: 11px 22px; letter-spacing: 2.5px; }
+            .slider-arrow { width: 32px; height: 32px; right: 10px; font-size: 14px; }
             .detail-layout { grid-template-columns: 1fr; gap: 24px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Top Sliding Announcement Bar -->
     <div class="top-ticker">
         <div class="ticker-move">
             <span>SALE LIVE NOW • LIMITED STOCK</span>
@@ -520,7 +522,6 @@
         </div>
     </div>
 
-    <!-- Clean Spaced-Out Header -->
     <header>
         <div class="header-left">
             <button class="icon-btn" onclick="toggleMenu()">
@@ -542,15 +543,12 @@
         </div>
     </header>
 
-    <!-- Search Bar Box -->
     <div class="search-bar-box" id="searchBox">
-        <input type="text" id="searchInput" class="search-input" placeholder="Search Discipline Series or Hoodies..." oninput="filterProducts()">
+        <input type="text" id="searchInput" class="search-input" placeholder="Search hoodies (e.g. Armor, Black, Discipline)..." onkeyup="filterProducts()">
     </div>
 
-    <!-- Backdrop -->
     <div class="drawer-backdrop" id="backdrop" onclick="closeAllDrawers()"></div>
 
-    <!-- Left Side Menu Drawer -->
     <div class="side-drawer" id="sideMenu">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
             <span style="letter-spacing:4px; font-size:12px; font-weight:700;">MENU</span>
@@ -563,7 +561,6 @@
         <a class="drawer-link" onclick="closeAllDrawers(); openInstagram()">Instagram</a>
     </div>
 
-    <!-- Right Cart Drawer -->
     <div class="cart-drawer" id="cartDrawer">
         <div>
             <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e4e4e7; padding-bottom:14px; margin-bottom:16px;">
@@ -610,7 +607,6 @@
             <button class="slider-arrow" onclick="nextSlide()">&rarr;</button>
         </section>
 
-        <!-- DISCIPLINE SERIES -->
         <section id="discipline" class="collection-section">
             <div class="centered-header reveal-on-scroll">
                 <h2>DISCIPLINE SERIES</h2>
@@ -618,7 +614,6 @@
             <div class="product-grid" id="disciplineGrid"></div>
         </section>
 
-        <!-- HOODIES -->
         <section id="hoodies" class="collection-section">
             <div class="centered-header reveal-on-scroll">
                 <h2>HOODIES</h2>
@@ -661,7 +656,6 @@
         </div>
     </div>
 
-    <!-- Clean Footer with 100% Working Instagram & WhatsApp Buttons -->
     <footer>
         <div class="social-icons">
             <button onclick="openInstagram()" aria-label="Instagram">
@@ -688,15 +682,12 @@
             window.open(`${waBase}${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
         }
 
-        // Scroll-Reveal Observer for Headings
+        // Scroll-Reveal Observer
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("visible");
-                }
+                if (entry.isIntersecting) entry.target.classList.add("visible");
             });
-        }, { threshold: 0.2 });
-
+        }, { threshold: 0.15 });
         document.querySelectorAll(".reveal-on-scroll").forEach(el => observer.observe(el));
 
         // Hero Slider
@@ -724,11 +715,19 @@
         function renderGrid(filterText = "") {
             const disciplineGrid = document.getElementById("disciplineGrid");
             const hoodiesGrid = document.getElementById("hoodiesGrid");
+            const disciplineSec = document.getElementById("discipline");
+            const hoodiesSec = document.getElementById("hoodies");
             disciplineGrid.innerHTML = "";
             hoodiesGrid.innerHTML = "";
 
+            const q = filterText.trim().toLowerCase();
+            let discCount = 0;
+            let hoodCount = 0;
+
             products.forEach((item, index) => {
-                if (filterText && !item.title.toLowerCase().includes(filterText.toLowerCase())) return;
+                const match = !q || item.title.toLowerCase().includes(q) || item.collection.toLowerCase().includes(q) || item.description.toLowerCase().includes(q);
+                if (!match) return;
+
                 const cardHTML = `
                     <div class="product-card" onclick="openProductDetail(${index})">
                         <div class="img-container">
@@ -743,17 +742,27 @@
                         </div>
                     </div>
                 `;
-                if (item.collection === "discipline") disciplineGrid.innerHTML += cardHTML;
-                else hoodiesGrid.innerHTML += cardHTML;
+                if (item.collection === "discipline") { disciplineGrid.innerHTML += cardHTML; discCount++; }
+                else { hoodiesGrid.innerHTML += cardHTML; hoodCount++; }
             });
+
+            disciplineSec.style.display = (q && discCount === 0) ? "none" : "block";
+            hoodiesSec.style.display = (q && hoodCount === 0) ? "none" : "block";
         }
 
         function toggleSearch() {
             const box = document.getElementById("searchBox");
             box.style.display = box.style.display === "block" ? "none" : "block";
-            if (box.style.display === "block") document.getElementById("searchInput").focus();
+            if (box.style.display === "block") {
+                document.getElementById("searchInput").focus();
+            } else {
+                document.getElementById("searchInput").value = "";
+                renderGrid("");
+            }
         }
         function filterProducts() {
+            document.getElementById("productDetailView").style.display = "none";
+            document.getElementById("storefrontView").style.display = "block";
             renderGrid(document.getElementById("searchInput").value);
         }
         function toggleMenu() {
