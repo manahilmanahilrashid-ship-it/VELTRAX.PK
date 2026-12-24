@@ -321,7 +321,7 @@
         }
         .centered-header.visible h2::after { width: 55%; }
 
-        /* 4-Column Product Grid — Arrow Hover Front <-> Back Swap */
+        /* 4-Column Product Grid */
         .product-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -411,10 +411,10 @@
             text-transform: uppercase;
         }
 
-        /* FULL PRODUCT DETAIL PAGE — BIG IMAGE + 3 THUMBNAILS + CLICK TO FULLSCREEN ZOOM */
+        /* FULL PRODUCT DETAIL PAGE — COMPACT 3 THUMBNAILS + COLOR SWATCHES */
         #productDetailView {
             display: none;
-            max-width: 1180px;
+            max-width: 1140px;
             margin: 40px auto 80px;
             padding: 0 24px;
             width: 100%;
@@ -434,7 +434,7 @@
         .back-btn:hover { color: #0a0a0a; }
         .detail-layout {
             display: grid;
-            grid-template-columns: 1.2fr 1fr;
+            grid-template-columns: 1.1fr 1fr;
             gap: 48px;
             align-items: start;
         }
@@ -443,45 +443,79 @@
             width: 100%;
             background: #f8f8f8;
             border: 1px solid #eeeeee;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
             cursor: zoom-in;
         }
         .main-detail-img {
             width: 100%;
-            max-height: 680px;
-            min-height: 460px;
+            max-height: 620px;
+            min-height: 440px;
             object-fit: contain;
             display: block;
             margin: 0 auto;
         }
         .zoom-hint {
             position: absolute;
-            bottom: 12px;
-            right: 12px;
+            bottom: 10px;
+            right: 10px;
             background: rgba(10, 10, 10, 0.78);
             color: #ffffff;
-            font-size: 10px;
+            font-size: 9.5px;
             letter-spacing: 1.5px;
-            padding: 6px 10px;
+            padding: 5px 9px;
             text-transform: uppercase;
             pointer-events: none;
         }
+        /* Choti aur Neat 3 Thumbnails */
         .thumb-row {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
+            display: flex;
+            gap: 10px;
+            justify-content: flex-start;
         }
         .thumb-img {
-            width: 100%;
-            aspect-ratio: 3 / 4;
+            width: 68px;
+            height: 88px;
             object-fit: cover;
             cursor: pointer;
-            border: 2px solid transparent;
+            border: 1.5px solid transparent;
             opacity: 0.65;
             background: #f4f4f5;
             transition: all 0.25s ease;
         }
         .thumb-img.active, .thumb-img:hover { border-color: #0a0a0a; opacity: 1; }
+
+        /* Color Selector Buttons */
+        .color-selector {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 10px 0 22px;
+        }
+        .color-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 15px;
+            background: #ffffff;
+            border: 1px solid #d4d4d8;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .color-btn.active {
+            border-color: #0a0a0a;
+            background: #0a0a0a;
+            color: #ffffff;
+        }
+        .color-dot {
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            border: 1px solid rgba(128,128,128,0.45);
+        }
 
         /* FULLSCREEN LIGHTBOX ZOOM MODAL */
         #zoomModal {
@@ -530,7 +564,7 @@
             border-top: 1px solid #eeeeee;
             border-bottom: 1px solid #eeeeee;
         }
-        .size-selector { display: flex; gap: 10px; margin: 12px 0 24px; }
+        .size-selector { display: flex; gap: 10px; margin: 10px 0 24px; }
         .size-btn {
             flex: 1;
             padding: 12px;
@@ -647,7 +681,8 @@
             .hero-btn { font-size: 9.5px; padding: 10px 20px; letter-spacing: 2px; }
             .slider-arrow { width: 30px; height: 30px; right: 8px; font-size: 13px; }
             .detail-layout { grid-template-columns: 1fr; gap: 24px; }
-            .main-detail-img { min-height: 360px; max-height: 480px; }
+            .main-detail-img { min-height: 340px; max-height: 440px; }
+            .thumb-img { width: 60px; height: 78px; }
             .search-page-top { flex-direction: column; align-items: flex-start; gap: 10px; }
         }
     </style>
@@ -781,7 +816,7 @@
         <div id="emptySearchMsg" style="display:none; text-align:center; padding:60px 10px; font-size:13px; letter-spacing:2px; color:#71717a;">NO MATCHING PRODUCTS FOUND.</div>
     </div>
 
-    <!-- FULL PRODUCT DETAIL PAGE (BIG VIEW + 3 IMAGES + FULLSCREEN ZOOM) -->
+    <!-- FULL PRODUCT DETAIL PAGE (COMPACT 3 THUMBNAILS + COLOR SELECTOR + ZOOM) -->
     <div id="productDetailView">
         <button class="back-btn" onclick="showStorefront()">&larr; Back to Store</button>
         <div class="detail-layout">
@@ -804,6 +839,12 @@
                     <span class="new-price" id="detailNewPrice">Rs. 3,120</span>
                 </div>
                 <p class="detail-desc" id="detailDesc"></p>
+
+                <!-- Color Selector Section (Shows when product has multiple colors) -->
+                <div id="colorSection" style="display:none;">
+                    <span style="font-size:11px; font-weight:700; letter-spacing:2.5px;">SELECT COLOR: <span id="selectedColorName" style="color:#C69214;">BLACK</span></span>
+                    <div class="color-selector" id="colorOptionsRow"></div>
+                </div>
 
                 <span style="font-size:11px; font-weight:700; letter-spacing:2.5px;">SELECT SIZE</span>
                 <div class="size-selector">
@@ -873,9 +914,24 @@
         }
         setInterval(nextSlide, 7500);
 
-        // Har Hoodie ke liye 3 Images (front_img, back_img, third_img)
+        // Hoodie 1 mein teeno colors (Black, Grey, White) jor diye gaye hain!
         let products = [
-            { collection: "discipline", title: "Discipline Armor 01", old_price: "Rs. 3,900", price: "Rs. 3,120", num_price: 3120, description: "Heavyweight brushed fleece built for intense training and discipline.", front_img: "hoodie1_front.jpg", back_img: "hoodie1_back.jpg", third_img: "hoodie1_detail.jpg" },
+            {
+                collection: "discipline",
+                title: "Discipline Armor 01",
+                old_price: "Rs. 3,900",
+                price: "Rs. 3,120",
+                num_price: 3120,
+                description: "Heavyweight brushed fleece built for intense training and discipline.",
+                front_img: "hoodie1_front.jpg",
+                back_img: "hoodie1_back.jpg",
+                third_img: "hoodie1_detail.jpg",
+                colors: [
+                    { name: "Black", hex: "#111111", front: "hoodie1_front.jpg", back: "hoodie1_back.jpg", detail: "hoodie1_detail.jpg" },
+                    { name: "Grey", hex: "#6b7280", front: "hoodie1_grey_front.jpg", back: "hoodie1_grey_back.jpg", detail: "hoodie1_grey_detail.jpg" },
+                    { name: "White", hex: "#f4f4f5", front: "hoodie1_white_front.jpg", back: "hoodie1_white_back.jpg", detail: "hoodie1_white_detail.jpg" }
+                ]
+            },
             { collection: "discipline", title: "Silent Hustle Pullover", old_price: "Rs. 4,599", price: "Rs. 3,563", num_price: 3563, description: "Engineered athletic fit designed for fighters who train in silence.", front_img: "hoodie2_front.jpg", back_img: "hoodie2_back.jpg", third_img: "hoodie2_detail.jpg" },
             { collection: "discipline", title: "Combat Heavyweight 03", old_price: "Rs. 5,000", price: "Rs. 4,250", num_price: 4250, description: "Premium heavyweight combat fleece built to endure cold weather.", front_img: "hoodie3_front.jpg", back_img: "hoodie3_back.jpg", third_img: "hoodie3_detail.jpg" },
             { collection: "discipline", title: "Fighter Core Hoodie", old_price: "Rs. 4,000", price: "Rs. 3,198", num_price: 3198, description: "Minimalist combat silhouette crafted upon order allocation.", front_img: "hoodie4_front.jpg", back_img: "hoodie4_back.jpg", third_img: "hoodie4_detail.jpg" },
@@ -975,6 +1031,8 @@
 
         let currentProduct = null;
         let selectedSize = "M";
+        let selectedColor = "Standard";
+        let activeColorImages = { front: "", back: "", detail: "" };
 
         function openProductDetail(index) {
             currentProduct = products[index];
@@ -983,17 +1041,28 @@
             document.getElementById("detailNewPrice").innerText = currentProduct.price;
             document.getElementById("detailDesc").innerText = currentProduct.description;
 
-            const img1 = currentProduct.front_img;
-            const img2 = currentProduct.back_img || img1;
-            const img3 = currentProduct.third_img || img2;
+            const colorSec = document.getElementById("colorSection");
+            const colorRow = document.getElementById("colorOptionsRow");
 
-            document.getElementById("detailMainImg").src = img1;
-            document.getElementById("thumb1").src = img1;
-            document.getElementById("thumb2").src = img2;
-            document.getElementById("thumb3").src = img3;
-
-            document.querySelectorAll(".thumb-img").forEach(t => t.classList.remove("active"));
-            document.getElementById("thumb1").classList.add("active");
+            if (currentProduct.colors && currentProduct.colors.length > 0) {
+                colorSec.style.display = "block";
+                colorRow.innerHTML = currentProduct.colors.map((c, idx) => `
+                    <button class="color-btn ${idx === 0 ? 'active' : ''}" onclick="selectProductColor(this, ${idx})">
+                        <span class="color-dot" style="background:${c.hex};"></span>
+                        <span>${c.name}</span>
+                    </button>
+                `).join("");
+                applyColorVariant(currentProduct.colors[0]);
+            } else {
+                colorSec.style.display = "none";
+                selectedColor = "Standard";
+                applyColorVariant({
+                    name: "Standard",
+                    front: currentProduct.front_img,
+                    back: currentProduct.back_img || currentProduct.front_img,
+                    detail: currentProduct.third_img || currentProduct.back_img || currentProduct.front_img
+                });
+            }
 
             document.getElementById("storefrontView").style.display = "none";
             document.getElementById("searchResultsPage").style.display = "none";
@@ -1001,12 +1070,38 @@
             window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
+        function selectProductColor(btn, colorIdx) {
+            document.querySelectorAll(".color-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            applyColorVariant(currentProduct.colors[colorIdx]);
+        }
+
+        function applyColorVariant(variant) {
+            selectedColor = variant.name;
+            const colorLabel = document.getElementById("selectedColorName");
+            if (colorLabel) colorLabel.innerText = variant.name;
+
+            activeColorImages = {
+                front: variant.front,
+                back: variant.back || variant.front,
+                detail: variant.detail || variant.back || variant.front
+            };
+
+            document.getElementById("detailMainImg").src = activeColorImages.front;
+            document.getElementById("thumb1").src = activeColorImages.front;
+            document.getElementById("thumb2").src = activeColorImages.back;
+            document.getElementById("thumb3").src = activeColorImages.detail;
+
+            document.querySelectorAll(".thumb-img").forEach(t => t.classList.remove("active"));
+            document.getElementById("thumb1").classList.add("active");
+        }
+
         function switchDetailImg(thumb, num) {
             document.querySelectorAll(".thumb-img").forEach(t => t.classList.remove("active"));
             thumb.classList.add("active");
-            if (num === 1) document.getElementById("detailMainImg").src = currentProduct.front_img;
-            else if (num === 2) document.getElementById("detailMainImg").src = currentProduct.back_img || currentProduct.front_img;
-            else document.getElementById("detailMainImg").src = currentProduct.third_img || currentProduct.back_img || currentProduct.front_img;
+            if (num === 1) document.getElementById("detailMainImg").src = activeColorImages.front;
+            else if (num === 2) document.getElementById("detailMainImg").src = activeColorImages.back;
+            else document.getElementById("detailMainImg").src = activeColorImages.detail;
         }
 
         function openZoomModal() {
@@ -1033,7 +1128,13 @@
 
         let cart = [];
         function addCurrentToCart() {
-            cart.push({ title: currentProduct.title, price: currentProduct.price, num_price: currentProduct.num_price || 3000, size: selectedSize });
+            cart.push({
+                title: currentProduct.title,
+                color: selectedColor,
+                price: currentProduct.price,
+                num_price: currentProduct.num_price || 3000,
+                size: selectedSize
+            });
             document.getElementById("cartCount").innerText = cart.length;
             toggleCart();
         }
@@ -1050,7 +1151,7 @@
             list.innerHTML = cart.map((item, i) => {
                 total += item.num_price;
                 return `<div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid #f4f4f5;">
-                    <div><b>${item.title}</b><br><small>Size: ${item.size} • ${item.price}</small></div>
+                    <div><b>${item.title}</b><br><small>Color: ${item.color} • Size: ${item.size} • ${item.price}</small></div>
                     <button onclick="removeFromCart(${i})" style="background:none; border:none; color:#71717a; cursor:pointer;">Remove</button>
                 </div>`;
             }).join("");
@@ -1075,7 +1176,7 @@
                 return;
             }
 
-            const itemsText = cart.map((c, idx) => `${idx + 1}. ${c.title} (Size: ${c.size}) - ${c.price}`).join("%0A");
+            const itemsText = cart.map((c, idx) => `${idx + 1}. ${c.title} (Color: ${c.color}, Size: ${c.size}) - ${c.price}`).join("%0A");
             const total = document.getElementById("cartTotal").innerText;
             const msg = `*NEW VELTRAX ORDER (COD)*%0A%0A${itemsText}%0A%0A*Total:* ${total}%0A*Name:* ${name}%0A*Phone:* ${phone}%0A*City:* ${city}%0A*Address:* ${address}`;
             openWhatsApp(msg);
