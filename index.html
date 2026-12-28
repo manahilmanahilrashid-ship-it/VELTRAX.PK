@@ -321,7 +321,6 @@
         }
         .centered-header.visible h2::after { width: 55%; }
 
-        /* 4-Column Product Grid */
         .product-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -411,7 +410,7 @@
             text-transform: uppercase;
         }
 
-        /* FULL PRODUCT DETAIL PAGE — COMPACT 3 THUMBNAILS + COLOR SWATCHES */
+        /* FULL PRODUCT DETAIL PAGE — TINY 3 THUMBNAILS + COLOR BUTTONS */
         #productDetailView {
             display: none;
             max-width: 1140px;
@@ -434,7 +433,7 @@
         .back-btn:hover { color: #0a0a0a; }
         .detail-layout {
             display: grid;
-            grid-template-columns: 1.1fr 1fr;
+            grid-template-columns: 1.05fr 1fr;
             gap: 48px;
             align-items: start;
         }
@@ -448,8 +447,8 @@
         }
         .main-detail-img {
             width: 100%;
-            max-height: 620px;
-            min-height: 440px;
+            max-height: 580px;
+            min-height: 400px;
             object-fit: contain;
             display: block;
             margin: 0 auto;
@@ -466,25 +465,25 @@
             text-transform: uppercase;
             pointer-events: none;
         }
-        /* Choti aur Neat 3 Thumbnails */
+        /* CHOTI 3 THUMBNAILS (Compact & Neat) */
         .thumb-row {
             display: flex;
-            gap: 10px;
+            gap: 8px;
             justify-content: flex-start;
         }
         .thumb-img {
-            width: 68px;
-            height: 88px;
+            width: 52px !important;
+            height: 68px !important;
             object-fit: cover;
             cursor: pointer;
             border: 1.5px solid transparent;
-            opacity: 0.65;
+            opacity: 0.6;
             background: #f4f4f5;
-            transition: all 0.25s ease;
+            transition: all 0.2s ease;
         }
         .thumb-img.active, .thumb-img:hover { border-color: #0a0a0a; opacity: 1; }
 
-        /* Color Selector Buttons */
+        /* COLOR SELECTOR BUTTONS */
         .color-selector {
             display: flex;
             flex-wrap: wrap;
@@ -495,11 +494,11 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 9px 15px;
+            padding: 9px 16px;
             background: #ffffff;
             border: 1px solid #d4d4d8;
             font-size: 11px;
-            font-weight: 600;
+            font-weight: 700;
             letter-spacing: 1.5px;
             text-transform: uppercase;
             cursor: pointer;
@@ -514,10 +513,9 @@
             width: 13px;
             height: 13px;
             border-radius: 50%;
-            border: 1px solid rgba(128,128,128,0.45);
+            border: 1px solid rgba(128,128,128,0.5);
         }
 
-        /* FULLSCREEN LIGHTBOX ZOOM MODAL */
         #zoomModal {
             display: none;
             position: fixed;
@@ -681,8 +679,8 @@
             .hero-btn { font-size: 9.5px; padding: 10px 20px; letter-spacing: 2px; }
             .slider-arrow { width: 30px; height: 30px; right: 8px; font-size: 13px; }
             .detail-layout { grid-template-columns: 1fr; gap: 24px; }
-            .main-detail-img { min-height: 340px; max-height: 440px; }
-            .thumb-img { width: 60px; height: 78px; }
+            .main-detail-img { min-height: 320px; max-height: 420px; }
+            .thumb-img { width: 48px !important; height: 62px !important; }
             .search-page-top { flex-direction: column; align-items: flex-start; gap: 10px; }
         }
     </style>
@@ -816,7 +814,7 @@
         <div id="emptySearchMsg" style="display:none; text-align:center; padding:60px 10px; font-size:13px; letter-spacing:2px; color:#71717a;">NO MATCHING PRODUCTS FOUND.</div>
     </div>
 
-    <!-- FULL PRODUCT DETAIL PAGE (COMPACT 3 THUMBNAILS + COLOR SELECTOR + ZOOM) -->
+    <!-- FULL PRODUCT DETAIL PAGE -->
     <div id="productDetailView">
         <button class="back-btn" onclick="showStorefront()">&larr; Back to Store</button>
         <div class="detail-layout">
@@ -840,7 +838,7 @@
                 </div>
                 <p class="detail-desc" id="detailDesc"></p>
 
-                <!-- Color Selector Section (Shows when product has multiple colors) -->
+                <!-- Color Selector Section -->
                 <div id="colorSection" style="display:none;">
                     <span style="font-size:11px; font-weight:700; letter-spacing:2.5px;">SELECT COLOR: <span id="selectedColorName" style="color:#C69214;">BLACK</span></span>
                     <div class="color-selector" id="colorOptionsRow"></div>
@@ -860,7 +858,6 @@
         </div>
     </div>
 
-    <!-- FULLSCREEN LIGHTBOX ZOOM -->
     <div id="zoomModal" onclick="closeZoomModal()">
         <button class="zoom-close-btn" onclick="closeZoomModal()">&times;</button>
         <img id="zoomedImg" src="" alt="Full Screen Preview">
@@ -914,7 +911,6 @@
         }
         setInterval(nextSlide, 7500);
 
-        // Hoodie 1 mein teeno colors (Black, Grey, White) jor diye gaye hain!
         let products = [
             {
                 collection: "discipline",
