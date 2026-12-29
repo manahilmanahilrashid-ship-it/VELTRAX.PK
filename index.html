@@ -283,122 +283,6 @@
             font-size: 16px;
         }
 
-        .vault-strip {
-            background: #fafafa;
-            border-bottom: 1px solid #eeeeee;
-            padding: 18px 24px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-        .vault-label {
-            font-size: 11px;
-            font-weight: 600;
-            letter-spacing: 3.5px;
-            color: #3f3f46;
-            text-transform: uppercase;
-        }
-        .vault-trigger-btn {
-            background: #0a0a0a;
-            color: #C69214;
-            border: 1px solid #0a0a0a;
-            padding: 10px 22px;
-            font-size: 10.5px;
-            font-weight: 700;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-        .vault-trigger-btn:hover {
-            background: #C69214;
-            color: #0a0a0a;
-            border-color: #C69214;
-        }
-
-        #vaultModal {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.85);
-            backdrop-filter: blur(8px);
-            z-index: 400;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-        .vault-card {
-            background: #0e0e10;
-            color: #ffffff;
-            border: 1px solid #27272a;
-            max-width: 440px;
-            width: 100%;
-            padding: 36px 28px;
-            text-align: center;
-            position: relative;
-        }
-        .vault-close {
-            position: absolute;
-            top: 14px;
-            right: 16px;
-            background: none;
-            border: none;
-            color: #a1a1aa;
-            font-size: 24px;
-            cursor: pointer;
-        }
-        .vault-title {
-            font-family: 'Cinzel', serif;
-            color: #C69214;
-            font-size: 20px;
-            letter-spacing: 5px;
-            margin-bottom: 8px;
-        }
-        .vault-sub {
-            font-size: 11px;
-            letter-spacing: 2px;
-            color: #a1a1aa;
-            text-transform: uppercase;
-            margin-bottom: 24px;
-            line-height: 1.6;
-        }
-        .puzzle-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            margin-bottom: 22px;
-        }
-        .puzzle-tile {
-            aspect-ratio: 1 / 1;
-            background: #18181b;
-            border: 1px solid #3f3f46;
-            color: #ffffff;
-            font-size: 18px;
-            font-weight: 800;
-            letter-spacing: 2px;
-            cursor: pointer;
-            transition: all 0.25s;
-        }
-        .puzzle-tile.selected {
-            background: #C69214;
-            color: #0a0a0a;
-            border-color: #C69214;
-        }
-        .vault-action-btn {
-            width: 100%;
-            padding: 14px;
-            background: #C69214;
-            color: #0a0a0a;
-            border: none;
-            font-size: 11px;
-            font-weight: 800;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            cursor: pointer;
-        }
-
         .collection-section {
             max-width: 1240px;
             margin: 68px auto;
@@ -740,31 +624,6 @@
             outline: none;
         }
 
-        .promo-row {
-            display: flex;
-            gap: 6px;
-            margin-bottom: 12px;
-        }
-        .promo-input {
-            flex: 1;
-            border: 1px solid #0a0a0a;
-            padding: 9px 10px;
-            font-size: 12px;
-            text-transform: uppercase;
-            outline: none;
-        }
-        .promo-btn {
-            background: #0a0a0a;
-            color: #ffffff;
-            border: none;
-            padding: 0 14px;
-            font-size: 10.5px;
-            font-weight: 700;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            cursor: pointer;
-        }
-
         footer {
             background: #1c1714;
             color: #f5f0eb;
@@ -859,11 +718,11 @@
 
     <div class="top-ticker">
         <div class="ticker-move">
-            <span>01.01.2027 DROP • ENTER THE PRIVATE VAULT</span>
             <span>MADE TO ORDER • CRAFTED UPON CONFIRMATION</span>
+            <span>BUILT ONLY FOR DISCIPLINED MINDS</span>
             <span>CASH ON DELIVERY ACROSS PAKISTAN</span>
-            <span>01.01.2027 DROP • ENTER THE PRIVATE VAULT</span>
             <span>MADE TO ORDER • CRAFTED UPON CONFIRMATION</span>
+            <span>BUILT ONLY FOR DISCIPLINED MINDS</span>
             <span>CASH ON DELIVERY ACROSS PAKISTAN</span>
         </div>
     </div>
@@ -906,7 +765,6 @@
         <a class="drawer-link" onclick="closeAllDrawers(); showStorefront()">Home</a>
         <a class="drawer-link" onclick="closeAllDrawers(); showStorefront('discipline')">Discipline Series</a>
         <a class="drawer-link" onclick="closeAllDrawers(); showStorefront('hoodies')">Hoodies</a>
-        <a class="drawer-link" style="color:#C69214;" onclick="closeAllDrawers(); openVault()">Private Vault Access</a>
         <a class="drawer-link" onclick="closeAllDrawers(); openWhatsApp()">Contact Us</a>
         <a class="drawer-link" onclick="closeAllDrawers(); openInstagram()">Instagram</a>
     </div>
@@ -921,12 +779,6 @@
         </div>
 
         <div id="cartCheckoutSection" style="display:none; border-top:1px solid #e4e4e7; padding-top:16px; margin-top:16px;">
-            <div class="promo-row">
-                <input type="text" id="promoCodeInput" class="promo-input" placeholder="Enter Private Vault Code">
-                <button class="promo-btn" onclick="applyPromoCode()">Apply</button>
-            </div>
-            <div id="promoMsg" style="font-size:11px; color:#15803d; font-weight:600; margin-bottom:10px; display:none;">VIP Vault Privilege (10% OFF) Applied!</div>
-
             <div style="display:flex; justify-content:space-between; font-weight:700; font-size:13px; letter-spacing:1.5px; margin-bottom:14px;">
                 <span>TOTAL (COD):</span>
                 <span id="cartTotal">Rs. 0</span>
@@ -946,7 +798,7 @@
                     <source src="ad.mp4" type="video/mp4">
                 </video>
                 <div class="slide-content">
-                    <div class="hero-kicker">01.01.2027 Drop</div>
+                    <div class="hero-kicker">Heavyweight Armor</div>
                     <h1>HOODIES</h1>
                     <div class="hero-sub">Minimalist silhouettes built to endure.</div>
                     <button class="hero-btn" onclick="showStorefront('hoodies')">Shop Now &rarr;</button>
@@ -965,11 +817,6 @@
             <button class="slider-arrow" onclick="nextSlide()">&rarr;</button>
         </section>
 
-        <div class="vault-strip">
-            <span class="vault-label">Private Drop Access // 01.01.2027</span>
-            <button class="vault-trigger-btn" onclick="openVault()">Unlock Vault</button>
-        </div>
-
         <section id="discipline" class="collection-section">
             <div class="centered-header reveal-on-scroll">
                 <h2>DISCIPLINE SERIES</h2>
@@ -983,33 +830,6 @@
             </div>
             <div class="product-grid" id="hoodiesGrid"></div>
         </section>
-    </div>
-
-    <div id="vaultModal">
-        <div class="vault-card">
-            <button class="vault-close" onclick="closeVault()">&times;</button>
-            <div class="vault-title">THE VELTRAX VAULT</div>
-            <div class="vault-sub" id="vaultInstructions">Tap the 3 letters that spell the brand core in order: <strong>V &rarr; L &rarr; X</strong></div>
-
-            <div id="puzzleStep">
-                <div class="puzzle-grid">
-                    <button class="puzzle-tile" onclick="tapTile(this, 'X')">X</button>
-                    <button class="puzzle-tile" onclick="tapTile(this, 'V')">V</button>
-                    <button class="puzzle-tile" onclick="tapTile(this, 'M')">M</button>
-                    <button class="puzzle-tile" onclick="tapTile(this, 'A')">A</button>
-                    <button class="puzzle-tile" onclick="tapTile(this, 'L')">L</button>
-                    <button class="puzzle-tile" onclick="tapTile(this, 'T')">T</button>
-                </div>
-                <div id="puzzleError" style="color:#ef4444; font-size:11px; letter-spacing:1.5px; margin-bottom:12px; display:none;">INCORRECT SEQUENCE — TRY AGAIN (V &rarr; L &rarr; X)</div>
-            </div>
-
-            <div id="vaultUnlockedStep" style="display:none;">
-                <p style="font-size:12px; color:#d4d4d8; letter-spacing:1px; line-height:1.7; margin-bottom:18px;">
-                    ACCESS GRANTED. Enter our private broadcast community (100% private — member numbers stay hidden) to receive your secret <strong>10% VIP Pass</strong> &amp; priority drop link.
-                </p>
-                <button class="vault-action-btn" onclick="enterSecretChannel()">Enter Private WhatsApp Community &rarr;</button>
-            </div>
-        </div>
     </div>
 
     <div id="searchResultsPage">
@@ -1114,8 +934,7 @@
         var WHATSAPP_NUMBER = "923112300577";
 
         function openInstagram() {
-            var igUrl = "https://instagram.com";
-            window.open(igUrl, "_blank");
+            window.open("https://instagram.com", "_blank");
         }
 
         function openWhatsApp(customText) {
@@ -1123,52 +942,12 @@
             window.open("https://wa.me" + WHATSAPP_NUMBER + "?text=" + msg, "_blank");
         }
 
-        var tappedSeq = [];
-        function openVault() {
-            tappedSeq = [];
-            var tiles = document.querySelectorAll(".puzzle-tile");
-            for (var i = 0; i < tiles.length; i++) {
-                tiles[i].classList.remove("selected");
-            }
-            document.getElementById("puzzleError").style.display = "none";
-            document.getElementById("puzzleStep").style.display = "block";
-            document.getElementById("vaultUnlockedStep").style.display = "none";
-            document.getElementById("vaultInstructions").innerHTML = "Tap the 3 letters that spell the brand core in order: <strong>V &rarr; L &rarr; X</strong>";
-            document.getElementById("vaultModal").style.display = "flex";
-        }
-        function closeVault() {
-            document.getElementById("vaultModal").style.display = "none";
-        }
-        function tapTile(btn, letter) {
-            if (btn.classList.contains("selected")) return;
-            btn.classList.add("selected");
-            tappedSeq.push(letter);
-
-            if (tappedSeq.length === 3) {
-                if (tappedSeq.join("") === "VLX") {
-                    document.getElementById("puzzleStep").style.display = "none";
-                    document.getElementById("vaultInstructions").innerText = "VAULT UNLOCKED // PRIVATE ACCESS";
-                    document.getElementById("vaultUnlockedStep").style.display = "block";
-                } else {
-                    document.getElementById("puzzleError").style.display = "block";
-                    setTimeout(function() {
-                        tappedSeq = [];
-                        var tiles = document.querySelectorAll(".puzzle-tile");
-                        for (var i = 0; i < tiles.length; i++) {
-                            tiles[i].classList.remove("selected");
-                        }
-                    }, 600);
+        var observer = new IntersectionObserver(function(entries) {
+            for (var i = 0; i < entries.length; i++) {
+                if (entries[i].isIntersecting) {
+                    entries[i].target.classList.add("visible");
                 }
             }
-        }
-        function enterSecretChannel() {
-            window.open("https://whatsapp.com", "_blank");
-        }
-
-        var observer = new IntersectionObserver(function(entries) {
-            entries.forEach(function(entry) {
-                if (entry.isIntersecting) entry.target.classList.add("visible");
-            });
         }, { threshold: 0.08 });
 
         function observeAllAnimations() {
@@ -1215,15 +994,17 @@
         ];
 
         function buildProductCard(item, index) {
+            var backImg = item.back_img || item.front_img;
+            var oldP = item.old_price || "";
             return '<div class="product-card reveal-on-scroll" onclick="openProductDetail(' + index + ')">' +
                 '<div class="img-container">' +
                     '<img src="' + item.front_img + '" alt="' + item.title + '" class="img-front">' +
-                    '<img src="' + (item.back_img || item.front_img) + '" alt="' + item.title + ' Back" class="img-back">' +
+                    '<img src="' + backImg + '" alt="' + item.title + ' Back" class="img-back">' +
                     '<div class="sale-badge">Sale</div>' +
                 '</div>' +
                 '<div class="product-title">' + item.title + '</div>' +
                 '<div class="price-line">' +
-                    '<span class="old-price">' + (item.old_price || '') + '</span>' +
+                    '<span class="old-price">' + oldP + '</span>' +
                     '<span class="new-price">' + item.price + '</span>' +
                 '</div>' +
             '</div>';
@@ -1318,4 +1099,169 @@
             var colorSec = document.getElementById("colorSection");
             var colorRow = document.getElementById("colorOptionsRow");
 
-            if (currentProduct.colors && currentProduct.colors.length > 0
+            if (currentProduct.colors && currentProduct.colors.length > 0) {
+                colorSec.style.display = "block";
+                var html = "";
+                for (var i = 0; i < currentProduct.colors.length; i++) {
+                    var c = currentProduct.colors[i];
+                    var activeClass = i === 0 ? "active" : "";
+                    html += '<button class="color-btn ' + activeClass + '" onclick="selectProductColor(this, ' + i + ')">' +
+                            '<span class="color-dot" style="background:' + c.hex + ';"></span>' +
+                            '<span>' + c.name + '</span>' +
+                            '</button>';
+                }
+                colorRow.innerHTML = html;
+                applyColorVariant(currentProduct.colors[0]);
+            } else {
+                colorSec.style.display = "none";
+                selectedColor = "Standard";
+                applyColorVariant({
+                    name: "Standard",
+                    front: currentProduct.front_img,
+                    back: currentProduct.back_img || currentProduct.front_img,
+                    detail: currentProduct.third_img || currentProduct.back_img || currentProduct.front_img
+                });
+            }
+
+            document.getElementById("storefrontView").style.display = "none";
+            document.getElementById("searchResultsPage").style.display = "none";
+            document.getElementById("productDetailView").style.display = "block";
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function selectProductColor(btn, colorIdx) {
+            var btns = document.querySelectorAll(".color-btn");
+            for (var i = 0; i < btns.length; i++) {
+                btns[i].classList.remove("active");
+            }
+            btn.classList.add("active");
+            applyColorVariant(currentProduct.colors[colorIdx]);
+        }
+
+        function applyColorVariant(variant) {
+            selectedColor = variant.name;
+            var colorLabel = document.getElementById("selectedColorName");
+            if (colorLabel) colorLabel.innerText = variant.name;
+
+            activeColorImages = {
+                front: variant.front,
+                back: variant.back || variant.front,
+                detail: variant.detail || variant.back || variant.front
+            };
+
+            document.getElementById("detailMainImg").src = activeColorImages.front;
+            document.getElementById("thumb1").src = activeColorImages.front;
+            document.getElementById("thumb2").src = activeColorImages.back;
+            document.getElementById("thumb3").src = activeColorImages.detail;
+
+            var thumbs = document.querySelectorAll(".thumb-img");
+            for (var i = 0; i < thumbs.length; i++) {
+                thumbs[i].classList.remove("active");
+            }
+            document.getElementById("thumb1").classList.add("active");
+        }
+
+        function switchDetailImg(thumb, num) {
+            var thumbs = document.querySelectorAll(".thumb-img");
+            for (var i = 0; i < thumbs.length; i++) {
+                thumbs[i].classList.remove("active");
+            }
+            thumb.classList.add("active");
+            if (num === 1) document.getElementById("detailMainImg").src = activeColorImages.front;
+            else if (num === 2) document.getElementById("detailMainImg").src = activeColorImages.back;
+            else document.getElementById("detailMainImg").src = activeColorImages.detail;
+        }
+
+        function openZoomModal() {
+            document.getElementById("zoomedImg").src = document.getElementById("detailMainImg").src;
+            document.getElementById("zoomModal").style.display = "flex";
+        }
+        function closeZoomModal() {
+            document.getElementById("zoomModal").style.display = "none";
+        }
+
+        function showStorefront(sectionId) {
+            document.getElementById("productDetailView").style.display = "none";
+            document.getElementById("searchResultsPage").style.display = "none";
+            document.getElementById("storefrontView").style.display = "block";
+            if (sectionId) document.getElementById(sectionId).scrollIntoView({ behavior: "smooth" });
+            else window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function selectSize(btn, size) {
+            var btns = document.querySelectorAll(".size-btn");
+            for (var i = 0; i < btns.length; i++) {
+                btns[i].classList.remove("active");
+            }
+            btn.classList.add("active");
+            selectedSize = size;
+        }
+
+        var cart = [];
+        function addCurrentToCart() {
+            cart.push({
+                title: currentProduct.title,
+                color: selectedColor,
+                price: currentProduct.price,
+                num_price: currentProduct.num_price || 3000,
+                size: selectedSize
+            });
+            document.getElementById("cartCount").innerText = cart.length;
+            toggleCart();
+        }
+
+        function renderCart() {
+            var list = document.getElementById("cartItemsList");
+            var checkout = document.getElementById("cartCheckoutSection");
+            if (cart.length === 0) {
+                list.innerHTML = "Your cart is empty.";
+                checkout.style.display = "none";
+                return;
+            }
+            var subtotal = 0;
+            var html = "";
+            for (var i = 0; i < cart.length; i++) {
+                var item = cart[i];
+                subtotal += item.num_price;
+                html += '<div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid #f4f4f5;">' +
+                    '<div><b>' + item.title + '</b><br><small>Color: ' + item.color + ' • Size: ' + item.size + ' • ' + item.price + '</small></div>' +
+                    '<button onclick="removeFromCart(' + i + ')" style="background:none; border:none; color:#71717a; cursor:pointer;">Remove</button>' +
+                '</div>';
+            }
+            list.innerHTML = html;
+            document.getElementById("cartTotal").innerText = "Rs. " + subtotal.toLocaleString();
+            checkout.style.display = "block";
+        }
+
+        function removeFromCart(i) {
+            cart.splice(i, 1);
+            document.getElementById("cartCount").innerText = cart.length;
+            renderCart();
+        }
+
+        function checkoutCartWhatsApp() {
+            var name = document.getElementById("cartName").value.trim();
+            var phone = document.getElementById("cartPhone").value.trim();
+            var city = document.getElementById("cartCity").value.trim();
+            var address = document.getElementById("cartAddress").value.trim();
+
+            if (!name || !phone || !city || !address) {
+                alert("Please fill in Name, Phone, City, and Address.");
+                return;
+            }
+
+            var itemsArr = [];
+            for (var i = 0; i < cart.length; i++) {
+                var c = cart[i];
+                itemsArr.push((i + 1) + ". " + c.title + " (Color: " + c.color + ", Size: " + c.size + ") - " + c.price);
+            }
+            var itemsText = itemsArr.join("%0A");
+            var total = document.getElementById("cartTotal").innerText;
+            var msg = "*NEW VELTRAX ORDER (COD)*%0A%0A" + itemsText + "%0A%0A*Total:* " + total + "%0A*Name:* " + name + "%0A*Phone:* " + phone + "%0A*City:* " + city + "%0A*Address:* " + address;
+            openWhatsApp(msg);
+        }
+
+        renderHomeGrid();
+    </script>
+</body>
+</html>
