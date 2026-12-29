@@ -409,7 +409,6 @@
             text-transform: uppercase;
         }
 
-        /* DEDICATED FULL-PAGE CHECKOUT VIEW */
         #checkoutPageView {
             display: none;
             max-width: 1080px;
@@ -894,7 +893,6 @@
         <a class="drawer-link" onclick="closeAllDrawers(); openInstagram()">Instagram</a>
     </div>
 
-    <!-- CLEAN SLIDE-OUT BAG DRAWER -->
     <div class="cart-drawer" id="cartDrawer">
         <div>
             <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e4e4e7; padding-bottom:14px; margin-bottom:16px;">
@@ -913,7 +911,6 @@
         </div>
     </div>
 
-    <!-- STOREFRONT HOME VIEW -->
     <div id="storefrontView">
         <section class="hero-slider">
             <div class="slide active">
@@ -955,7 +952,6 @@
         </section>
     </div>
 
-    <!-- DEDICATED FULL-PAGE CHECKOUT VIEW -->
     <div id="checkoutPageView">
         <button class="back-btn" onclick="showStorefront()">&larr; Continue Shopping</button>
         <div class="checkout-grid">
@@ -1013,7 +1009,6 @@
         </div>
     </div>
 
-    <!-- SEARCH RESULTS PAGE -->
     <div id="searchResultsPage">
         <div class="search-page-top">
             <div class="search-page-title" id="searchHeadingText">SEARCH RESULTS</div>
@@ -1023,7 +1018,6 @@
         <div id="emptySearchMsg" style="display:none; text-align:center; padding:60px 10px; font-size:13px; letter-spacing:2px; color:#71717a;">NO MATCHING PRODUCTS FOUND.</div>
     </div>
 
-    <!-- PRODUCT DETAIL VIEW -->
     <div id="productDetailView">
         <button class="back-btn" onclick="showStorefront()">&larr; Back to Store</button>
         <div class="detail-layout">
@@ -1122,7 +1116,7 @@
         }
 
         function openVeltraxClub() {
-            window.open("https://veltraxclub.vercel.app/", "_blank");
+            window.open("https://vercel.app", "_blank");
         }
 
         function openWhatsApp(customText) {
@@ -1324,4 +1318,26 @@
 
         function selectProductColor(btn, colorIdx) {
             var btns = document.querySelectorAll(".color-btn");
-            for (var i
+            for (var i = 0; i < btns.length; i++) {
+                btns[i].classList.remove("active");
+            }
+            btn.classList.add("active");
+            applyColorVariant(currentProduct.colors[colorIdx]);
+        }
+
+        function applyColorVariant(variant) {
+            selectedColor = variant.name;
+            var colorLabel = document.getElementById("selectedColorName");
+            if (colorLabel) colorLabel.innerText = variant.name;
+
+            activeColorImages = {
+                front: variant.front,
+                back: variant.back || variant.front,
+                detail: variant.detail || variant.back || variant.front
+            };
+
+            document.getElementById("detailMainImg").src = activeColorImages.front;
+            document.getElementById("thumb1").src = activeColorImages.front;
+            document.getElementById("thumb2").src = activeColorImages.back;
+            document.getElementById
+
