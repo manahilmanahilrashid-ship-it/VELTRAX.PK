@@ -968,7 +968,7 @@
             <button class="slider-arrow" onclick="nextSlide()">&rarr;</button>
         </section>
 
-        <!-- MINIMALIST PRIVATE VAULT STRIP (No Cheap Public Code) -->
+        <!-- MINIMALIST PRIVATE VAULT STRIP -->
         <div class="vault-strip">
             <span class="vault-label">Private Drop Access // 01.01.2027</span>
             <button class="vault-trigger-btn" onclick="openVault()">Unlock Vault</button>
@@ -1010,9 +1010,9 @@
 
             <div id="vaultUnlockedStep" style="display:none;">
                 <p style="font-size:12px; color:#d4d4d8; letter-spacing:1px; line-height:1.7; margin-bottom:18px;">
-                    ACCESS GRANTED. Enter our private broadcast channel (100% private — member numbers stay hidden) to receive your secret <strong>10% VIP Pass</strong> &amp; priority drop link.
+                    ACCESS GRANTED. Enter our private broadcast community (100% private — member numbers stay hidden) to receive your secret <strong>10% VIP Pass</strong> &amp; priority drop link.
                 </p>
-                <button class="vault-action-btn" onclick="enterSecretChannel()">Enter Private WhatsApp Channel &rarr;</button>
+                <button class="vault-action-btn" onclick="enterSecretChannel()">Enter Private WhatsApp Community &rarr;</button>
             </div>
         </div>
     </div>
@@ -1119,8 +1119,6 @@
 
     <script>
         const WHATSAPP_NUMBER = "923112300577";
-        // Jab aap WhatsApp Community bana lein toh uska Invite Link yahan paste kar sakti hain (warna yeh direct secret request bhejega):
-        const COMMUNITY_INVITE_LINK = "";
 
         function openInstagram() {
             const igUrl = ["https://", "www.instagram", ".com/maventorfitness", "?hvrq=b215N2xqMHBwY2M5"].join("");
@@ -1166,11 +1164,8 @@
             }
         }
         function enterSecretChannel() {
-            if (COMMUNITY_INVITE_LINK) {
-                window.open(COMMUNITY_INVITE_LINK, "_blank");
-            } else {
-                openWhatsApp("VAULT%20UNLOCKED%20%2F%2F%20Please%20send%20me%20the%20Private%20VELTRAX%20Drop%20Channel%20link%20%26%20my%20secret%20VIP%20pass.");
-            }
+            const commUrl = ["https://", "chat.whatsapp", ".com/JcQ0hOnwiFvLcgsrPJDzzk"].join("");
+            window.open(commUrl, "_blank");
         }
 
         const observer = new IntersectionObserver((entries) => {
@@ -1276,4 +1271,39 @@
             let found = 0;
 
             products.forEach((item, index) => {
-                const isMatch = item.title.toLowerCase().includes
+                const isMatch = item.title.toLowerCase().includes(q) ||
+                                item.collection.toLowerCase().includes(q) ||
+                                item.description.toLowerCase().includes(q) ||
+                                q.includes("hoodie") || q.includes("hoddie");
+                if (isMatch) {
+                    resultsGrid.innerHTML += buildProductCard(item, index);
+                    found++;
+                }
+            });
+
+            emptyMsg.style.display = found === 0 ? "block" : "none";
+            observeAllAnimations();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function toggleMenu() {
+            document.getElementById("sideMenu").classList.add("open");
+            document.getElementById("backdrop").style.display = "block";
+        }
+        function toggleCart() {
+            renderCart();
+            document.getElementById("cartDrawer").classList.add("open");
+            document.getElementById("backdrop").style.display = "block";
+        }
+        function closeAllDrawers() {
+            document.getElementById("sideMenu").classList.remove("open");
+            document.getElementById("cartDrawer").classList.remove("open");
+            document.getElementById("backdrop").style.display = "none";
+        }
+
+        let currentProduct = null;
+        let selectedSize = "M";
+        let selectedColor = "Standard";
+        let activeColorImages = { front: "", back: "", detail: "" };
+
+        function openProductDetail
