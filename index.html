@@ -283,7 +283,6 @@
             font-size: 16px;
         }
 
-        /* SLEEK LUXURY VAULT TRIGGER STRIP */
         .vault-strip {
             background: #fafafa;
             border-bottom: 1px solid #eeeeee;
@@ -319,7 +318,6 @@
             border-color: #C69214;
         }
 
-        /* PRIVATE VAULT PUZZLE MODAL */
         #vaultModal {
             display: none;
             position: fixed;
@@ -941,7 +939,6 @@
         </div>
     </div>
 
-    <!-- STOREFRONT HOME VIEW -->
     <div id="storefrontView">
         <section class="hero-slider">
             <div class="slide active">
@@ -968,7 +965,6 @@
             <button class="slider-arrow" onclick="nextSlide()">&rarr;</button>
         </section>
 
-        <!-- MINIMALIST PRIVATE VAULT STRIP -->
         <div class="vault-strip">
             <span class="vault-label">Private Drop Access // 01.01.2027</span>
             <button class="vault-trigger-btn" onclick="openVault()">Unlock Vault</button>
@@ -989,7 +985,6 @@
         </section>
     </div>
 
-    <!-- PRIVATE VAULT PUZZLE MODAL -->
     <div id="vaultModal">
         <div class="vault-card">
             <button class="vault-close" onclick="closeVault()">&times;</button>
@@ -1017,7 +1012,6 @@
         </div>
     </div>
 
-    <!-- DEDICATED SEARCH RESULTS PAGE -->
     <div id="searchResultsPage">
         <div class="search-page-top">
             <div class="search-page-title" id="searchHeadingText">SEARCH RESULTS</div>
@@ -1027,19 +1021,18 @@
         <div id="emptySearchMsg" style="display:none; text-align:center; padding:60px 10px; font-size:13px; letter-spacing:2px; color:#71717a;">NO MATCHING PRODUCTS FOUND.</div>
     </div>
 
-    <!-- FULL PRODUCT DETAIL PAGE -->
     <div id="productDetailView">
         <button class="back-btn" onclick="showStorefront()">&larr; Back to Store</button>
         <div class="detail-layout">
             <div>
                 <div class="main-img-wrap" onclick="openZoomModal()">
-                    <img id="detailMainImg" src="" alt="Product" class="main-detail-img" onerror="this.src='https://placehold.co'">
+                    <img id="detailMainImg" src="" alt="Product" class="main-detail-img">
                     <div class="zoom-hint">Click to Zoom</div>
                 </div>
                 <div class="thumb-row">
-                    <img id="thumb1" src="" class="thumb-img active" onclick="switchDetailImg(this, 1)" onerror="this.src='https://placehold.co'">
-                    <img id="thumb2" src="" class="thumb-img" onclick="switchDetailImg(this, 2)" onerror="this.src='https://placehold.co'">
-                    <img id="thumb3" src="" class="thumb-img" onclick="switchDetailImg(this, 3)" onerror="this.src='https://placehold.co'">
+                    <img id="thumb1" src="" class="thumb-img active" onclick="switchDetailImg(this, 1)">
+                    <img id="thumb2" src="" class="thumb-img" onclick="switchDetailImg(this, 2)">
+                    <img id="thumb3" src="" class="thumb-img" onclick="switchDetailImg(this, 3)">
                 </div>
             </div>
 
@@ -1118,27 +1111,29 @@
     </footer>
 
     <script>
-        const WHATSAPP_NUMBER = "923112300577";
+        var WHATSAPP_NUMBER = "923112300577";
 
         function openInstagram() {
-            const igUrl = ["https://", "www.instagram", ".com/maventorfitness", "?hvrq=b215N2xqMHBwY2M5"].join("");
+            var igUrl = "https://instagram.com";
             window.open(igUrl, "_blank");
         }
 
         function openWhatsApp(customText) {
-            const waBase = ["https://", "wa", ".me/"].join("");
-            const msg = customText || "Salam%20VELTRAX%2C%20I%20have%20a%20question.";
-            window.open(`${waBase}${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+            var msg = customText || "Salam%20VELTRAX%2C%20I%20have%20a%20question.";
+            window.open("https://wa.me" + WHATSAPP_NUMBER + "?text=" + msg, "_blank");
         }
 
-        // PRIVATE VAULT PUZZLE LOGIC
-        let tappedSeq = [];
+        var tappedSeq = [];
         function openVault() {
             tappedSeq = [];
-            document.querySelectorAll(".puzzle-tile").forEach(t => t.classList.remove("selected"));
+            var tiles = document.querySelectorAll(".puzzle-tile");
+            for (var i = 0; i < tiles.length; i++) {
+                tiles[i].classList.remove("selected");
+            }
             document.getElementById("puzzleError").style.display = "none";
             document.getElementById("puzzleStep").style.display = "block";
             document.getElementById("vaultUnlockedStep").style.display = "none";
+            document.getElementById("vaultInstructions").innerHTML = "Tap the 3 letters that spell the brand core in order: <strong>V &rarr; L &rarr; X</strong>";
             document.getElementById("vaultModal").style.display = "flex";
         }
         function closeVault() {
@@ -1156,30 +1151,35 @@
                     document.getElementById("vaultUnlockedStep").style.display = "block";
                 } else {
                     document.getElementById("puzzleError").style.display = "block";
-                    setTimeout(() => {
+                    setTimeout(function() {
                         tappedSeq = [];
-                        document.querySelectorAll(".puzzle-tile").forEach(t => t.classList.remove("selected"));
+                        var tiles = document.querySelectorAll(".puzzle-tile");
+                        for (var i = 0; i < tiles.length; i++) {
+                            tiles[i].classList.remove("selected");
+                        }
                     }, 600);
                 }
             }
         }
         function enterSecretChannel() {
-            const commUrl = ["https://", "chat.whatsapp", ".com/JcQ0hOnwiFvLcgsrPJDzzk"].join("");
-            window.open(commUrl, "_blank");
+            window.open("https://whatsapp.com", "_blank");
         }
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
+        var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
                 if (entry.isIntersecting) entry.target.classList.add("visible");
             });
         }, { threshold: 0.08 });
 
         function observeAllAnimations() {
-            document.querySelectorAll(".reveal-on-scroll").forEach(el => observer.observe(el));
+            var els = document.querySelectorAll(".reveal-on-scroll");
+            for (var i = 0; i < els.length; i++) {
+                observer.observe(els[i]);
+            }
         }
 
-        let currentSlide = 0;
-        const slides = document.querySelectorAll(".slide");
+        var currentSlide = 0;
+        var slides = document.querySelectorAll(".slide");
         function nextSlide() {
             slides[currentSlide].classList.remove("active");
             currentSlide = (currentSlide + 1) % slides.length;
@@ -1187,7 +1187,7 @@
         }
         setInterval(nextSlide, 7500);
 
-        let products = [
+        var products = [
             {
                 collection: "discipline",
                 title: "Discipline Armor 01",
@@ -1215,38 +1215,39 @@
         ];
 
         function buildProductCard(item, index) {
-            return `
-                <div class="product-card reveal-on-scroll" onclick="openProductDetail(${index})">
-                    <div class="img-container">
-                        <img src="${item.front_img}" alt="${item.title}" class="img-front" onerror="this.src='https://placehold.co'">
-                        <img src="${item.back_img || item.front_img}" alt="${item.title} Back" class="img-back" onerror="this.src='https://placehold.co'">
-                        <div class="sale-badge">Sale</div>
-                    </div>
-                    <div class="product-title">${item.title}</div>
-                    <div class="price-line">
-                        <span class="old-price">${item.old_price || ''}</span>
-                        <span class="new-price">${item.price}</span>
-                    </div>
-                </div>
-            `;
+            return '<div class="product-card reveal-on-scroll" onclick="openProductDetail(' + index + ')">' +
+                '<div class="img-container">' +
+                    '<img src="' + item.front_img + '" alt="' + item.title + '" class="img-front">' +
+                    '<img src="' + (item.back_img || item.front_img) + '" alt="' + item.title + ' Back" class="img-back">' +
+                    '<div class="sale-badge">Sale</div>' +
+                '</div>' +
+                '<div class="product-title">' + item.title + '</div>' +
+                '<div class="price-line">' +
+                    '<span class="old-price">' + (item.old_price || '') + '</span>' +
+                    '<span class="new-price">' + item.price + '</span>' +
+                '</div>' +
+            '</div>';
         }
 
         function renderHomeGrid() {
-            const disciplineGrid = document.getElementById("disciplineGrid");
-            const hoodiesGrid = document.getElementById("hoodiesGrid");
+            var disciplineGrid = document.getElementById("disciplineGrid");
+            var hoodiesGrid = document.getElementById("hoodiesGrid");
             disciplineGrid.innerHTML = "";
             hoodiesGrid.innerHTML = "";
 
-            products.forEach((item, index) => {
-                const cardHTML = buildProductCard(item, index);
-                if (item.collection === "discipline") disciplineGrid.innerHTML += cardHTML;
-                else hoodiesGrid.innerHTML += cardHTML;
-            });
+            for (var i = 0; i < products.length; i++) {
+                var cardHTML = buildProductCard(products[i], i);
+                if (products[i].collection === "discipline") {
+                    disciplineGrid.innerHTML += cardHTML;
+                } else {
+                    hoodiesGrid.innerHTML += cardHTML;
+                }
+            }
             observeAllAnimations();
         }
 
         function toggleSearch() {
-            const box = document.getElementById("searchBox");
+            var box = document.getElementById("searchBox");
             box.style.display = box.style.display === "block" ? "none" : "block";
             if (box.style.display === "block") {
                 document.getElementById("searchInput").focus();
@@ -1257,29 +1258,30 @@
         }
 
         function executeSearch() {
-            const q = document.getElementById("searchInput").value.trim().toLowerCase();
+            var q = document.getElementById("searchInput").value.trim().toLowerCase();
             if (!q) return;
 
             document.getElementById("storefrontView").style.display = "none";
             document.getElementById("productDetailView").style.display = "none";
             document.getElementById("searchResultsPage").style.display = "block";
-            document.getElementById("searchHeadingText").innerText = `RESULTS FOR "${q.toUpperCase()}"`;
+            document.getElementById("searchHeadingText").innerText = 'RESULTS FOR "' + q.toUpperCase() + '"';
 
-            const resultsGrid = document.getElementById("searchResultsGrid");
-            const emptyMsg = document.getElementById("emptySearchMsg");
+            var resultsGrid = document.getElementById("searchResultsGrid");
+            var emptyMsg = document.getElementById("emptySearchMsg");
             resultsGrid.innerHTML = "";
-            let found = 0;
+            var found = 0;
 
-            products.forEach((item, index) => {
-                const isMatch = item.title.toLowerCase().includes(q) ||
-                                item.collection.toLowerCase().includes(q) ||
-                                item.description.toLowerCase().includes(q) ||
-                                q.includes("hoodie") || q.includes("hoddie");
+            for (var i = 0; i < products.length; i++) {
+                var item = products[i];
+                var isMatch = item.title.toLowerCase().indexOf(q) !== -1 ||
+                              item.collection.toLowerCase().indexOf(q) !== -1 ||
+                              item.description.toLowerCase().indexOf(q) !== -1 ||
+                              q.indexOf("hoodie") !== -1 || q.indexOf("hoddie") !== -1;
                 if (isMatch) {
-                    resultsGrid.innerHTML += buildProductCard(item, index);
+                    resultsGrid.innerHTML += buildProductCard(item, i);
                     found++;
                 }
-            });
+            }
 
             emptyMsg.style.display = found === 0 ? "block" : "none";
             observeAllAnimations();
@@ -1301,9 +1303,19 @@
             document.getElementById("backdrop").style.display = "none";
         }
 
-        let currentProduct = null;
-        let selectedSize = "M";
-        let selectedColor = "Standard";
-        let activeColorImages = { front: "", back: "", detail: "" };
+        var currentProduct = null;
+        var selectedSize = "M";
+        var selectedColor = "Standard";
+        var activeColorImages = { front: "", back: "", detail: "" };
 
-        function openProductDetail
+        function openProductDetail(index) {
+            currentProduct = products[index];
+            document.getElementById("detailTitle").innerText = currentProduct.title;
+            document.getElementById("detailOldPrice").innerText = currentProduct.old_price || "";
+            document.getElementById("detailNewPrice").innerText = currentProduct.price;
+            document.getElementById("detailDesc").innerText = currentProduct.description;
+
+            var colorSec = document.getElementById("colorSection");
+            var colorRow = document.getElementById("colorOptionsRow");
+
+            if (currentProduct.colors && currentProduct.colors.length > 0
