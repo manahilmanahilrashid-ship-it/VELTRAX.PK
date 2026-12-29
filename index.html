@@ -409,6 +409,120 @@
             text-transform: uppercase;
         }
 
+        /* DEDICATED FULL-PAGE CHECKOUT VIEW */
+        #checkoutPageView {
+            display: none;
+            max-width: 1080px;
+            margin: 40px auto 80px;
+            padding: 0 24px;
+            width: 100%;
+            flex: 1;
+        }
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.95fr;
+            gap: 44px;
+            align-items: start;
+        }
+        .checkout-box {
+            background: #ffffff;
+            border: 1px solid #e4e4e7;
+            padding: 28px;
+        }
+        .summary-box {
+            background: #fafafa;
+            border: 1px solid #e4e4e7;
+            padding: 28px;
+        }
+        .section-label {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e4e4e7;
+        }
+        .field-label {
+            display: block;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #3f3f46;
+            margin-bottom: 6px;
+        }
+        .form-input {
+            width: 100%;
+            background: #ffffff;
+            border: 1px solid #d4d4d8;
+            padding: 13px 14px;
+            font-size: 13.5px;
+            margin-bottom: 16px;
+            outline: none;
+        }
+        .form-input:focus { border-color: #0a0a0a; }
+        .summary-item {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            padding-bottom: 14px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid #e4e4e7;
+        }
+        .summary-thumb {
+            width: 56px;
+            height: 72px;
+            object-fit: cover;
+            background: #eeeeee;
+            border: 1px solid #e4e4e7;
+        }
+        .promo-row {
+            display: flex;
+            gap: 8px;
+            margin: 10px 0 10px;
+        }
+        .promo-input {
+            flex: 1;
+            border: 1px solid #0a0a0a;
+            background: #ffffff;
+            padding: 12px;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            outline: none;
+        }
+        .promo-btn {
+            background: #0a0a0a;
+            color: #ffffff;
+            border: none;
+            padding: 0 20px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            margin-bottom: 8px;
+            color: #52525b;
+        }
+        .grand-total-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            color: #0a0a0a;
+            padding-top: 14px;
+            margin-top: 14px;
+            border-top: 1.5px solid #0a0a0a;
+            margin-bottom: 20px;
+        }
+
         #productDetailView {
             display: none;
             max-width: 1140px;
@@ -614,15 +728,6 @@
         }
         .btn-outline { background: #ffffff; color: #0a0a0a; border: 1px solid #0a0a0a; }
         .btn-solid { background: #0a0a0a; color: #ffffff; border: none; }
-        .form-input {
-            width: 100%;
-            background: #ffffff;
-            border: 1px solid #d4d4d8;
-            padding: 11px 12px;
-            font-size: 13px;
-            margin-bottom: 9px;
-            outline: none;
-        }
 
         footer {
             background: #1c1714;
@@ -639,6 +744,24 @@
             transition: opacity 1.3s cubic-bezier(0.22, 1, 0.36, 1), transform 1.3s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .footer-inner.visible { opacity: 1; transform: translateY(0); }
+        .club-footer-link {
+            display: inline-block;
+            color: #C69214;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(198, 146, 20, 0.45);
+            padding-bottom: 4px;
+            margin-bottom: 26px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .club-footer-link:hover {
+            color: #ffffff;
+            border-color: #ffffff;
+        }
         .social-icons {
             display: flex;
             justify-content: center;
@@ -694,6 +817,7 @@
 
         @media (max-width: 900px) {
             .product-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+            .checkout-grid { grid-template-columns: 1fr; gap: 24px; }
         }
         @media (max-width: 650px) {
             header { padding: 14px 16px; }
@@ -765,10 +889,12 @@
         <a class="drawer-link" onclick="closeAllDrawers(); showStorefront()">Home</a>
         <a class="drawer-link" onclick="closeAllDrawers(); showStorefront('discipline')">Discipline Series</a>
         <a class="drawer-link" onclick="closeAllDrawers(); showStorefront('hoodies')">Hoodies</a>
+        <a class="drawer-link" style="color:#C69214;" onclick="closeAllDrawers(); openVeltraxClub()">VELTRAX Club</a>
         <a class="drawer-link" onclick="closeAllDrawers(); openWhatsApp()">Contact Us</a>
         <a class="drawer-link" onclick="closeAllDrawers(); openInstagram()">Instagram</a>
     </div>
 
+    <!-- CLEAN SLIDE-OUT BAG DRAWER -->
     <div class="cart-drawer" id="cartDrawer">
         <div>
             <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e4e4e7; padding-bottom:14px; margin-bottom:16px;">
@@ -778,19 +904,16 @@
             <div id="cartItemsList" style="font-size:13px; color:#52525b; letter-spacing:0.5px;">Your cart is empty.</div>
         </div>
 
-        <div id="cartCheckoutSection" style="display:none; border-top:1px solid #e4e4e7; padding-top:16px; margin-top:16px;">
+        <div id="cartDrawerFooter" style="display:none; border-top:1px solid #e4e4e7; padding-top:16px; margin-top:16px;">
             <div style="display:flex; justify-content:space-between; font-weight:700; font-size:13px; letter-spacing:1.5px; margin-bottom:14px;">
-                <span>TOTAL (COD):</span>
-                <span id="cartTotal">Rs. 0</span>
+                <span>SUBTOTAL:</span>
+                <span id="drawerSubtotal">Rs. 0</span>
             </div>
-            <input type="text" id="cartName" class="form-input" placeholder="Full Name">
-            <input type="text" id="cartPhone" class="form-input" placeholder="Phone Number">
-            <input type="text" id="cartCity" class="form-input" placeholder="City">
-            <input type="text" id="cartAddress" class="form-input" placeholder="Complete Delivery Address">
-            <button class="action-btn btn-solid" onclick="checkoutCartWhatsApp()">Complete Order (COD)</button>
+            <button class="action-btn btn-solid" onclick="openCheckoutPage()">Proceed to Checkout &rarr;</button>
         </div>
     </div>
 
+    <!-- STOREFRONT HOME VIEW -->
     <div id="storefrontView">
         <section class="hero-slider">
             <div class="slide active">
@@ -832,6 +955,65 @@
         </section>
     </div>
 
+    <!-- DEDICATED FULL-PAGE CHECKOUT VIEW -->
+    <div id="checkoutPageView">
+        <button class="back-btn" onclick="showStorefront()">&larr; Continue Shopping</button>
+        <div class="checkout-grid">
+            <div class="checkout-box">
+                <div class="section-label">1. Delivery Information (Cash on Delivery)</div>
+
+                <label class="field-label">Full Name *</label>
+                <input type="text" id="chkName" class="form-input" placeholder="Enter your full name">
+
+                <label class="field-label">Phone / WhatsApp Number *</label>
+                <input type="text" id="chkPhone" class="form-input" placeholder="e.g. 0300-1234567">
+
+                <label class="field-label">City *</label>
+                <input type="text" id="chkCity" class="form-input" placeholder="e.g. Karachi, Lahore, Islamabad">
+
+                <label class="field-label">Complete Delivery Address *</label>
+                <input type="text" id="chkAddress" class="form-input" placeholder="House #, Street, Area / Sector">
+
+                <p style="font-size:11.5px; color:#71717a; line-height:1.6;">
+                    * Each VELTRAX piece is crafted to order upon confirmation. Delivery takes 4–6 working days across Pakistan.
+                </p>
+            </div>
+
+            <div class="summary-box">
+                <div class="section-label">2. Order Summary</div>
+                <div id="checkoutItemsContainer"></div>
+
+                <label class="field-label" style="margin-top:10px;">VELTRAX Club Voucher Code</label>
+                <div class="promo-row">
+                    <input type="text" id="promoCodeInput" class="promo-input" placeholder="Paste Code (e.g. VLTX-8K2P)">
+                    <button class="promo-btn" onclick="applyPromoCode()">Apply</button>
+                </div>
+                <div id="promoFeedback" style="font-size:11.5px; font-weight:700; margin-bottom:14px; display:none;"></div>
+
+                <div class="total-row">
+                    <span>Subtotal</span>
+                    <span id="chkSubtotal">Rs. 0</span>
+                </div>
+                <div class="total-row" id="discountLine" style="display:none; color:#15803d; font-weight:600;">
+                    <span>Club Voucher (5% OFF)</span>
+                    <span id="chkDiscountAmount">- Rs. 0</span>
+                </div>
+                <div class="total-row">
+                    <span>Shipping</span>
+                    <span>Calculated on Confirmation</span>
+                </div>
+
+                <div class="grand-total-row">
+                    <span>TOTAL (COD)</span>
+                    <span id="chkFinalTotal">Rs. 0</span>
+                </div>
+
+                <button class="action-btn btn-solid" onclick="placeFinalOrder()">Confirm Order (Cash on Delivery) &rarr;</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SEARCH RESULTS PAGE -->
     <div id="searchResultsPage">
         <div class="search-page-top">
             <div class="search-page-title" id="searchHeadingText">SEARCH RESULTS</div>
@@ -841,6 +1023,7 @@
         <div id="emptySearchMsg" style="display:none; text-align:center; padding:60px 10px; font-size:13px; letter-spacing:2px; color:#71717a;">NO MATCHING PRODUCTS FOUND.</div>
     </div>
 
+    <!-- PRODUCT DETAIL VIEW -->
     <div id="productDetailView">
         <button class="back-btn" onclick="showStorefront()">&larr; Back to Store</button>
         <div class="detail-layout">
@@ -877,8 +1060,8 @@
                     <button class="size-btn" onclick="selectSize(this, 'XL')">XL</button>
                 </div>
 
-                <button class="action-btn btn-outline" onclick="addCurrentToCart()">Add To Cart</button>
-                <button class="action-btn btn-solid" onclick="toggleCart()">View Cart & Checkout</button>
+                <button class="action-btn btn-outline" onclick="addCurrentToCart()">Add To Bag</button>
+                <button class="action-btn btn-solid" onclick="buyNowDirect()">Buy Now &rarr;</button>
 
                 <div class="trust-box">
                     <div class="trust-item">
@@ -917,6 +1100,7 @@
 
     <footer>
         <div class="footer-inner reveal-on-scroll">
+            <a class="club-footer-link" onclick="openVeltraxClub()">VELTRAX CLUB // THE 15S DROP ARENA &rarr;</a>
             <div class="social-icons">
                 <button onclick="openInstagram()" aria-label="Instagram">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
@@ -935,6 +1119,10 @@
 
         function openInstagram() {
             window.open("https://instagram.com", "_blank");
+        }
+
+        function openVeltraxClub() {
+            window.open("https://veltraxclub.vercel.app/", "_blank");
         }
 
         function openWhatsApp(customText) {
@@ -1042,8 +1230,7 @@
             var q = document.getElementById("searchInput").value.trim().toLowerCase();
             if (!q) return;
 
-            document.getElementById("storefrontView").style.display = "none";
-            document.getElementById("productDetailView").style.display = "none";
+            hideAllViews();
             document.getElementById("searchResultsPage").style.display = "block";
             document.getElementById("searchHeadingText").innerText = 'RESULTS FOR "' + q.toUpperCase() + '"';
 
@@ -1074,7 +1261,7 @@
             document.getElementById("backdrop").style.display = "block";
         }
         function toggleCart() {
-            renderCart();
+            renderCartDrawer();
             document.getElementById("cartDrawer").classList.add("open");
             document.getElementById("backdrop").style.display = "block";
         }
@@ -1082,6 +1269,13 @@
             document.getElementById("sideMenu").classList.remove("open");
             document.getElementById("cartDrawer").classList.remove("open");
             document.getElementById("backdrop").style.display = "none";
+        }
+
+        function hideAllViews() {
+            document.getElementById("storefrontView").style.display = "none";
+            document.getElementById("productDetailView").style.display = "none";
+            document.getElementById("searchResultsPage").style.display = "none";
+            document.getElementById("checkoutPageView").style.display = "none";
         }
 
         var currentProduct = null;
@@ -1123,145 +1317,11 @@
                 });
             }
 
-            document.getElementById("storefrontView").style.display = "none";
-            document.getElementById("searchResultsPage").style.display = "none";
+            hideAllViews();
             document.getElementById("productDetailView").style.display = "block";
             window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
         function selectProductColor(btn, colorIdx) {
             var btns = document.querySelectorAll(".color-btn");
-            for (var i = 0; i < btns.length; i++) {
-                btns[i].classList.remove("active");
-            }
-            btn.classList.add("active");
-            applyColorVariant(currentProduct.colors[colorIdx]);
-        }
-
-        function applyColorVariant(variant) {
-            selectedColor = variant.name;
-            var colorLabel = document.getElementById("selectedColorName");
-            if (colorLabel) colorLabel.innerText = variant.name;
-
-            activeColorImages = {
-                front: variant.front,
-                back: variant.back || variant.front,
-                detail: variant.detail || variant.back || variant.front
-            };
-
-            document.getElementById("detailMainImg").src = activeColorImages.front;
-            document.getElementById("thumb1").src = activeColorImages.front;
-            document.getElementById("thumb2").src = activeColorImages.back;
-            document.getElementById("thumb3").src = activeColorImages.detail;
-
-            var thumbs = document.querySelectorAll(".thumb-img");
-            for (var i = 0; i < thumbs.length; i++) {
-                thumbs[i].classList.remove("active");
-            }
-            document.getElementById("thumb1").classList.add("active");
-        }
-
-        function switchDetailImg(thumb, num) {
-            var thumbs = document.querySelectorAll(".thumb-img");
-            for (var i = 0; i < thumbs.length; i++) {
-                thumbs[i].classList.remove("active");
-            }
-            thumb.classList.add("active");
-            if (num === 1) document.getElementById("detailMainImg").src = activeColorImages.front;
-            else if (num === 2) document.getElementById("detailMainImg").src = activeColorImages.back;
-            else document.getElementById("detailMainImg").src = activeColorImages.detail;
-        }
-
-        function openZoomModal() {
-            document.getElementById("zoomedImg").src = document.getElementById("detailMainImg").src;
-            document.getElementById("zoomModal").style.display = "flex";
-        }
-        function closeZoomModal() {
-            document.getElementById("zoomModal").style.display = "none";
-        }
-
-        function showStorefront(sectionId) {
-            document.getElementById("productDetailView").style.display = "none";
-            document.getElementById("searchResultsPage").style.display = "none";
-            document.getElementById("storefrontView").style.display = "block";
-            if (sectionId) document.getElementById(sectionId).scrollIntoView({ behavior: "smooth" });
-            else window.scrollTo({ top: 0, behavior: "smooth" });
-        }
-
-        function selectSize(btn, size) {
-            var btns = document.querySelectorAll(".size-btn");
-            for (var i = 0; i < btns.length; i++) {
-                btns[i].classList.remove("active");
-            }
-            btn.classList.add("active");
-            selectedSize = size;
-        }
-
-        var cart = [];
-        function addCurrentToCart() {
-            cart.push({
-                title: currentProduct.title,
-                color: selectedColor,
-                price: currentProduct.price,
-                num_price: currentProduct.num_price || 3000,
-                size: selectedSize
-            });
-            document.getElementById("cartCount").innerText = cart.length;
-            toggleCart();
-        }
-
-        function renderCart() {
-            var list = document.getElementById("cartItemsList");
-            var checkout = document.getElementById("cartCheckoutSection");
-            if (cart.length === 0) {
-                list.innerHTML = "Your cart is empty.";
-                checkout.style.display = "none";
-                return;
-            }
-            var subtotal = 0;
-            var html = "";
-            for (var i = 0; i < cart.length; i++) {
-                var item = cart[i];
-                subtotal += item.num_price;
-                html += '<div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid #f4f4f5;">' +
-                    '<div><b>' + item.title + '</b><br><small>Color: ' + item.color + ' • Size: ' + item.size + ' • ' + item.price + '</small></div>' +
-                    '<button onclick="removeFromCart(' + i + ')" style="background:none; border:none; color:#71717a; cursor:pointer;">Remove</button>' +
-                '</div>';
-            }
-            list.innerHTML = html;
-            document.getElementById("cartTotal").innerText = "Rs. " + subtotal.toLocaleString();
-            checkout.style.display = "block";
-        }
-
-        function removeFromCart(i) {
-            cart.splice(i, 1);
-            document.getElementById("cartCount").innerText = cart.length;
-            renderCart();
-        }
-
-        function checkoutCartWhatsApp() {
-            var name = document.getElementById("cartName").value.trim();
-            var phone = document.getElementById("cartPhone").value.trim();
-            var city = document.getElementById("cartCity").value.trim();
-            var address = document.getElementById("cartAddress").value.trim();
-
-            if (!name || !phone || !city || !address) {
-                alert("Please fill in Name, Phone, City, and Address.");
-                return;
-            }
-
-            var itemsArr = [];
-            for (var i = 0; i < cart.length; i++) {
-                var c = cart[i];
-                itemsArr.push((i + 1) + ". " + c.title + " (Color: " + c.color + ", Size: " + c.size + ") - " + c.price);
-            }
-            var itemsText = itemsArr.join("%0A");
-            var total = document.getElementById("cartTotal").innerText;
-            var msg = "*NEW VELTRAX ORDER (COD)*%0A%0A" + itemsText + "%0A%0A*Total:* " + total + "%0A*Name:* " + name + "%0A*Phone:* " + phone + "%0A*City:* " + city + "%0A*Address:* " + address;
-            openWhatsApp(msg);
-        }
-
-        renderHomeGrid();
-    </script>
-</body>
-</html>
+            for (var i
