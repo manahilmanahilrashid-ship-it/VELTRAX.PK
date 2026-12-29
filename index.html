@@ -283,6 +283,59 @@
             font-size: 16px;
         }
 
+        /* VIP WHATSAPP DROP INVITE BANNER */
+        .vip-drop-bar {
+            background: #111111;
+            color: #ffffff;
+            border-bottom: 2px solid #C69214;
+            padding: 28px 24px;
+            text-align: center;
+        }
+        .vip-drop-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+        .vip-tag {
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            color: #C69214;
+            text-transform: uppercase;
+        }
+        .vip-drop-inner h3 {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+        }
+        .vip-drop-inner p {
+            font-size: 13px;
+            color: #d4d4d8;
+            letter-spacing: 0.8px;
+            line-height: 1.6;
+        }
+        .vip-join-btn {
+            margin-top: 6px;
+            background: #C69214;
+            color: #0a0a0a;
+            border: none;
+            padding: 13px 30px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2.8px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .vip-join-btn:hover {
+            background: #ffffff;
+            color: #0a0a0a;
+        }
+
         .collection-section {
             max-width: 1240px;
             margin: 68px auto;
@@ -409,7 +462,6 @@
             text-transform: uppercase;
         }
 
-        /* FULL PRODUCT DETAIL PAGE */
         #productDetailView {
             display: none;
             max-width: 1140px;
@@ -513,7 +565,6 @@
             border: 1px solid rgba(128,128,128,0.5);
         }
 
-        /* MADE TO ORDER & CUSTOMER TRUST BOX */
         .trust-box {
             background: #fafafa;
             border: 1px solid #e4e4e7;
@@ -626,6 +677,31 @@
             outline: none;
         }
 
+        .promo-row {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+        .promo-input {
+            flex: 1;
+            border: 1px solid #0a0a0a;
+            padding: 9px 10px;
+            font-size: 12px;
+            text-transform: uppercase;
+            outline: none;
+        }
+        .promo-btn {
+            background: #0a0a0a;
+            color: #ffffff;
+            border: none;
+            padding: 0 14px;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
         footer {
             background: #1c1714;
             color: #f5f0eb;
@@ -709,6 +785,7 @@
             .hero-sub { font-size: 11.5px; letter-spacing: 0.8px; margin-bottom: 14px; }
             .hero-btn { font-size: 9.5px; padding: 10px 20px; letter-spacing: 2px; }
             .slider-arrow { width: 30px; height: 30px; right: 8px; font-size: 13px; }
+            .vip-drop-inner h3 { font-size: 16px; letter-spacing: 2.5px; }
             .detail-layout { grid-template-columns: 1fr; gap: 24px; }
             .main-detail-img { min-height: 320px; max-height: 420px; }
             .thumb-img { width: 48px !important; height: 62px !important; }
@@ -720,11 +797,11 @@
 
     <div class="top-ticker">
         <div class="ticker-move">
+            <span>1 JANUARY LAUNCH • JOIN VIP WHATSAPP GROUP FOR 10% OFF (CODE: VELTRAX10)</span>
             <span>MADE TO ORDER • CRAFTED UPON CONFIRMATION</span>
-            <span>BUILT ONLY FOR DISCIPLINED MINDS</span>
             <span>CASH ON DELIVERY ACROSS PAKISTAN</span>
+            <span>1 JANUARY LAUNCH • JOIN VIP WHATSAPP GROUP FOR 10% OFF (CODE: VELTRAX10)</span>
             <span>MADE TO ORDER • CRAFTED UPON CONFIRMATION</span>
-            <span>BUILT ONLY FOR DISCIPLINED MINDS</span>
             <span>CASH ON DELIVERY ACROSS PAKISTAN</span>
         </div>
     </div>
@@ -767,6 +844,7 @@
         <a class="drawer-link" onclick="closeAllDrawers(); showStorefront()">Home</a>
         <a class="drawer-link" onclick="closeAllDrawers(); showStorefront('discipline')">Discipline Series</a>
         <a class="drawer-link" onclick="closeAllDrawers(); showStorefront('hoodies')">Hoodies</a>
+        <a class="drawer-link" style="color:#C69214;" onclick="closeAllDrawers(); joinVipGroup()">Join VIP Group (10% Off)</a>
         <a class="drawer-link" onclick="closeAllDrawers(); openWhatsApp()">Contact Us</a>
         <a class="drawer-link" onclick="closeAllDrawers(); openInstagram()">Instagram</a>
     </div>
@@ -781,6 +859,12 @@
         </div>
 
         <div id="cartCheckoutSection" style="display:none; border-top:1px solid #e4e4e7; padding-top:16px; margin-top:16px;">
+            <div class="promo-row">
+                <input type="text" id="promoCodeInput" class="promo-input" placeholder="VIP Code (VELTRAX10)">
+                <button class="promo-btn" onclick="applyPromoCode()">Apply</button>
+            </div>
+            <div id="promoMsg" style="font-size:11px; color:#15803d; font-weight:600; margin-bottom:10px; display:none;">10% VIP Launch Discount Applied!</div>
+
             <div style="display:flex; justify-content:space-between; font-weight:700; font-size:13px; letter-spacing:1.5px; margin-bottom:14px;">
                 <span>TOTAL (COD):</span>
                 <span id="cartTotal">Rs. 0</span>
@@ -801,7 +885,7 @@
                     <source src="ad.mp4" type="video/mp4">
                 </video>
                 <div class="slide-content">
-                    <div class="hero-kicker">Heavyweight Armor</div>
+                    <div class="hero-kicker">1 January Drop</div>
                     <h1>HOODIES</h1>
                     <div class="hero-sub">Minimalist silhouettes built to endure.</div>
                     <button class="hero-btn" onclick="showStorefront('hoodies')">Shop Now &rarr;</button>
@@ -818,6 +902,16 @@
                 </div>
             </div>
             <button class="slider-arrow" onclick="nextSlide()">&rarr;</button>
+        </section>
+
+        <!-- VIP WHATSAPP GROUP INVITE BANNER -->
+        <section class="vip-drop-bar">
+            <div class="vip-drop-inner">
+                <div class="vip-tag">1 January Exclusive Drop • Limited Stock</div>
+                <h3>JOIN THE VELTRAX VIP WHATSAPP GROUP</h3>
+                <p>Get early access to the 1 January release, solve the drop challenge, and unlock <strong>10% OFF</strong> your first order (Code: <strong>VELTRAX10</strong>).</p>
+                <button class="vip-join-btn" onclick="joinVipGroup()">Join VIP WhatsApp Group &rarr;</button>
+            </div>
         </section>
 
         <section id="discipline" class="collection-section">
@@ -869,7 +963,6 @@
                 </div>
                 <p class="detail-desc" id="detailDesc"></p>
 
-                <!-- Color Selector Section -->
                 <div id="colorSection" style="display:none;">
                     <span style="font-size:11px; font-weight:700; letter-spacing:2.5px;">SELECT COLOR: <span id="selectedColorName" style="color:#C69214;">BLACK</span></span>
                     <div class="color-selector" id="colorOptionsRow"></div>
@@ -886,7 +979,6 @@
                 <button class="action-btn btn-outline" onclick="addCurrentToCart()">Add To Cart</button>
                 <button class="action-btn btn-solid" onclick="toggleCart()">View Cart & Checkout</button>
 
-                <!-- MADE TO ORDER & TRUST GUARANTEE BOX -->
                 <div class="trust-box">
                     <div class="trust-item">
                         <strong>&#10003;</strong>
@@ -949,6 +1041,10 @@
             const waBase = ["https://", "wa", ".me/"].join("");
             const msg = customText || "Salam%20VELTRAX%2C%20I%20have%20a%20question.";
             window.open(`${waBase}${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+        }
+
+        function joinVipGroup() {
+            openWhatsApp("Salam%20VELTRAX%2C%20please%20add%20me%20to%20the%201%20January%20VIP%20WhatsApp%20Group%20for%2010%25%20OFF!");
         }
 
         const observer = new IntersectionObserver((entries) => {
@@ -1182,6 +1278,8 @@
         }
 
         let cart = [];
+        let discountApplied = false;
+
         function addCurrentToCart() {
             cart.push({
                 title: currentProduct.title,
@@ -1194,51 +1292,8 @@
             toggleCart();
         }
 
-        function renderCart() {
-            const list = document.getElementById("cartItemsList");
-            const checkout = document.getElementById("cartCheckoutSection");
-            if (cart.length === 0) {
-                list.innerHTML = "Your cart is empty.";
-                checkout.style.display = "none";
-                return;
-            }
-            let total = 0;
-            list.innerHTML = cart.map((item, i) => {
-                total += item.num_price;
-                return `<div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid #f4f4f5;">
-                    <div><b>${item.title}</b><br><small>Color: ${item.color} • Size: ${item.size} • ${item.price}</small></div>
-                    <button onclick="removeFromCart(${i})" style="background:none; border:none; color:#71717a; cursor:pointer;">Remove</button>
-                </div>`;
-            }).join("");
-            document.getElementById("cartTotal").innerText = "Rs. " + total.toLocaleString();
-            checkout.style.display = "block";
-        }
-
-        function removeFromCart(i) {
-            cart.splice(i, 1);
-            document.getElementById("cartCount").innerText = cart.length;
-            renderCart();
-        }
-
-        function checkoutCartWhatsApp() {
-            const name = document.getElementById("cartName").value.trim();
-            const phone = document.getElementById("cartPhone").value.trim();
-            const city = document.getElementById("cartCity").value.trim();
-            const address = document.getElementById("cartAddress").value.trim();
-
-            if (!name || !phone || !city || !address) {
-                alert("Please fill in Name, Phone, City, and Address.");
-                return;
-            }
-
-            const itemsText = cart.map((c, idx) => `${idx + 1}. ${c.title} (Color: ${c.color}, Size: ${c.size}) - ${c.price}`).join("%0A");
-            const total = document.getElementById("cartTotal").innerText;
-            const msg = `*NEW VELTRAX ORDER (COD)*%0A%0A${itemsText}%0A%0A*Total:* ${total}%0A*Name:* ${name}%0A*Phone:* ${phone}%0A*City:* ${city}%0A*Address:* ${address}`;
-            openWhatsApp(msg);
-        }
-
-        renderHomeGrid();
-    </script>
-</body>
-</html>
-
+        function applyPromoCode() {
+            const code = document.getElementById("promoCodeInput").value.trim().toUpperCase();
+            if (code === "VELTRAX10") {
+                discountApplied = true;
+                document
