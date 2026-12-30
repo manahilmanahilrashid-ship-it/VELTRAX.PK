@@ -221,10 +221,10 @@
         <div class="ticker-move">
             <span>MADE TO ORDER • CRAFTED UPON CONFIRMATION</span>
             <span>BUILT ONLY FOR DISCIPLINED MINDS</span>
-            <span>CASH ON DELIVERY ACROSS PAKISTAN</span>
+            <span>SECURE PRE-DISPATCH PAYMENT VIA EASYPAISA</span>
             <span>MADE TO ORDER • CRAFTED UPON CONFIRMATION</span>
             <span>BUILT ONLY FOR DISCIPLINED MINDS</span>
-            <span>CASH ON DELIVERY ACROSS PAKISTAN</span>
+            <span>SECURE PRE-DISPATCH PAYMENT VIA EASYPAISA</span>
         </div>
     </div>
 
@@ -315,7 +315,6 @@
             <div class="product-grid" id="disciplineGrid"></div>
         </section>
 
-        <!-- COMPACT & SLEEK CLUB SECTION -->
         <section class="club-arena-band" style="padding: 46px 20px; margin: 16px 0;">
             <div class="club-arena-title" style="font-size: 21px; letter-spacing: 6px; margin-bottom: 8px;">VELTRAX CLUB</div>
             <div class="club-arena-sub" style="font-size: 10px; letter-spacing: 4px; margin-bottom: 20px;">THE 15S DROP ARENA</div>
@@ -328,11 +327,12 @@
         </section>
     </div>
 
+    <!-- CLEAN CHECKOUT PAGE WITH EASYPAISA PRE-DISPATCH POLICY -->
     <div id="checkoutPageView">
         <button class="back-btn" onclick="showStorefront()">&larr; Continue Shopping</button>
         <div class="checkout-grid">
             <div class="checkout-box">
-                <div class="section-label">1. Delivery Details (COD)</div>
+                <div class="section-label">1. Delivery &amp; Payment Details</div>
 
                 <div class="field-group">
                     <label class="field-label">Full Name *</label>
@@ -349,9 +349,14 @@
                     <input type="text" id="chkCity" class="form-input" placeholder="e.g. Karachi, Lahore, Islamabad">
                 </div>
 
-                <div class="field-group" style="margin-bottom:0;">
+                <div class="field-group">
                     <label class="field-label">Complete Delivery Address *</label>
                     <input type="text" id="chkAddress" class="form-input" placeholder="House #, Street, Area / Sector">
+                </div>
+
+                <div style="background:#fafafa; border:1px solid #e4e4e7; padding:16px; font-size:12px; color:#3f3f46; line-height:1.7;">
+                    <strong style="color:#0a0a0a; letter-spacing:1.5px; text-transform:uppercase;">Payment Method: EasyPaisa (Pre-Dispatch)</strong><br>
+                    To ensure 100% secure handling and avoid third-party rider (Bykea/courier) cash-handling risks, we do not offer Cash on Delivery. Once you confirm your order, our official EasyPaisa account details will be shared on WhatsApp for payment prior to dispatch.
                 </div>
             </div>
 
@@ -372,9 +377,9 @@
                 <div class="total-row" id="discountLine" style="display:none; color:#15803d; font-weight:700;">
                     <span>Discount (5%)</span><span id="chkDiscountAmount">- Rs. 0</span>
                 </div>
-                <div class="grand-total-row"><span>TOTAL (COD)</span><span id="chkFinalTotal">Rs. 0</span></div>
+                <div class="grand-total-row"><span>TOTAL (EASYPAISA)</span><span id="chkFinalTotal">Rs. 0</span></div>
 
-                <button class="action-btn btn-solid" onclick="placeFinalOrder()">Confirm Order &rarr;</button>
+                <button class="action-btn btn-solid" onclick="placeFinalOrder()">Proceed to EasyPaisa Order &rarr;</button>
             </div>
         </div>
     </div>
@@ -388,11 +393,11 @@
         <button class="back-btn" onclick="showStorefront()">&larr; Back to Store</button>
         <div class="detail-layout">
             <div>
-                <img id="detailMainImg" src="" class="main-detail-img" onerror="this.style.opacity='0'">
-                <div class="thumb-row">
-                    <img id="thumb1" src="" class="thumb-img active" onclick="switchDetailImg(this, 1)" onerror="this.style.opacity='0'">
-                    <img id="thumb2" src="" class="thumb-img" onclick="switchDetailImg(this, 2)" onerror="this.style.opacity='0'">
-                    <img id="thumb3" src="" class="thumb-img" onclick="switchDetailImg(this, 3)" onerror="this.style.opacity='0'">
+                <img id="detailMainImg" src="" class="main-detail-img" style="min-height:360px; background:#f4f4f5;" onerror="this.removeAttribute('src')">
+                <div class="thumb-row" style="margin-top:10px;">
+                    <img id="thumb1" src="" class="thumb-img active" style="background:#e4e4e7;" onclick="switchDetailImg(this, 1)" onerror="this.removeAttribute('src')">
+                    <img id="thumb2" src="" class="thumb-img" style="background:#e4e4e7;" onclick="switchDetailImg(this, 2)" onerror="this.removeAttribute('src')">
+                    <img id="thumb3" src="" class="thumb-img" style="background:#e4e4e7;" onclick="switchDetailImg(this, 3)" onerror="this.removeAttribute('src')">
                 </div>
             </div>
             <div>
@@ -420,8 +425,9 @@
                 <button class="action-btn btn-solid" onclick="buyNowDirect()">Buy Now &rarr;</button>
 
                 <div class="trust-box">
-                    <p>&#10003; <strong>MADE TO ORDER:</strong> Crafted upon confirmation (4–6 working days across Pakistan).</p>
-                    <p>&#10003; <strong>100% CASH ON DELIVERY</strong> &bull; <strong>7-DAY SIZE EXCHANGE</strong></p>
+                    <p style="margin-bottom:8px;">&#10003; <strong>MADE TO ORDER:</strong> Individually crafted upon confirmation (4–6 working days delivery across Pakistan).</p>
+                    <p style="margin-bottom:8px;">&#10003; <strong>EASYPAISA PRE-DISPATCH PAYMENT:</strong> For complete payment security, we do not entrust cash collection to third-party riders (Bykea/couriers). Payment is completed via EasyPaisa before dispatch.</p>
+                    <p>&#10003; <strong>7-DAY SIZE EXCHANGE GUARANTEE</strong></p>
                     <table class="size-table">
                         <tr><th>SIZE</th><th>CHEST</th><th>LENGTH</th></tr>
                         <tr><td>S</td><td>21"</td><td>26.5"</td></tr>
@@ -448,14 +454,12 @@
     </footer>
 
     <script>
-        var WHATSAPP_NUMBER = "923112300577";
-
         function openInstagram() {
             window.open("https://www.instagram.com/maventorfitness?jplx=b215N2xqMHBwY2M5");
         }
 
         function openVeltraxClub() {
-            window.open("https://veltraxclub.vercel.app/");
+            window.open("veltraxclub.vercel.app");
         }
 
         function openWhatsApp(msg) {
@@ -463,7 +467,6 @@
             window.open("https://wa.me/923112300577");
         }
 
-        
         var currentSlide = 0;
         var slides = document.querySelectorAll(".slide");
         function nextSlide() {
@@ -588,9 +591,7 @@
             selectedColor = v.name;
             document.getElementById("selectedColorName").innerText = v.name;
             activeImgs = { front: v.front, back: v.back || v.front, detail: v.detail || v.front };
-            var mainImg = document.getElementById("detailMainImg");
-            mainImg.style.opacity = "1";
-            mainImg.src = activeImgs.front;
+            document.getElementById("detailMainImg").src = activeImgs.front;
             document.getElementById("thumb1").src = activeImgs.front;
             document.getElementById("thumb2").src = activeImgs.back;
             document.getElementById("thumb3").src = activeImgs.detail;
@@ -600,9 +601,7 @@
             var ts = document.querySelectorAll(".thumb-img");
             for (var i = 0; i < ts.length; i++) ts[i].classList.remove("active");
             el.classList.add("active");
-            var mainImg = document.getElementById("detailMainImg");
-            mainImg.style.opacity = "1";
-            mainImg.src = n === 1 ? activeImgs.front : (n === 2 ? activeImgs.back : activeImgs.detail);
+            document.getElementById("detailMainImg").src = n === 1 ? activeImgs.front : (n === 2 ? activeImgs.back : activeImgs.detail);
         }
 
         function selectSize(btn, s) {
@@ -703,7 +702,7 @@
             for (var i = 0; i < cart.length; i++) items.push((i + 1) + ". " + cart[i].title + " (" + cart[i].color + ", " + cart[i].size + ") - " + cart[i].price);
             var tot = document.getElementById("chkFinalTotal").innerText;
             var vNote = voucherCode ? "%0A*Voucher:* " + voucherCode + " (5% OFF)" : "";
-            openWhatsApp("*NEW VELTRAX ORDER (COD)*%0A%0A" + items.join("%0A") + vNote + "%0A*Final Total:* " + tot + "%0A*Name:* " + n + "%0A*Phone:* " + p + "%0A*City:* " + c + "%0A*Address:* " + a);
+            openWhatsApp("*NEW VELTRAX ORDER (EASYPAISA)*%0A%0A" + items.join("%0A") + vNote + "%0A*Final Total:* " + tot + "%0A*Name:* " + n + "%0A*Phone:* " + p + "%0A*City:* " + c + "%0A*Address:* " + a + "%0A%0APlease share EasyPaisa account details for pre-dispatch payment.");
         }
 
         renderHomeGrid();
