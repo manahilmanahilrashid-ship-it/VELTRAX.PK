@@ -175,3 +175,539 @@
         }
     </style>
 </head>
+    <body>
+    <div class="top-ticker">
+        <div class="ticker-move">
+            <span>MADE TO ORDER • CRAFTED UPON CONFIRMATION</span>
+            <span>BUILT ONLY FOR DISCIPLINED MINDS</span>
+            <span>SECURE PRE-DISPATCH PAYMENT VIA EASYPAISA</span>
+            <span>MADE TO ORDER • CRAFTED UPON CONFIRMATION</span>
+            <span>BUILT ONLY FOR DISCIPLINED MINDS</span>
+            <span>SECURE PRE-DISPATCH PAYMENT VIA EASYPAISA</span>
+        </div>
+    </div>
+
+    <header>
+        <div class="header-left">
+            <button class="icon-btn" onclick="toggleMenu()" aria-label="Menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+        </div>
+
+        <a class="brand-logo" onclick="showStorefront()">VELTRAX</a>
+
+        <div class="header-right">
+            <button class="icon-btn" onclick="toggleSearch()" aria-label="Search">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </button>
+            <button class="icon-btn" onclick="toggleCart()" aria-label="Bag">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                <span class="cart-badge" id="cartCount">0</span>
+            </button>
+        </div>
+    </header>
+
+    <div class="search-bar-box" id="searchBox">
+        <div class="search-flex">
+            <input type="text" id="searchInput" class="search-input" placeholder="Search hoodies..." onkeypress="if(event.key==='Enter') executeSearch()">
+            <button class="search-go-btn" onclick="executeSearch()">Search</button>
+        </div>
+    </div>
+
+    <div class="drawer-backdrop" id="backdrop" onclick="closeAllDrawers()"></div>
+
+    <div class="side-drawer" id="sideMenu">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="letter-spacing:4px; font-size:12px; font-weight:700;">MENU</span>
+            <button class="close-drawer-btn" onclick="closeAllDrawers()">&times;</button>
+        </div>
+        <a class="drawer-link" onclick="closeAllDrawers(); showStorefront()">Home</a>
+        <a class="drawer-link" onclick="closeAllDrawers(); showStorefront('discipline')">Discipline Series</a>
+        <a class="drawer-link" onclick="closeAllDrawers(); showStorefront('hoodies')">Hoodies</a>
+        <a class="drawer-link" style="color:#C69214;" onclick="closeAllDrawers(); openVeltraxClub()">VELTRAX Club</a>
+        <a class="drawer-link" onclick="closeAllDrawers(); openWhatsApp()">Contact Us</a>
+        <a class="drawer-link" onclick="closeAllDrawers(); openInstagram()">Instagram</a>
+    </div>
+
+    <div class="cart-drawer" id="cartDrawer">
+        <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e4e4e7; padding-bottom:12px; margin-bottom:14px;">
+                <span style="letter-spacing:3px; font-size:12px; font-weight:700;">YOUR BAG</span>
+                <button class="close-drawer-btn" onclick="closeAllDrawers()">&times;</button>
+            </div>
+            <div id="cartItemsList" style="font-size:13px; color:#52525b;">Your bag is empty.</div>
+        </div>
+        <div id="cartDrawerFooter" style="display:none; border-top:1px solid #e4e4e7; padding-top:14px;">
+            <div style="display:flex; justify-content:space-between; font-weight:700; font-size:13px; margin-bottom:12px;">
+                <span>SUBTOTAL:</span>
+                <span id="drawerSubtotal">Rs. 0</span>
+            </div>
+            <button class="action-btn btn-solid" onclick="openCheckoutPage()">Proceed to Checkout &rarr;</button>
+        </div>
+    </div>
+
+    <div id="storefrontView">
+        <!-- STICKY CURTAIN BANNER -->
+        <section class="hero-slider">
+            <div class="slide active">
+                <video class="hero-video" autoplay muted loop playsinline><source src="ad.mp4" type="video/mp4"></video>
+                <div class="slide-content">
+                    <div class="hero-kicker">Heavyweight Armor</div>
+                    <h1>HOODIES</h1>
+                    <div class="hero-sub">Minimalist silhouettes built to endure.</div>
+                    <button class="hero-btn" onclick="showStorefront('hoodies')">Shop Now &rarr;</button>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="fighter1.jpg" alt="Discipline Series" class="slide-bg">
+                <div class="slide-content">
+                    <div class="hero-kicker">Founders Edition</div>
+                    <h1>DISCIPLINE SERIES</h1>
+                    <div class="hero-sub">Engineered for those who refuse comfort.</div>
+                    <button class="hero-btn" onclick="showStorefront('discipline')">Explore &rarr;</button>
+                </div>
+            </div>
+            <button class="slider-arrow" onclick="nextSlide()">&rarr;</button>
+        </section>
+
+        <!-- ELEVATED PAGE SHEET THAT GLIDES SMOOTHLY OVER THE BANNER -->
+        <div class="page-sheet">
+            <section id="discipline" class="collection-section">
+                <div class="centered-header lux-reveal"><h2>DISCIPLINE SERIES</h2></div>
+                <div class="product-grid" id="disciplineGrid"></div>
+            </section>
+
+            <section class="club-arena-band lux-reveal">
+                <div class="club-arena-title">VELTRAX CLUB</div>
+                <div class="club-arena-sub">THE 15S DROP ARENA</div>
+                <button class="club-arena-btn" onclick="openVeltraxClub()">ENTER ARENA</button>
+            </section>
+
+            <section id="hoodies" class="collection-section">
+                <div class="centered-header lux-reveal"><h2>HOODIES</h2></div>
+                <div class="product-grid" id="hoodiesGrid"></div>
+            </section>
+        </div>
+    </div>
+
+    <div id="checkoutPageView">
+        <button class="back-btn" onclick="showStorefront()">&larr; Continue Shopping</button>
+        <div class="checkout-grid">
+            <div class="checkout-box">
+                <div class="section-label">1. Delivery &amp; Payment Details</div>
+
+                <div class="field-group">
+                    <label class="field-label">Full Name *</label>
+                    <input type="text" id="chkName" class="form-input" placeholder="Enter your full name">
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label">Phone / WhatsApp Number *</label>
+                    <input type="text" id="chkPhone" class="form-input" placeholder="e.g. 0300-1234567">
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label">City *</label>
+                    <input type="text" id="chkCity" class="form-input" placeholder="e.g. Karachi, Lahore, Islamabad">
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label">Complete Delivery Address *</label>
+                    <input type="text" id="chkAddress" class="form-input" placeholder="House #, Street, Area / Sector">
+                </div>
+
+                <div style="background:#fafafa; border:1px solid #e4e4e7; padding:16px; font-size:12px; color:#3f3f46; line-height:1.7;">
+                    <strong style="color:#0a0a0a; letter-spacing:1.5px; text-transform:uppercase;">Payment Method: EasyPaisa (Pre-Dispatch)</strong><br>
+                    Due to courier and third-party rider (Bykea) cash-handling risks across Pakistan, we do not accept cash through riders. Payment is completed directly via EasyPaisa before dispatch, and our team confirms your exact size on WhatsApp so you are 100% satisfied.
+                </div>
+            </div>
+
+            <div class="summary-box">
+                <div class="section-label">2. Order Summary</div>
+                <div id="checkoutItemsContainer"></div>
+
+                <div style="margin: 22px 0;">
+                    <label class="field-label">Promo Code</label>
+                    <div class="promo-row">
+                        <input type="text" id="promoCodeInput" class="promo-input" placeholder="VLTX-XXXX">
+                        <button class="promo-btn" onclick="applyPromoCode()">Apply</button>
+                    </div>
+                    <div id="promoFeedback" class="promo-status"></div>
+                </div>
+
+                <div class="total-row"><span>Subtotal</span><span id="chkSubtotal">Rs. 0</span></div>
+                <div class="total-row" id="discountLine" style="display:none; color:#15803d; font-weight:700;">
+                    <span>Discount (5%)</span><span id="chkDiscountAmount">- Rs. 0</span>
+                </div>
+                <div class="grand-total-row"><span>TOTAL (EASYPAISA)</span><span id="chkFinalTotal">Rs. 0</span></div>
+
+                <button class="action-btn btn-solid" onclick="placeFinalOrder()">Proceed to EasyPaisa Order &rarr;</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="searchResultsPage">
+        <button class="back-btn" onclick="showStorefront()">&larr; Back to Store</button>
+        <div class="product-grid" id="searchResultsGrid"></div>
+    </div>
+
+    <div id="productDetailView">
+        <button class="back-btn" onclick="showStorefront()">&larr; Back to Store</button>
+        <div class="detail-layout">
+            <div>
+                <img id="detailMainImg" src="" class="main-detail-img" style="min-height:360px; background:#f4f4f5;" onerror="this.removeAttribute('src')">
+                <div class="thumb-row">
+                    <img id="thumb1" src="" class="thumb-img active" onclick="switchDetailImg(this, 1)" onerror="this.removeAttribute('src')">
+                    <img id="thumb2" src="" class="thumb-img" onclick="switchDetailImg(this, 2)" onerror="this.removeAttribute('src')">
+                    <img id="thumb3" src="" class="thumb-img" onclick="switchDetailImg(this, 3)" onerror="this.removeAttribute('src')">
+                </div>
+            </div>
+            <div>
+                <h1 id="detailTitle" style="font-size:24px; letter-spacing:3px; margin-bottom:10px;"></h1>
+                <div class="price-stack" style="margin-bottom:16px;">
+                    <span class="old-price-top" id="detailOldPrice"></span>
+                    <span class="new-price-bottom" style="font-size:18px;" id="detailNewPrice"></span>
+                </div>
+                <p id="detailDesc" style="font-size:13.5px; color:#52525b; line-height:1.7; margin-bottom:18px;"></p>
+
+                <div id="colorSection" style="display:none;">
+                    <span style="font-size:11px; font-weight:700; letter-spacing:2px;">COLOR: <span id="selectedColorName" style="color:#C69214;">BLACK</span></span>
+                    <div class="color-selector" id="colorOptionsRow"></div>
+                </div>
+
+                <span style="font-size:11px; font-weight:700; letter-spacing:2px;">SIZE</span>
+                <div class="size-selector">
+                    <button class="size-btn" onclick="selectSize(this, 'S')">S</button>
+                    <button class="size-btn active" onclick="selectSize(this, 'M')">M</button>
+                    <button class="size-btn" onclick="selectSize(this, 'L')">L</button>
+                    <button class="size-btn" onclick="selectSize(this, 'XL')">XL</button>
+                </div>
+
+                <button class="action-btn btn-outline" onclick="addCurrentToCart()">Add To Bag</button>
+                <button class="action-btn btn-solid" onclick="buyNowDirect()">Buy Now &rarr;</button>
+
+                <div class="trust-box">
+                    <p style="margin-bottom:8px;">&#10003; <strong>MADE TO ORDER:</strong> Individually crafted upon confirmation (4–6 working days delivery across Pakistan).</p>
+                    <p style="margin-bottom:8px;">&#10003; <strong>EASYPAISA PRE-DISPATCH PAYMENT:</strong> Due to courier/Bykea cash-handling risks across Pakistan, payment is completed directly via EasyPaisa before dispatch.</p>
+                    <p>&#10003; <strong>PERSONAL SIZE CONFIRMATION &amp; 7-DAY EXCHANGE:</strong> Our team confirms your exact measurements on WhatsApp before crafting.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="social-icons">
+            <button onclick="openInstagram()" aria-label="Instagram">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </button>
+            <button onclick="openWhatsApp()" aria-label="WhatsApp">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </button>
+        </div>
+        <div class="footer-founded">Founded by Maventor</div>
+        <div class="footer-since">Since 2026</div>
+    </footer>
+
+    <script>
+        function openInstagram() {
+            window.open("https://instagram.com", "_blank");
+        }
+
+        function openVeltraxClub() {
+            window.open("https://vercel.app", "_blank");
+        }
+
+        function openWhatsApp(msg) {
+            var text = msg || "Salam%20VELTRAX%2C%20I%20have%20a%20question.";
+            window.open("https://wa.me" + text, "_blank");
+        }
+
+        var revealObserver = new IntersectionObserver(function(entries) {
+            for (var i = 0; i < entries.length; i++) {
+                if (entries[i].isIntersecting) {
+                    entries[i].target.classList.add("in-view");
+                }
+            }
+        }, { threshold: 0.08 });
+
+        function startLuxAnimations() {
+            var items = document.querySelectorAll(".lux-reveal");
+            for (var i = 0; i < items.length; i++) {
+                revealObserver.observe(items[i]);
+            }
+        }
+
+        var currentSlide = 0;
+        var slides = document.querySelectorAll(".slide");
+        function nextSlide() {
+            slides[currentSlide].classList.remove("active");
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add("active");
+        }
+        setInterval(nextSlide, 7500);
+
+        var products = [
+            {
+                collection: "discipline", title: "Discipline Armor 01", old_price: "Rs. 3,900", price: "Rs. 3,120", num_price: 3120,
+                description: "380 GSM heavyweight brushed fleece with metallic gold print.",
+                front_img: "hoodie1_front.jpg", back_img: "hoodie1_back.jpg", third_img: "hoodie1_detail.jpg",
+                colors: [
+                    { name: "Black", hex: "#111111", front: "hoodie1_front.jpg", back: "hoodie1_back.jpg", detail: "hoodie1_detail.jpg" },
+                    { name: "Grey", hex: "#6b7280", front: "hoodie1_grey_front.jpg", back: "hoodie1_grey_back.jpg", detail: "hoodie1_grey_detail.jpg" },
+                    { name: "White", hex: "#f4f4f5", front: "hoodie1_white_front.jpg", back: "hoodie1_white_back.jpg", detail: "hoodie1_white_detail.jpg" }
+                ]
+            },
+            { collection: "discipline", title: "Silent Hustle Pullover", old_price: "Rs. 4,599", price: "Rs. 3,563", num_price: 3563, description: "380 GSM athletic fit.", front_img: "hoodie2_front.jpg", back_img: "hoodie2_back.jpg", third_img: "hoodie2_detail.jpg", colors: [{ name: "Black", hex: "#111111", front: "hoodie2_front.jpg", back: "hoodie2_back.jpg" }] },
+            { collection: "discipline", title: "Combat Heavyweight 03", old_price: "Rs. 5,000", price: "Rs. 4,250", num_price: 4250, description: "Heavyweight combat fleece.", front_img: "hoodie3_front.jpg", back_img: "hoodie3_back.jpg", third_img: "hoodie3_detail.jpg", colors: [{ name: "Black", hex: "#111111", front: "hoodie3_front.jpg", back: "hoodie3_back.jpg" }] },
+            { collection: "discipline", title: "Fighter Core Hoodie", old_price: "Rs. 4,000", price: "Rs. 3,198", num_price: 3198, description: "Minimalist combat silhouette.", front_img: "hoodie4_front.jpg", back_img: "hoodie4_back.jpg", third_img: "hoodie4_detail.jpg", colors: [{ name: "Black", hex: "#111111", front: "hoodie4_front.jpg", back: "hoodie4_back.jpg" }] },
+            { collection: "hoodies", title: "VELTRAX Obsidian Hoodie", old_price: "Rs. 3,800", price: "Rs. 2,999", num_price: 2999, description: "Pure matte black heavyweight fleece.", front_img: "hoodie5_front.jpg", back_img: "hoodie5_back.jpg", third_img: "hoodie5_detail.jpg", colors: [{ name: "Obsidian", hex: "#0a0a0a", front: "hoodie5_front.jpg", back: "hoodie5_back.jpg" }] },
+            { collection: "hoodies", title: "VELTRAX Charcoal Hoodie", old_price: "Rs. 3,800", price: "Rs. 2,999", num_price: 2999, description: "Monochrome stealth grey fleece.", front_img: "hoodie6_front.jpg", back_img: "hoodie6_back.jpg", third_img: "hoodie6_detail.jpg", colors: [{ name: "Charcoal", hex: "#4b5563", front: "hoodie6_front.jpg", back: "hoodie6_back.jpg" }] },
+            { collection: "hoodies", title: "VELTRAX Oversized Drop", old_price: "Rs. 4,200", price: "Rs. 3,450", num_price: 3450, description: "Structured drop-shoulder luxury fit.", front_img: "hoodie7_front.jpg", back_img: "hoodie7_back.jpg", third_img: "hoodie7_detail.jpg", colors: [{ name: "Black", hex: "#111111", front: "hoodie7_front.jpg", back: "hoodie7_back.jpg" }] },
+            { collection: "hoodies", title: "VELTRAX Essential Zip", old_price: "Rs. 4,400", price: "Rs. 3,600", num_price: 3600, description: "Heavyweight full-zip armor.", front_img: "hoodie8_front.jpg", back_img: "hoodie8_back.jpg", third_img: "hoodie8_detail.jpg", colors: [{ name: "Black", hex: "#111111", front: "hoodie8_front.jpg", back: "hoodie8_back.jpg" }] }
+        ];
+
+        function swapCardSwatch(e, cardIdx, colorIdx) {
+            e.stopPropagation();
+            var variant = products[cardIdx].colors[colorIdx];
+            var frontEl = document.getElementById("cardFront_" + cardIdx);
+            var backEl = document.getElementById("cardBack_" + cardIdx);
+            if (frontEl) { frontEl.style.display = "block"; frontEl.src = variant.front; }
+            if (backEl) { backEl.style.display = "block"; backEl.src = variant.back || variant.front; }
+        }
+
+        function buildCard(item, idx) {
+            var dotsHTML = "";
+            if (item.colors && item.colors.length > 0) {
+                dotsHTML = '<div class="card-swatches">';
+                for (var c = 0; c < item.colors.length; c++) {
+                    dotsHTML += '<span class="card-dot" style="background:' + item.colors[c].hex + ';" title="' + item.colors[c].name + '" onclick="swapCardSwatch(event,' + idx + ',' + c + ')"></span>';
+                }
+                dotsHTML += '</div>';
+            }
+
+            return '<div class="product-card lux-reveal" onclick="openProductDetail(' + idx + ')">' +
+                '<div class="img-container">' +
+                    '<img id="cardFront_' + idx + '" src="' + item.front_img + '" class="img-front" onerror="this.style.display=\'none\'">' +
+                    '<img id="cardBack_' + idx + '" src="' + (item.back_img || item.front_img) + '" class="img-back" onerror="this.style.display=\'none\'">' +
+                    '<div class="sale-badge">Sale</div>' +
+                '</div>' +
+                '<div class="product-title">' + item.title + '</div>' +
+                dotsHTML +
+                '<div class="card-sizes">' +
+                    '<span class="card-size-pill">S</span>' +
+                    '<span class="card-size-pill">M</span>' +
+                    '<span class="card-size-pill">L</span>' +
+                    '<span class="card-size-pill">XL</span>' +
+                '</div>' +
+                '<div class="price-stack">' +
+                    '<span class="old-price-top">' + item.old_price + '</span>' +
+                    '<span class="new-price-bottom">' + item.price + '</span>' +
+                '</div>' +
+            '</div>';
+        }
+
+        function renderHomeGrid() {
+            var d = document.getElementById("disciplineGrid");
+            var h = document.getElementById("hoodiesGrid");
+            d.innerHTML = ""; h.innerHTML = "";
+            for (var i = 0; i < products.length; i++) {
+                if (products[i].collection === "discipline") d.innerHTML += buildCard(products[i], i);
+                else h.innerHTML += buildCard(products[i], i);
+            }
+            startLuxAnimations();
+        }
+
+        function hideAllViews() {
+            document.getElementById("storefrontView").style.display = "none";
+            document.getElementById("productDetailView").style.display = "none";
+            document.getElementById("searchResultsPage").style.display = "none";
+            document.getElementById("checkoutPageView").style.display = "none";
+        }
+
+        function showStorefront(sec) {
+            hideAllViews();
+            document.getElementById("storefrontView").style.display = "block";
+            if (sec) document.getElementById(sec).scrollIntoView({ behavior: "smooth" });
+            else window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function toggleSearch() {
+            var box = document.getElementById("searchBox");
+            box.style.display = box.style.display === "block" ? "none" : "block";
+        }
+        function executeSearch() {
+            var q = document.getElementById("searchInput").value.trim().toLowerCase();
+            if (!q) return;
+            hideAllViews();
+            document.getElementById("searchResultsPage").style.display = "block";
+            var g = document.getElementById("searchResultsGrid");
+            g.innerHTML = "";
+            for (var i = 0; i < products.length; i++) {
+                if (products[i].title.toLowerCase().indexOf(q) !== -1 || q.indexOf("hoodie") !== -1) g.innerHTML += buildCard(products[i], i);
+            }
+            startLuxAnimations();
+        }
+
+        function toggleMenu() { document.getElementById("sideMenu").classList.add("open"); document.getElementById("backdrop").style.display = "block"; }
+        function toggleCart() { renderCartDrawer(); document.getElementById("cartDrawer").classList.add("open"); document.getElementById("backdrop").style.display = "block"; }
+        function closeAllDrawers() { document.getElementById("sideMenu").classList.remove("open"); document.getElementById("cartDrawer").classList.remove("open"); document.getElementById("backdrop").style.display = "none"; }
+
+        var currentProduct = null, selectedSize = "M", selectedColor = "Standard", activeImgs = {};
+
+        function openProductDetail(idx) {
+            currentProduct = products[idx];
+            document.getElementById("detailTitle").innerText = currentProduct.title;
+            document.getElementById("detailOldPrice").innerText = currentProduct.old_price;
+            document.getElementById("detailNewPrice").innerText = currentProduct.price;
+            document.getElementById("detailDesc").innerText = currentProduct.description;
+
+            var cSec = document.getElementById("colorSection");
+            var cRow = document.getElementById("colorOptionsRow");
+            if (currentProduct.colors && currentProduct.colors.length > 1) {
+                cSec.style.display = "block";
+                var html = "";
+                for (var i = 0; i < currentProduct.colors.length; i++) {
+                    var c = currentProduct.colors[i];
+                    html += '<button class="color-btn ' + (i === 0 ? 'active' : '') + '" onclick="pickColor(this,' + i + ')"><span class="color-dot" style="background:' + c.hex + '"></span>' + c.name + '</button>';
+                }
+                cRow.innerHTML = html;
+                setVariant(currentProduct.colors[0]);
+            } else {
+                cSec.style.display = "none";
+                setVariant({ name: currentProduct.colors ? currentProduct.colors[0].name : "Standard", front: currentProduct.front_img, back: currentProduct.back_img, detail: currentProduct.third_img });
+            }
+            hideAllViews();
+            document.getElementById("productDetailView").style.display = "block";
+            window.scrollTo(0, 0);
+        }
+
+        function pickColor(btn, idx) {
+            var bs = document.querySelectorAll(".color-btn");
+            for (var i = 0; i < bs.length; i++) bs[i].classList.remove("active");
+            btn.classList.add("active");
+            setVariant(currentProduct.colors[idx]);
+        }
+
+        function setVariant(v) {
+            selectedColor = v.name;
+            document.getElementById("selectedColorName").innerText = v.name;
+            activeImgs = { front: v.front, back: v.back || v.front, detail: v.detail || v.front };
+            document.getElementById("detailMainImg").src = activeImgs.front;
+            document.getElementById("thumb1").src = activeImgs.front;
+            document.getElementById("thumb2").src = activeImgs.back;
+            document.getElementById("thumb3").src = activeImgs.detail;
+        }
+
+        function switchDetailImg(el, n) {
+            var ts = document.querySelectorAll(".thumb-img");
+            for (var i = 0; i < ts.length; i++) ts[i].classList.remove("active");
+            el.classList.add("active");
+            document.getElementById("detailMainImg").src = n === 1 ? activeImgs.front : (n === 2 ? activeImgs.back : activeImgs.detail);
+        }
+
+        function selectSize(btn, s) {
+            var bs = document.querySelectorAll(".size-btn");
+            for (var i = 0; i < bs.length; i++) bs[i].classList.remove("active");
+            btn.classList.add("active");
+            selectedSize = s;
+        }
+
+        var cart = [], voucherCode = "";
+
+        function addCurrentToCart() {
+            cart.push({ title: currentProduct.title, color: selectedColor, img: activeImgs.front, price: currentProduct.price, num_price: currentProduct.num_price, size: selectedSize });
+            document.getElementById("cartCount").innerText = cart.length;
+            toggleCart();
+        }
+
+        function buyNowDirect() {
+            cart.push({ title: currentProduct.title, color: selectedColor, img: activeImgs.front, price: currentProduct.price, num_price: currentProduct.num_price, size: selectedSize });
+            document.getElementById("cartCount").innerText = cart.length;
+            openCheckoutPage();
+        }
+
+        function renderCartDrawer() {
+            var list = document.getElementById("cartItemsList");
+            var f = document.getElementById("cartDrawerFooter");
+            if (cart.length === 0) { list.innerHTML = "Your bag is empty."; f.style.display = "none"; return; }
+            var sub = 0, html = "";
+            for (var i = 0; i < cart.length; i++) {
+                sub += cart[i].num_price;
+                html += '<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee;"><div><b>' + cart[i].title + '</b><br><small>' + cart[i].color + ' • ' + cart[i].size + ' • ' + cart[i].price + '</small></div><button onclick="removeItem(' + i + ')" style="background:none;border:none;color:#888;cursor:pointer;">X</button></div>';
+            }
+            list.innerHTML = html;
+            document.getElementById("drawerSubtotal").innerText = "Rs. " + sub.toLocaleString();
+            f.style.display = "block";
+        }
+
+        function removeItem(i) {
+            cart.splice(i, 1);
+            document.getElementById("cartCount").innerText = cart.length;
+            renderCartDrawer();
+            if (document.getElementById("checkoutPageView").style.display === "block") {
+                if (cart.length === 0) showStorefront(); else renderCheckout();
+            }
+        }
+
+        function openCheckoutPage() {
+            closeAllDrawers();
+            hideAllViews();
+            document.getElementById("checkoutPageView").style.display = "block";
+            renderCheckout();
+            window.scrollTo(0, 0);
+        }
+
+        function applyPromoCode() {
+            var c = document.getElementById("promoCodeInput").value.trim().toUpperCase();
+            var fb = document.getElementById("promoFeedback");
+            if (c.indexOf("VLTX-") === 0 && c.length >= 6) {
+                voucherCode = c;
+                fb.style.display = "block";
+                fb.style.color = "#15803d";
+                fb.innerHTML = "&#10003; Applied";
+            } else {
+                voucherCode = "";
+                fb.style.display = "block";
+                fb.style.color = "#dc2626";
+                fb.innerHTML = "&#10005; Invalid";
+            }
+            renderCheckout();
+        }
+
+        function renderCheckout() {
+            var box = document.getElementById("checkoutItemsContainer");
+            var sub = 0, html = "";
+            for (var i = 0; i < cart.length; i++) {
+                sub += cart[i].num_price;
+                html += '<div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #e4e4e7;"><div><b>' + cart[i].title + '</b><br><small style="color:#52525b;">Color: ' + cart[i].color + ' | Size: ' + cart[i].size + '</small></div><div><b>' + cart[i].price + '</b></div></div>';
+            }
+            box.innerHTML = html;
+            document.getElementById("chkSubtotal").innerText = "Rs. " + sub.toLocaleString();
+            var disc = voucherCode ? Math.round(sub * 0.05) : 0;
+            if (disc > 0) {
+                document.getElementById("discountLine").style.display = "flex";
+                document.getElementById("chkDiscountAmount").innerText = "- Rs. " + disc.toLocaleString();
+            } else {
+                document.getElementById("discountLine").style.display = "none";
+            }
+            document.getElementById("chkFinalTotal").innerText = "Rs. " + (sub - disc).toLocaleString();
+        }
+
+        function placeFinalOrder() {
+            var n = document.getElementById("chkName").value.trim();
+            var p = document.getElementById("chkPhone").value.trim();
+            var c = document.getElementById("chkCity").value.trim();
+            var a = document.getElementById("chkAddress").value.trim();
+            if (!n || !p || !c || !a) { alert("Please fill in Name, Phone, City, and Address."); return; }
+            var items = [];
+            for (var i = 0; i < cart.length; i++) items.push((i + 1) + ". " + cart[i].title + " (" + cart[i].color + ", " + cart[i].size + ") - " + cart[i].price);
+            var tot = document.getElementById("chkFinalTotal").innerText;
+            var vNote = voucherCode ? "%0A*Voucher:* " + voucherCode + " (5% OFF)" : "";
+            openWhatsApp("*NEW VELTRAX ORDER (EASYPAISA)*%0A%0A" + items.join("%0A") + vNote + "%0A*Final Total:* " + tot + "%0A*Name:* " + n + "%0A*Phone:* " + p + "%0A*City:* " + c + "%0A*Address:* " + a + "%0A%0APlease share EasyPaisa account details for pre-dispatch payment.");
+        }
+
+        renderHomeGrid();
+    </script>
+</body>
+</html>
+
