@@ -145,10 +145,11 @@
         .club-arena-btn { background: transparent; color: #C69214; border: 1px solid #C69214; padding: 11px 28px; font-size: 10px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; cursor: pointer; transition: all 0.35s ease; }
         .club-arena-btn:hover { background: #C69214; color: #0a0a0a; }
 
-        .collection-section { max-width: 1240px; margin: 56px auto; padding: 0 24px; width: 100%; }
+        /* 3-COLUMN BALANCED EDITORIAL GRID (ALL 3 HOODIES IN ONE CLEAN LINE) */
+        .collection-section { max-width: 1180px; margin: 56px auto; padding: 0 24px; width: 100%; }
         .centered-header { text-align: center; margin-bottom: 42px; }
         .centered-header h2 { font-size: 22px; font-weight: 700; letter-spacing: 7px; text-transform: uppercase; border-bottom: 1.5px solid #0a0a0a; padding-bottom: 12px; display: inline-block; }
-        .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+        .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
         .product-card { background: #ffffff; cursor: pointer; display: flex; flex-direction: column; }
 
         .img-container { position: relative; width: 100%; aspect-ratio: 3 / 4; overflow: hidden; background: #f4f4f5; margin-bottom: 14px; }
@@ -176,7 +177,7 @@
         .quick-select-btn { width: 100%; background: #0a0a0a; color: #ffffff; border: none; padding: 11px; font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; cursor: pointer; margin-top: auto; transition: background 0.25s; }
         .quick-select-btn:hover { background: #27272a; }
 
-        #catalogPageView { position: relative; z-index: 20; background: #ffffff; display: none; max-width: 1240px; margin: 34px auto 80px; padding: 0 24px; width: 100%; flex: 1; }
+        #catalogPageView { position: relative; z-index: 20; background: #ffffff; display: none; max-width: 1180px; margin: 34px auto 80px; padding: 0 24px; width: 100%; flex: 1; }
         .catalog-toolbar {
             display: flex;
             justify-content: space-between;
@@ -681,114 +682,46 @@
         var products = [
             {
                 collection: "discipline",
+                title: "MMA LIFE COMBAT HOODIE",
+                old_price: "Rs. 4,500",
+                price: "Rs. 3,499",
+                num_price: 3499,
+                description: "300 GSM Heavyweight Cotton Fleece — Signature combat silhouette featuring high-contrast MMA Life chest print, gold VELTRAX emblem, and soft brushed fleece interior built for fighters.",
+                front_img: "mma_black_front.jpg",
+                back_img: "mma_black_model.jpg",
+                third_img: "mma_black_back.jpg",
+                colors: [
+                    { name: "Jet Black", hex: "#111111", front: "mma_black_front.jpg", back: "mma_black_model.jpg", detail: "mma_black_back.jpg" },
+                    { name: "Arctic White", hex: "#f4f4f5", front: "mma_white_front.jpg", back: "mma_white_model.jpg", detail: "mma_white_back.jpg" },
+                    { name: "Charcoal Grey", hex: "#4b5563", front: "mma_grey_front.jpg", back: "mma_grey_model.jpg", detail: "mma_grey_back.jpg" }
+                ]
+            },
+            {
+                collection: "discipline",
                 title: "SILENCE WEAPON PULLOVER",
                 old_price: "Rs. 4,500",
                 price: "Rs. 3,499",
                 num_price: 3499,
-                description: "300 GSM Heavyweight Cotton Fleece — Structured drop-shoulder silhouette with metallic gold chest emblem and high-density 'Silence Is My Weapon' back artwork. Brushed soft interior built for cold-weather discipline.",
-                front_img: "silence_front.jpg",
-                back_img: "silence_back.jpg",
-                third_img: "silence_front.jpg",
+                description: "300 GSM Heavyweight Cotton Fleece — Structured drop-shoulder silhouette with metallic gold chest emblem and high-density 'Silence Is My Weapon' back artwork. Built for cold-weather discipline.",
+                front_img: "silence_v2_front.jpg",
+                back_img: "silence_v2_model.jpg",
+                third_img: "silence_v2_back.jpg",
                 colors: [
-                    { name: "Jet Black", hex: "#111111", front: "silence_front.jpg", back: "silence_back.jpg", detail: "silence_front.jpg" }
+                    { name: "Jet Black", hex: "#111111", front: "silence_v2_front.jpg", back: "silence_v2_model.jpg", detail: "silence_v2_back.jpg" }
                 ]
             },
             {
-                collection: "discipline",
+                collection: "hoodies",
                 title: "IRON GLOVES COMBAT HOODIE",
                 old_price: "Rs. 4,500",
                 price: "Rs. 3,499",
                 num_price: 3499,
-                description: "300 GSM Heavyweight Cotton Fleece — Crisp optic white heavyweight fleece featuring gold chest branding and detailed crimson boxing gloves back graphic. Pre-shrunk, breathable, and tailored for an athletic luxury drape.",
+                description: "300 GSM Heavyweight Cotton Fleece — Crisp optic white heavyweight fleece featuring gold chest branding and detailed crimson boxing gloves back graphic. Tailored for an athletic luxury drape.",
                 front_img: "gloves_front.jpg",
-                back_img: "gloves_back.jpg",
-                third_img: "gloves_front.jpg",
+                back_img: "gloves_model.jpg",
+                third_img: "gloves_back.jpg",
                 colors: [
-                    { name: "Arctic White", hex: "#f4f4f5", front: "gloves_front.jpg", back: "gloves_back.jpg", detail: "gloves_front.jpg" }
-                ]
-            },
-            {
-                collection: "discipline",
-                title: "Combat Heavyweight 03",
-                old_price: "Rs. 5,000",
-                price: "Rs. 4,250",
-                num_price: 4250,
-                description: "300 GSM Heavyweight Cotton Fleece — Engineered combat fleece with reinforced double-lined hood and structured ribbed cuffs.",
-                front_img: "hoodie3_front.jpg",
-                back_img: "hoodie3_back.jpg",
-                third_img: "hoodie3_detail.jpg",
-                colors: [
-                    { name: "Obsidian Black", hex: "#0a0a0a", front: "hoodie3_front.jpg", back: "hoodie3_back.jpg" }
-                ]
-            },
-            {
-                collection: "discipline",
-                title: "Fighter Core Hoodie",
-                old_price: "Rs. 4,000",
-                price: "Rs. 3,198",
-                num_price: 3198,
-                description: "300 GSM Heavyweight Cotton Fleece — Minimalist combat silhouette crafted for everyday training and street armor.",
-                front_img: "hoodie4_front.jpg",
-                back_img: "hoodie4_back.jpg",
-                third_img: "hoodie4_detail.jpg",
-                colors: [
-                    { name: "Jet Black", hex: "#111111", front: "hoodie4_front.jpg", back: "hoodie4_back.jpg" }
-                ]
-            },
-            {
-                collection: "hoodies",
-                title: "VELTRAX Obsidian Hoodie",
-                old_price: "Rs. 3,800",
-                price: "Rs. 2,999",
-                num_price: 2999,
-                description: "300 GSM Heavyweight Cotton Fleece — Pure matte black heavyweight fleece with signature minimalist finish.",
-                front_img: "hoodie5_front.jpg",
-                back_img: "hoodie5_back.jpg",
-                third_img: "hoodie5_detail.jpg",
-                colors: [
-                    { name: "Obsidian Black", hex: "#0a0a0a", front: "hoodie5_front.jpg", back: "hoodie5_back.jpg" }
-                ]
-            },
-            {
-                collection: "hoodies",
-                title: "VELTRAX Charcoal Hoodie",
-                old_price: "Rs. 3,800",
-                price: "Rs. 2,999",
-                num_price: 2999,
-                description: "300 GSM Heavyweight Cotton Fleece — Monochrome stealth charcoal fleece built for quiet luxury comfort.",
-                front_img: "hoodie6_front.jpg",
-                back_img: "hoodie6_back.jpg",
-                third_img: "hoodie6_detail.jpg",
-                colors: [
-                    { name: "Charcoal Grey", hex: "#4b5563", front: "hoodie6_front.jpg", back: "hoodie6_back.jpg" }
-                ]
-            },
-            {
-                collection: "hoodies",
-                title: "VELTRAX Oversized Drop",
-                old_price: "Rs. 4,200",
-                price: "Rs. 3,450",
-                num_price: 3450,
-                description: "300 GSM Heavyweight Cotton Fleece — Structured drop-shoulder luxury fit with ultra-soft brushed interior.",
-                front_img: "hoodie7_front.jpg",
-                back_img: "hoodie7_back.jpg",
-                third_img: "hoodie7_detail.jpg",
-                colors: [
-                    { name: "Jet Black", hex: "#111111", front: "hoodie7_front.jpg", back: "hoodie7_back.jpg" }
-                ]
-            },
-            {
-                collection: "hoodies",
-                title: "VELTRAX Essential Zip",
-                old_price: "Rs. 4,400",
-                price: "Rs. 3,600",
-                num_price: 3600,
-                description: "300 GSM Heavyweight Cotton Fleece — Heavyweight full-zip armor with durable matte hardware.",
-                front_img: "hoodie8_front.jpg",
-                back_img: "hoodie8_back.jpg",
-                third_img: "hoodie8_detail.jpg",
-                colors: [
-                    { name: "Jet Black", hex: "#111111", front: "hoodie8_front.jpg", back: "hoodie8_back.jpg" }
+                    { name: "Arctic White", hex: "#f4f4f5", front: "gloves_front.jpg", back: "gloves_model.jpg", detail: "gloves_back.jpg" }
                 ]
             }
         ];
