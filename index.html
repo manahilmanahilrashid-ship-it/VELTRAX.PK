@@ -7,17 +7,6 @@
     <meta name="description" content="VELTRAX by Maventor — Heavyweight 300 GSM Discipline Series & Luxury Hoodies crafted to order in Pakistan. Built only for disciplined minds.">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a0a0a'/%3E%3Cpath d='M14 16 L32 50 L50 16 L41 16 L32 35 L23 16 Z' fill='%23C69214'/%3E%3Cpath d='M32 10 L35 16 L32 20 L29 16 Z' fill='%23ffffff'/%3E%3C/svg%3E">
     <link href="https://googleapis.com" rel="stylesheet">
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "ClothingStore",
-      "name": "VELTRAX",
-      "description": "Fighter Quiet Luxury Menswear & Heavyweight 300 GSM Hoodies in Pakistan. Founded by Maventor.",
-      "founder": { "@type": "Person", "name": "Maventor" },
-      "foundingDate": "2026",
-      "areaServed": "PK"
-    }
-    </script>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Helvetica Neue', 'Inter', Arial, sans-serif; }
         html { scroll-behavior: smooth; }
@@ -131,14 +120,15 @@
         .club-arena-btn { background: transparent; color: #C69214; border: 1px solid #C69214; padding: 11px 28px; font-size: 10px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; cursor: pointer; transition: all 0.35s ease; }
         .club-arena-btn:hover { background: #C69214; color: #0a0a0a; }
 
-        .collection-section { max-width: 1280px; margin: 56px auto; padding: 0 24px; width: 100%; }
+        /* IVAR EDITORIAL 2-COLUMN BALANCED GRID */
+        .collection-section { max-width: 1040px; margin: 56px auto; padding: 0 24px; width: 100%; }
         .centered-header { text-align: center; margin-bottom: 42px; }
         .centered-header h2 { font-size: 22px; font-weight: 700; letter-spacing: 7px; text-transform: uppercase; border-bottom: 1.5px solid #0a0a0a; padding-bottom: 12px; display: inline-block; }
-        .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
+        .product-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px; }
         .product-card { background: #ffffff; cursor: pointer; display: flex; flex-direction: column; }
 
         .img-container { position: relative; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: #f8f8f8; margin-bottom: 14px; border: 1px solid #f0f0f0; }
-        .img-container img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 6px; transition: opacity 0.6s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .img-container img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 8px; transition: opacity 0.55s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
         .img-front { opacity: 1; z-index: 2; }
         .img-back { opacity: 0; z-index: 1; }
         .img-container:hover .img-front { opacity: 0; }
@@ -147,10 +137,32 @@
 
         .product-title { font-size: 13px; font-weight: 700; letter-spacing: 1.8px; color: #0a0a0a; margin-bottom: 10px; text-transform: uppercase; }
         .card-swatches { display: flex; align-items: center; gap: 9px; margin-bottom: 12px; }
-        .card-dot { position: relative; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid #a1a1aa; cursor: pointer; transition: transform 0.2s, border-color 0.2s; }
-        .card-dot:hover, .card-dot.active { transform: scale(1.18); border-color: #0a0a0a; box-shadow: 0 0 0 2px #ffffff, 0 0 0 3.5px #0a0a0a; }
-        .card-dot::after { content: attr(data-name); position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); background: #0a0a0a; color: #ffffff; font-size: 9.5px; font-weight: 700; letter-spacing: 1.5px; padding: 4px 8px; white-space: nowrap; text-transform: uppercase; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 15; }
-        .card-dot:hover::after { opacity: 1; }
+        .card-dot { position: relative; width: 17px; height: 17px; border-radius: 50%; border: 1.5px solid #a1a1aa; cursor: pointer; transition: transform 0.2s, border-color 0.2s; }
+        .card-dot.active { border-color: #0a0a0a; box-shadow: 0 0 0 2px #ffffff, 0 0 0 3px #0a0a0a; }
+
+        /* DELICATE LIGHT TOOLTIP ONLY ON DESKTOP HOVER (NEVER ON MOBILE) */
+        @media (hover: hover) and (pointer: fine) {
+            .card-dot:hover { transform: scale(1.15); border-color: #0a0a0a; }
+            .card-dot::after {
+                content: attr(data-name);
+                position: absolute;
+                bottom: 24px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: rgba(10, 10, 10, 0.9);
+                color: #ffffff;
+                font-size: 9px;
+                font-weight: 400;
+                letter-spacing: 1.2px;
+                padding: 3px 7px;
+                white-space: nowrap;
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 0.2s ease;
+                z-index: 15;
+            }
+            .card-dot:hover::after { opacity: 1; }
+        }
 
         .card-sizes { display: flex; gap: 7px; margin-bottom: 12px; }
         .card-size-pill { min-width: 34px; height: 30px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; letter-spacing: 1px; color: #0a0a0a; background: #ffffff; border: 1px solid #d4d4d8; cursor: pointer; transition: all 0.2s ease; }
@@ -162,7 +174,7 @@
         .quick-select-btn { width: 100%; background: #0a0a0a; color: #ffffff; border: none; padding: 11px; font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; cursor: pointer; margin-top: auto; transition: background 0.25s; }
         .quick-select-btn:hover { background: #27272a; }
 
-        #catalogPageView { position: relative; z-index: 20; background: #ffffff; display: none; max-width: 1280px; margin: 34px auto 80px; padding: 0 24px; width: 100%; flex: 1; }
+        #catalogPageView { position: relative; z-index: 20; background: #ffffff; display: none; max-width: 1040px; margin: 34px auto 80px; padding: 0 24px; width: 100%; flex: 1; }
         .catalog-toolbar { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #eeeeee; border-bottom: 1px solid #eeeeee; padding: 14px 0; margin-bottom: 28px; }
         .catalog-tabs { display: flex; gap: 18px; }
         .cat-tab { background: none; border: none; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #71717a; cursor: pointer; padding-bottom: 4px; }
@@ -176,7 +188,7 @@
         .faq-item.open .faq-a { display: block; }
 
         .pillars-band { background: #fafafa; border-top: 1px solid #eeeeee; border-bottom: 1px solid #eeeeee; padding: 48px 24px; margin-top: 50px; }
-        .pillars-grid { max-width: 1140px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; text-align: center; }
+        .pillars-grid { max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; text-align: center; }
         .pillar-title { font-size: 12px; font-weight: 800; letter-spacing: 2.5px; text-transform: uppercase; margin: 12px 0 8px; }
         .pillar-desc { font-size: 12px; color: #52525b; line-height: 1.7; max-width: 300px; margin: 0 auto; }
 
@@ -198,6 +210,7 @@
 
         .back-btn { background: none; border: none; font-size: 12px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: #52525b; cursor: pointer; margin-bottom: 26px; }
 
+        /* IVAR STYLE SMOOTH INNER ZOOM STAGE (NO MIRROR CIRCLE) */
         .detail-stage {
             position: relative;
             width: 100%;
@@ -205,10 +218,20 @@
             background: #f8f8f8;
             border: 1px solid #eeeeee;
             overflow: hidden;
-            cursor: crosshair;
+            cursor: zoom-in;
             touch-action: pan-y;
         }
-        .main-detail-img { width: 100%; height: 100%; object-fit: contain; padding: 10px; display: block; user-select: none; }
+        .detail-stage.zoomed { cursor: zoom-out; }
+        .main-detail-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 10px;
+            display: block;
+            user-select: none;
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            transform-origin: center center;
+        }
         .stage-arrow {
             position: absolute;
             top: 50%;
@@ -216,11 +239,11 @@
             z-index: 12;
             width: 38px;
             height: 38px;
-            background: rgba(255,255,255,0.9);
-            border: 1px solid #d4d4d8;
+            background: rgba(255,255,255,0.92);
+            border: 1px solid #e4e4e7;
             color: #0a0a0a;
             font-size: 18px;
-            font-weight: 700;
+            font-weight: 600;
             cursor: pointer;
             display: flex;
             align-items: center;
@@ -228,20 +251,6 @@
         }
         .stage-arrow.prev { left: 10px; }
         .stage-arrow.next { right: 10px; }
-
-        .zoom-loupe {
-            position: absolute;
-            width: 170px;
-            height: 170px;
-            border-radius: 50%;
-            border: 2px solid #0a0a0a;
-            box-shadow: 0 12px 32px rgba(0,0,0,0.28);
-            background-repeat: no-repeat;
-            background-color: #ffffff;
-            pointer-events: none;
-            display: none;
-            z-index: 15;
-        }
 
         .thumb-row { display: flex; gap: 10px; margin-top: 12px; }
         .thumb-img { width: 64px; height: 78px; object-fit: contain; padding: 3px; cursor: pointer; border: 1.5px solid #e4e4e7; opacity: 0.65; background: #f8f8f8; }
@@ -260,12 +269,17 @@
         .btn-solid { background: #0a0a0a; color: #ffffff; border: none; }
         .trust-box { background: #fafafa; border: 1px solid #e4e4e7; padding: 20px; margin-top: 20px; font-size: 13.5px; line-height: 1.85; color: #27272a; }
 
-        footer { position: relative; z-index: 30; background: #1c1714; color: #f5f0eb; padding: 36px 20px; text-align: center; margin-top: 0; }
-        .social-icons { display: flex; justify-content: center; gap: 18px; margin-bottom: 16px; }
-        .social-icons button { background: transparent; color: #f5f0eb; width: 38px; height: 38px; border: 1px solid rgba(245, 240, 235, 0.25); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.25s ease; }
-        .social-icons button:hover { background: #f5f0eb; color: #1c1714; }
-        .footer-founded { font-size: 10.5px; letter-spacing: 3.5px; color: #d6ccc2; text-transform: uppercase; margin-bottom: 5px; }
-        .footer-since { font-size: 8.5px; letter-spacing: 4px; color: #9c8f85; text-transform: uppercase; }
+        /* IVAR MINIMAL LIGHT-TYPOGRAPHY FOOTER */
+        footer { position: relative; z-index: 30; background: #fafafa; color: #52525b; border-top: 1px solid #eeeeee; padding: 48px 24px 36px; text-align: center; margin-top: 0; }
+        .footer-social-label { font-size: 12px; font-weight: 400; letter-spacing: 2.5px; color: #71717a; margin-bottom: 16px; }
+        .social-icons { display: flex; justify-content: center; gap: 16px; margin-bottom: 28px; }
+        .social-icons button { background: transparent; color: #0a0a0a; width: 38px; height: 38px; border: 1px solid #d4d4d8; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.25s ease; }
+        .social-icons button:hover { background: #0a0a0a; color: #ffffff; border-color: #0a0a0a; }
+        .footer-nav-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; margin-bottom: 26px; }
+        .footer-nav-links a { font-size: 11px; font-weight: 400; letter-spacing: 2px; color: #71717a; text-decoration: none; cursor: pointer; transition: color 0.2s; }
+        .footer-nav-links a:hover { color: #0a0a0a; }
+        .footer-founded { font-size: 10.5px; font-weight: 400; letter-spacing: 3px; color: #71717a; text-transform: uppercase; margin-bottom: 5px; }
+        .footer-since { font-size: 9.5px; font-weight: 400; letter-spacing: 3.5px; color: #a1a1aa; text-transform: uppercase; }
 
         .mobile-bottom-bar { display: none; }
 
@@ -565,6 +579,7 @@
         <div class="product-grid" id="searchResultsGrid"></div>
     </div>
 
+    <!-- PRODUCT DETAIL VIEW WITH IVAR SMOOTH INNER PAN-ZOOM + SWIPE + ARROWS -->
     <div id="productDetailView">
         <button class="back-btn" onclick="showStorefront()">&larr; Back to Store</button>
         <div class="detail-layout">
@@ -573,7 +588,6 @@
                     <button class="stage-arrow prev" onclick="stepDetailSlide(-1)" aria-label="Previous">&#8249;</button>
                     <img id="detailMainImg" src="" class="main-detail-img" onerror="this.removeAttribute('src')">
                     <button class="stage-arrow next" onclick="stepDetailSlide(1)" aria-label="Next">&#8250;</button>
-                    <div class="zoom-loupe" id="zoomLoupe"></div>
                 </div>
                 <div class="thumb-row" id="thumbRow">
                     <img id="thumb0" src="" class="thumb-img active" onclick="setDetailSlide(0)" onerror="this.removeAttribute('src')">
@@ -614,14 +628,23 @@
         </div>
     </div>
 
+    <!-- IVAR STYLE MINIMAL LIGHT FOOTER -->
     <footer>
+        <div class="footer-social-label">Follow us on Social Media</div>
         <div class="social-icons">
             <button onclick="openInstagram()" aria-label="Instagram">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
             </button>
             <button onclick="openWhatsApp()" aria-label="WhatsApp">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
             </button>
+        </div>
+        <div class="footer-nav-links">
+            <a onclick="showStorefront()">Home</a>
+            <a onclick="openCatalogPage('discipline')">Discipline Series</a>
+            <a onclick="openCatalogPage('hoodies')">Hoodies</a>
+            <a onclick="openVeltraxClub()">VELTRAX Club</a>
+            <a onclick="openWhatsApp()">Contact</a>
         </div>
         <div class="footer-founded">Founded by Maventor</div>
         <div class="footer-since">Powered by VELTRAX &bull; Since 2026</div>
@@ -741,11 +764,7 @@
         var cardSelectedColorIdx = {};
         var cardSelectedSize = {};
 
-        function swapCardSwatch(e, cardIdx, colorIdx, uid) {
-            e.stopPropagation();
-            cardSelectedColorIdx[cardIdx] = colorIdx;
-            var variant = products[cardIdx].colors[colorIdx];
-
+        function setCardVisual(cardIdx, variant) {
             var frontEls = document.querySelectorAll(".cardFront_" + cardIdx);
             var backEls = document.querySelectorAll(".cardBack_" + cardIdx);
             for (var f = 0; f < frontEls.length; f++) {
@@ -756,6 +775,29 @@
                 backEls[b].style.display = "block";
                 backEls[b].src = variant.back || variant.front;
             }
+        }
+
+        /* DESKTOP HOVER TEMPORARY PREVIEW */
+        function hoverCardSwatch(cardIdx, colorIdx) {
+            if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+            var variant = products[cardIdx].colors[colorIdx];
+            setCardVisual(cardIdx, variant);
+        }
+
+        /* RESTORE LOCKED COLOR WHEN MOUSE LEAVES SWATCH */
+        function leaveCardSwatch(cardIdx) {
+            if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+            var lockedIdx = cardSelectedColorIdx[cardIdx] || 0;
+            var variant = products[cardIdx].colors[lockedIdx];
+            setCardVisual(cardIdx, variant);
+        }
+
+        /* CLICK / TAP LOCKS THE CHOSEN COLOR (BOTH DESKTOP & MOBILE) */
+        function swapCardSwatch(e, cardIdx, colorIdx, uid) {
+            e.stopPropagation();
+            cardSelectedColorIdx[cardIdx] = colorIdx;
+            var variant = products[cardIdx].colors[colorIdx];
+            setCardVisual(cardIdx, variant);
 
             var dots = document.querySelectorAll("#dots_" + uid + " .card-dot");
             for (var i = 0; i < dots.length; i++) dots[i].classList.remove("active");
@@ -791,7 +833,7 @@
             if (item.colors && item.colors.length > 0) {
                 dotsHTML = '<div class="card-swatches" id="dots_' + uid + '">';
                 for (var c = 0; c < item.colors.length; c++) {
-                    dotsHTML += '<span class="card-dot ' + (c === activeC ? 'active' : '') + '" style="background:' + item.colors[c].hex + ';" data-name="' + item.colors[c].name + '" onclick="swapCardSwatch(event,' + idx + ',' + c + ',\'' + uid + '\')"></span>';
+                    dotsHTML += '<span class="card-dot ' + (c === activeC ? 'active' : '') + '" style="background:' + item.colors[c].hex + ';" data-name="' + item.colors[c].name + '" onmouseenter="hoverCardSwatch(' + idx + ',' + c + ')" onmouseleave="leaveCardSwatch(' + idx + ')" onclick="swapCardSwatch(event,' + idx + ',' + c + ',\'' + uid + '\')"></span>';
                 }
                 dotsHTML += '</div>';
             }
@@ -1017,7 +1059,12 @@
         function setDetailSlide(n) {
             if (!detailSlideList.length) return;
             detailSlideIdx = (n + detailSlideList.length) % detailSlideList.length;
-            document.getElementById("detailMainImg").src = detailSlideList[detailSlideIdx];
+            var mainImg = document.getElementById("detailMainImg");
+            mainImg.src = detailSlideList[detailSlideIdx];
+            mainImg.style.transform = "scale(1)";
+            mainImg.style.transformOrigin = "center center";
+            document.getElementById("detailStage").classList.remove("zoomed");
+
             for (var t = 0; t < 3; t++) {
                 var th = document.getElementById("thumb" + t);
                 if (t === detailSlideIdx) th.classList.add("active");
@@ -1029,11 +1076,12 @@
             setDetailSlide(detailSlideIdx + dir);
         }
 
+        /* IVAR STYLE SMOOTH INNER PAN-ZOOM (NO MIRROR CIRCLE) + MOBILE SWIPE */
         (function initDetailStage() {
             var stage = document.getElementById("detailStage");
-            var loupe = document.getElementById("zoomLoupe");
             var mainImg = document.getElementById("detailMainImg");
             var touchStartX = 0;
+            var isZoomed = false;
 
             stage.addEventListener("touchstart", function(e) {
                 if (e.touches.length === 1) touchStartX = e.touches[0].clientX;
@@ -1049,23 +1097,21 @@
             }, { passive: true });
 
             stage.addEventListener("mousemove", function(e) {
-                if (!mainImg.src) return;
+                if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
                 var rect = stage.getBoundingClientRect();
-                var x = e.clientX - rect.left;
-                var y = e.clientY - rect.top;
-                var xPct = (x / rect.width) * 100;
-                var yPct = (y / rect.height) * 100;
-
-                loupe.style.display = "block";
-                loupe.style.left = Math.max(0, Math.min(rect.width - 170, x - 85)) + "px";
-                loupe.style.top = Math.max(0, Math.min(rect.height - 170, y - 85)) + "px";
-                loupe.style.backgroundImage = "url('" + mainImg.src + "')";
-                loupe.style.backgroundSize = (rect.width * 2.4) + "px " + (rect.height * 2.4) + "px";
-                loupe.style.backgroundPosition = xPct + "% " + yPct + "%";
+                var xPct = ((e.clientX - rect.left) / rect.width) * 100;
+                var yPct = ((e.clientY - rect.top) / rect.height) * 100;
+                stage.classList.add("zoomed");
+                mainImg.style.transformOrigin = xPct + "% " + yPct + "%";
+                mainImg.style.transform = "scale(2.1)";
+                isZoomed = true;
             });
 
             stage.addEventListener("mouseleave", function() {
-                loupe.style.display = "none";
+                stage.classList.remove("zoomed");
+                mainImg.style.transform = "scale(1)";
+                mainImg.style.transformOrigin = "center center";
+                isZoomed = false;
             });
         })();
 
